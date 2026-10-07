@@ -17,7 +17,7 @@ def parse_input(puzzle_input: list[str]) -> list[list[int]]:
     return elves
 
 
-def get_max_three(a, b, c, current_elf):
+def _get_max_three(a, b, c, current_elf):
     if current_elf > c:
         c = current_elf
         if current_elf > b:
@@ -27,19 +27,19 @@ def get_max_three(a, b, c, current_elf):
     return a, b, c
 
 
-def max_three_elves(elves):
+def _max_three_elves(elves):
     a, b, c, current_elf = 0, 0, 0, 0
     for elf in elves:
-        a, b, c = get_max_three(a, b, c, current_elf)
+        a, b, c = _get_max_three(a, b, c, current_elf)
         current_elf = sum(elf)
-    return get_max_three(a, b, c, current_elf)
+    return _get_max_three(a, b, c, current_elf)
 
 
 def solve_part_1(puzzle_input: list[str]):
     elves = parse_input(puzzle_input)
-    return max_three_elves(elves)[0]
+    return _max_three_elves(elves)[0]
 
 
 def solve_part_2(puzzle_input: list[str]):
     elves = parse_input(puzzle_input)
-    return sum(max_three_elves(elves))
+    return sum(_max_three_elves(elves))

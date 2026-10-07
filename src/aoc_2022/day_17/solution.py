@@ -10,7 +10,7 @@ def parse_input(puzzle_input: list[str]) -> cycle:
     return cycle(puzzle_input[0])
 
 
-def get_rocks():
+def _get_rocks():
     # in a function rather than a constant so that cycle resets after each call
     return cycle([
         [{"x": 0, "y": 0}, {"x": 1, "y": 0}, {"x": 2, "y": 0}, {"x": 3, "y": 0}],
@@ -21,7 +21,7 @@ def get_rocks():
     ])
 
 
-def can_move_horizontal(rock: list[dict], dx: int, ground: set[tuple]):
+def _can_move_horizontal(rock: list[dict], dx: int, ground: set[tuple]):
     for d in rock:
         x, y = d["x"], d["y"]
         if not (0 <= x + dx <= 6):
@@ -31,7 +31,7 @@ def can_move_horizontal(rock: list[dict], dx: int, ground: set[tuple]):
     return True
 
 
-def can_drop(rock: list[dict], ground: set[tuple]):
+def _can_drop(rock: list[dict], ground: set[tuple]):
     for d in rock:
         x, y = d["x"], d["y"]
         if (x, y - 1) in ground:
@@ -39,21 +39,21 @@ def can_drop(rock: list[dict], ground: set[tuple]):
     return True
 
 
-def drop(rock: list[dict], ground: set[tuple], jet_queue: cycle):
+def _drop(rock: list[dict], ground: set[tuple], jet_queue: cycle):
     while True:
         j = jet_queue.__next__()
         dx = {"<": -1, ">": 1}[j]
-        if can_move_horizontal(rock, dx, ground):
+        if _can_move_horizontal(rock, dx, ground):
             for d in rock:
                 d["x"] += dx
-        if can_drop(rock, ground):
+        if _can_drop(rock, ground):
             for d in rock:
                 d["y"] -= 1
         else:
             break
 
 
-def update_cycles(history: dict[int, int], i: int, cycles: dict[int, tuple[int, int]]):
+def _update_cycles(history: dict[int, int], i: int, cycles: dict[int, tuple[int, int]]):
     for c in range(i):
         cycle_len = c + 1
         if i % cycle_len == 0:
@@ -72,8 +72,8 @@ def update_cycles(history: dict[int, int], i: int, cycles: dict[int, tuple[int, 
     return (None, None)
 
 
-def drop_n_rocks(jet_queue, n):
-    rocks = get_rocks()
+def _drop_n_rocks(jet_queue, n):
+    rocks = _get_rocks()
     height = 0
     ground = set([(i, 0) for i in range(7)])
     history, cycles = {}, {}
@@ -84,13 +84,13 @@ def drop_n_rocks(jet_queue, n):
             return int(height + ((n - i) / cycle_len) * d)
 
         rock = [{"x": d["x"] + 2, "y": d["y"] + height + 4} for d in rocks.__next__()]
-        drop(rock, ground, jet_queue)
+        _drop(rock, ground, jet_queue)
         ground.update((d["x"], d["y"]) for d in rock)
         height = max(height, max(d["y"] for d in rock))
 
         if return_idx is None:
             history[i] = height
-            (cycle_len, d) = update_cycles(history, i, cycles)
+            (cycle_len, d) = _update_cycles(history, i, cycles)
             if cycle_len is not None:
                 return_idx = i + (n % cycle_len)
 
@@ -99,9 +99,9 @@ def drop_n_rocks(jet_queue, n):
 
 def solve_part_1(puzzle_input: list[str]):
     jet_queue = parse_input(puzzle_input)
-    return drop_n_rocks(jet_queue, 2022)
+    return _drop_n_rocks(jet_queue, 2022)
 
 
 def solve_part_2(puzzle_input: list[str]):
     jet_queue = parse_input(puzzle_input)
-    return drop_n_rocks(jet_queue, 1000000000000)
+    return _drop_n_rocks(jet_queue, 1000000000000)

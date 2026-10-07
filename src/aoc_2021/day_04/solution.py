@@ -14,7 +14,7 @@ def parse_input(puzzle_input: list[str]) -> list[int]:
     return [int(n) for n in puzzle_input[0].split(",")]
 
 
-def get_input_boards(puzzle_input):
+def _get_input_boards(puzzle_input):
     boards = []
     current_board = []
     for row in puzzle_input[2:]:
@@ -37,7 +37,7 @@ def get_input_boards(puzzle_input):
 
 def solve_part_1(puzzle_input: list[str]):
     input_numbers = parse_input(puzzle_input)
-    input_boards = get_input_boards(puzzle_input)
+    input_boards = _get_input_boards(puzzle_input)
     num_boards = len(input_boards)
 
     marked_spaces = {i: set() for i in range(num_boards)}
@@ -56,7 +56,7 @@ def solve_part_1(puzzle_input: list[str]):
 
 def solve_part_2(puzzle_input: list[str]):
     input_numbers = parse_input(puzzle_input)
-    input_boards = get_input_boards(puzzle_input)
+    input_boards = _get_input_boards(puzzle_input)
     num_boards = len(input_boards)
 
     marked_spaces = {i: set() for i in range(num_boards)}

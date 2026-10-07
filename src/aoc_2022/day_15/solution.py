@@ -25,7 +25,7 @@ def parse_input(puzzle_input: list[str]) -> tuple[int, int, set[tuple[int, int, 
     return row, max_to_search, sensor_beacon_coordinates, beacons
 
 
-def get_impossible_beacon_ranges(sensor_beacon_coordinates, verbose=False):
+def _get_impossible_beacon_ranges(sensor_beacon_coordinates, verbose=False):
     # maps row -> list of tuples (a, b) where a beacon cannot exist in any of the points (a, row)...(b - 1, row)
     impossible_ranges = defaultdict(list)
 
@@ -44,7 +44,7 @@ def get_impossible_beacon_ranges(sensor_beacon_coordinates, verbose=False):
     return impossible_ranges
 
 
-def find_impossible_positions(impossible_ranges, beacons, row):
+def _find_impossible_positions(impossible_ranges, beacons, row):
     impossible_positions = set()
 
     for a, b in impossible_ranges[row]:
@@ -55,8 +55,8 @@ def find_impossible_positions(impossible_ranges, beacons, row):
     return impossible_positions
 
 
-def find_remaining_sensor(sensor_beacon_coordinates, max_to_search):
-    impossible_ranges = get_impossible_beacon_ranges(sensor_beacon_coordinates)
+def _find_remaining_sensor(sensor_beacon_coordinates, max_to_search):
+    impossible_ranges = _get_impossible_beacon_ranges(sensor_beacon_coordinates)
     for i in range(max_to_search + 1):
         sorted_ranges = sorted(impossible_ranges[i], key=lambda r: r[0])
         max_found = sorted_ranges[0][1]
@@ -71,11 +71,11 @@ def find_remaining_sensor(sensor_beacon_coordinates, max_to_search):
 
 def solve_part_1(puzzle_input: list[str]):
     row, _, sensor_beacon_coordinates, beacons = parse_input(puzzle_input)
-    row_to_impossible_ranges = get_impossible_beacon_ranges(sensor_beacon_coordinates)
-    return len(find_impossible_positions(row_to_impossible_ranges, beacons, row))
+    row_to_impossible_ranges = _get_impossible_beacon_ranges(sensor_beacon_coordinates)
+    return len(_find_impossible_positions(row_to_impossible_ranges, beacons, row))
 
 
 def solve_part_2(puzzle_input: list[str]):
     _, max_to_search, sensor_beacon_coordinates, _ = parse_input(puzzle_input)
-    x, y = find_remaining_sensor(sensor_beacon_coordinates, max_to_search)
+    x, y = _find_remaining_sensor(sensor_beacon_coordinates, max_to_search)
     return x * 4000000 + y

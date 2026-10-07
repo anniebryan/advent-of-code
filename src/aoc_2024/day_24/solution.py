@@ -27,7 +27,7 @@ def parse_input(puzzle_input: list[str]) -> tuple[dict[str, int], dict[str, tupl
     return wire_values, gates, run_part_2
 
 
-def calc_output(input_1: Literal[0, 1], op: Literal["AND", "OR", "XOR"], input_2: Literal[0, 1]) -> int:
+def _calc_output(input_1: Literal[0, 1], op: Literal["AND", "OR", "XOR"], input_2: Literal[0, 1]) -> int:
     if op == "AND":
         return input_1 & input_2
     if op == "OR":
@@ -37,7 +37,7 @@ def calc_output(input_1: Literal[0, 1], op: Literal["AND", "OR", "XOR"], input_2
     raise ValueError(f"Invalid {op=}")
 
 
-def calc_binary(wire_values: dict[str, int], first_ch: str) -> int:
+def _calc_binary(wire_values: dict[str, int], first_ch: str) -> int:
     res = 0
     for wire, val in wire_values.items():
         if wire[0] == first_ch:
@@ -46,7 +46,7 @@ def calc_binary(wire_values: dict[str, int], first_ch: str) -> int:
     return res
 
 
-def get_all_wire_values(wire_values: dict[str, int], gates: dict[str, tuple[str, str, str]]):
+def _get_all_wire_values(wire_values: dict[str, int], gates: dict[str, tuple[str, str, str]]):
     q = deque()
     for g in gates.keys():
         q.append(g)
@@ -55,13 +55,13 @@ def get_all_wire_values(wire_values: dict[str, int], gates: dict[str, tuple[str,
         g = q.popleft()
         (input_1, op, input_2) = gates[g]
         if input_1 in wire_values and input_2 in wire_values:
-            wire_values[g] = calc_output(wire_values[input_1], op, wire_values[input_2])
+            wire_values[g] = _calc_output(wire_values[input_1], op, wire_values[input_2])
         else:
             q.append(g)
     return wire_values
 
 
-def get_wires_to_swap(gates: dict[set, tuple[str, str, str]]) -> set[str]:
+def _get_wires_to_swap(gates: dict[set, tuple[str, str, str]]) -> set[str]:
     wires_to_swap = set()
     for output, (input_1, op, input_2) in gates.items():
         if output[0] == "z" and output != max(gates) and op != "XOR":
@@ -81,12 +81,12 @@ def get_wires_to_swap(gates: dict[set, tuple[str, str, str]]) -> set[str]:
 
 def solve_part_1(puzzle_input: list[str]):
     wire_values, gates, _ = parse_input(puzzle_input)
-    wire_values = get_all_wire_values(wire_values, gates)
-    return calc_binary(wire_values, "z")
+    wire_values = _get_all_wire_values(wire_values, gates)
+    return _calc_binary(wire_values, "z")
 
 
 def solve_part_2(puzzle_input: list[str]):
     _, gates, run_part_2 = parse_input(puzzle_input)
     if not run_part_2:
         return
-    return ",".join(sorted(get_wires_to_swap(gates)))
+    return ",".join(sorted(_get_wires_to_swap(gates)))

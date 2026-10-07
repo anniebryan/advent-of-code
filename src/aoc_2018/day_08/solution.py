@@ -12,10 +12,10 @@ def parse_input(puzzle_input: list[str]) -> Generator[int]:
     return (int(d) for d in re.findall(r"\d+", puzzle_input[0]))
 
 
-def process_data(data):
+def _process_data(data):
     num_children = next(data)
     num_metadata = next(data)
-    children = [process_data(data) for _ in range(num_children)]
+    children = [_process_data(data) for _ in range(num_children)]
     metadata = [next(data) for _ in range(num_metadata)]
     return children, metadata
 
@@ -27,7 +27,7 @@ def solve_part_1(puzzle_input: list[str]):
         return sum(metadata) + sum(sum_metadata(child) for child in children)
 
     data = parse_input(puzzle_input)
-    root = process_data(data)
+    root = _process_data(data)
     return sum_metadata(root)
 
 
@@ -41,5 +41,5 @@ def solve_part_2(puzzle_input: list[str]):
             return sum([value(children[m - 1]) for m in metadata if m <= len(children)])
 
     data = parse_input(puzzle_input)
-    root = process_data(data)
+    root = _process_data(data)
     return value(root)

@@ -18,7 +18,7 @@ is_end = lambda s: s == "end"
 is_small = lambda s: s.islower() and not is_end(s)
 
 
-def get_neighbors(edges):
+def _get_neighbors(edges):
     neighbors = defaultdict(set)
     for edge in edges:
         x, y = edge
@@ -29,7 +29,7 @@ def get_neighbors(edges):
     return neighbors
 
 
-def cave_generator(neighbors, part_2):
+def _cave_generator(neighbors, part_2):
     queue = deque()
     start_path = (["start"], "start", set(), None)
     queue.append(start_path)
@@ -57,11 +57,11 @@ def cave_generator(neighbors, part_2):
 
 def solve_part_1(puzzle_input: list[str]):
     edges = parse_input(puzzle_input)
-    neighbors = get_neighbors(edges)
-    return len(list(cave_generator(neighbors, False)))
+    neighbors = _get_neighbors(edges)
+    return len(list(_cave_generator(neighbors, False)))
 
 
 def solve_part_2(puzzle_input: list[str]):
     edges = parse_input(puzzle_input)
-    neighbors = get_neighbors(edges)
-    return len(list(cave_generator(neighbors, True)))
+    neighbors = _get_neighbors(edges)
+    return len(list(_cave_generator(neighbors, True)))

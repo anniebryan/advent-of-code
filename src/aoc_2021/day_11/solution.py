@@ -14,7 +14,7 @@ def parse_input(parse_input: list[str]) -> tuple[dict[tuple[int, int], int], int
     return octopus_dict, num_rows, num_cols, num_octopuses
 
 
-def get_neighbors(num_rows, num_cols, i, j):
+def _get_neighbors(num_rows, num_cols, i, j):
     locs = set()
     if i != 0:
         locs.add((i - 1, j))  # left
@@ -38,14 +38,14 @@ def get_neighbors(num_rows, num_cols, i, j):
     return locs
 
 
-def timestep(num_rows, num_cols, d):
+def _timestep(num_rows, num_cols, d):
     new_d = d
     flashed = set()
     queue = deque()
     for loc in d:
         if d[loc] == 9:
             flashed.add(loc)
-            for neighbor in get_neighbors(num_rows, num_cols, *loc):
+            for neighbor in _get_neighbors(num_rows, num_cols, *loc):
                 queue.append(neighbor)
         else:
             new_d[loc] = new_d[loc] + 1
@@ -55,7 +55,7 @@ def timestep(num_rows, num_cols, d):
         if loc not in flashed:
             if new_d[loc] == 9:
                 flashed.add(loc)
-                for neighbor in get_neighbors(num_rows, num_cols, *loc):
+                for neighbor in _get_neighbors(num_rows, num_cols, *loc):
                     queue.append(neighbor)
             else:
                 new_d[loc] = new_d[loc] + 1
@@ -66,28 +66,28 @@ def timestep(num_rows, num_cols, d):
     return new_d, len(flashed)
 
 
-def n_timesteps(octopus_dict, num_rows, num_cols, n):
+def _n_timesteps(octopus_dict, num_rows, num_cols, n):
     total_flashed = 0
     for _ in range(n):
-        octopus_dict, num_flashed = timestep(num_rows, num_cols, octopus_dict)
+        octopus_dict, num_flashed = _timestep(num_rows, num_cols, octopus_dict)
         total_flashed += num_flashed
     return total_flashed
 
 
-def run_until_all_flashed(octopus_dict, num_rows, num_cols, num_octopuses):
+def _run_until_all_flashed(octopus_dict, num_rows, num_cols, num_octopuses):
     i = 0
     while True:
         i += 1
-        octopus_dict, num_flashed = timestep(num_rows, num_cols, octopus_dict)
+        octopus_dict, num_flashed = _timestep(num_rows, num_cols, octopus_dict)
         if num_flashed == num_octopuses:
             return i
 
 
 def solve_part_1(puzzle_input: list[str]):
     octopus_dict, num_rows, num_cols, _ = parse_input(puzzle_input)
-    return n_timesteps(octopus_dict, num_rows, num_cols, 100)
+    return _n_timesteps(octopus_dict, num_rows, num_cols, 100)
 
 
 def solve_part_2(puzzle_input: list[str]):
     octopus_dict, num_rows, num_cols, num_octopuses = parse_input(puzzle_input)
-    return run_until_all_flashed(octopus_dict, num_rows, num_cols, num_octopuses)
+    return _run_until_all_flashed(octopus_dict, num_rows, num_cols, num_octopuses)

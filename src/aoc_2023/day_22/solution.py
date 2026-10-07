@@ -21,7 +21,7 @@ def parse_input(puzzle_input: list[str]) -> list[set[tuple[int, int, int]]]:
     return bricks
 
 
-def drop_bricks(bricks: list[set[tuple[int, int, int]]]) -> list[set[tuple[int, int, int]]]:
+def _drop_bricks(bricks: list[set[tuple[int, int, int]]]) -> list[set[tuple[int, int, int]]]:
     brick_map = {i: brick for i, brick in enumerate(bricks)}
     all_locs = {loc for brick in bricks for loc in brick}
     can_drop = True
@@ -39,7 +39,7 @@ def drop_bricks(bricks: list[set[tuple[int, int, int]]]) -> list[set[tuple[int, 
     return [brick_map[i] for i in sorted(brick_map)]
 
 
-def determine_supports(bricks: list[set[tuple[int, int, int]]]) -> dict[int, set[int]]:
+def _determine_supports(bricks: list[set[tuple[int, int, int]]]) -> dict[int, set[int]]:
     supported_by = defaultdict(set)
     for l1, b1 in enumerate(bricks):
         for l2, b2 in enumerate(bricks):
@@ -53,9 +53,9 @@ def determine_supports(bricks: list[set[tuple[int, int, int]]]) -> dict[int, set
 
 def solve_part_1(puzzle_input: list[str]):
     bricks = parse_input(puzzle_input)
-    bricks = drop_bricks(bricks)
+    bricks = _drop_bricks(bricks)
 
-    supported_by = determine_supports(bricks)
+    supported_by = _determine_supports(bricks)
     cannot_remove = {min(v) for v in supported_by.values() if len(v) == 1}
 
     return len(bricks) - len(cannot_remove)
@@ -63,9 +63,9 @@ def solve_part_1(puzzle_input: list[str]):
 
 def solve_part_2(puzzle_input: list[str]):
     bricks = parse_input(puzzle_input)
-    bricks = drop_bricks(bricks)
+    bricks = _drop_bricks(bricks)
 
-    supported_by = determine_supports(bricks)
+    supported_by = _determine_supports(bricks)
     cannot_remove = {min(v) for v in supported_by.values() if len(v) == 1}
 
     # inverse of supported_by

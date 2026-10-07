@@ -11,7 +11,7 @@ def parse_input(puzzle_input: list[str]) -> str:
     return puzzle_input[0]
 
 
-def destroy(p, c):
+def _destroy(p, c):
     # p: previous
     # c: current
     if p is None or len(p) == 0:
@@ -28,7 +28,7 @@ def destroy(p, c):
 
 def solve_part_1(puzzle_input: list[str]):
     s = parse_input(puzzle_input)
-    s2 = reduce(destroy, s)
+    s2 = reduce(_destroy, s)
     return len(s2)
 
 
@@ -38,7 +38,7 @@ def solve_part_2(puzzle_input: list[str]):
     for letter in string.ascii_lowercase:
         s_ = s[:]  # copies to avoid mutating
         s_ = s.replace(letter, "").replace(letter.upper(), "")
-        s_ = reduce(destroy, s_)
+        s_ = reduce(_destroy, s_)
         lengths[len(s_)] = letter
     num = min(lengths.keys())
     return f"Removing the letter {lengths[num]} yields a string of length {num}"

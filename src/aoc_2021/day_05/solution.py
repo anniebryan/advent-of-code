@@ -16,7 +16,7 @@ def parse_input(puzzle_input: list[str]) -> list[tuple[tuple[int, int], tuple[in
     return point_pairs
 
 
-def generate_diagram(point_pairs, diagonals):
+def _generate_diagram(point_pairs, diagonals):
     diagram = defaultdict(int)
     for point_pair in point_pairs:
         ((x1, y1), (x2, y2)) = point_pair
@@ -40,11 +40,11 @@ def generate_diagram(point_pairs, diagonals):
 
 def solve_part_1(puzzle_input: list[str]):
     point_pairs = parse_input(puzzle_input)
-    diagram = generate_diagram(point_pairs, False)
+    diagram = _generate_diagram(point_pairs, False)
     return len([key for key in diagram if diagram[key] >= 2])
 
 
 def solve_part_2(puzzle_input: list[str]):
     point_pairs = parse_input(puzzle_input)
-    diagram = generate_diagram(point_pairs, True)
+    diagram = _generate_diagram(point_pairs, True)
     return len([key for key in diagram if diagram[key] >= 2])

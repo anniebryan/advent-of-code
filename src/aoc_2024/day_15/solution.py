@@ -25,7 +25,7 @@ def parse_input(puzzle_input: list[str], part_2: bool) -> tuple[Grid, str]:
     return grid, moves
 
 
-def move_robot(grid: Grid, robot: tuple[int, int], move: str, part_2: bool) -> tuple[int, int]:
+def _move_robot(grid: Grid, robot: tuple[int, int], move: str, part_2: bool) -> tuple[int, int]:
     move_i, move_j = MOVE_TO_DIR[move]
     robot_i, robot_j = robot
     new_i, new_j = robot_i + move_i, robot_j + move_j
@@ -80,7 +80,7 @@ def move_robot(grid: Grid, robot: tuple[int, int], move: str, part_2: bool) -> t
                 return (new_i, new_j)
 
 
-def tot_gps_coords(grid: Grid, part_2: bool) -> int:
+def _tot_gps_coords(grid: Grid, part_2: bool) -> int:
     tot = 0
     for i in range(grid.height):
         for j in range(grid.width):
@@ -98,9 +98,9 @@ def solve_part_1(puzzle_input: list[str]):
     robot = grid.where("@")[0]
 
     for move in moves:
-        robot = move_robot(grid, robot, move, False)
+        robot = _move_robot(grid, robot, move, False)
 
-    return tot_gps_coords(grid, False)
+    return _tot_gps_coords(grid, False)
 
 
 def solve_part_2(puzzle_input: list[str]):
@@ -108,6 +108,6 @@ def solve_part_2(puzzle_input: list[str]):
     robot = grid.where("@")[0]
 
     for move in moves:
-        robot = move_robot(grid, robot, move, True)
+        robot = _move_robot(grid, robot, move, True)
 
-    return tot_gps_coords(grid, True)
+    return _tot_gps_coords(grid, True)

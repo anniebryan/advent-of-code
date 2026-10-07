@@ -15,7 +15,7 @@ def parse_input(puzzle_input: list[str]) -> tuple[int, list[tuple[int, int]]]:
     return max_total_distance, points
 
 
-def get_min_max_bounds(points):
+def _get_min_max_bounds(points):
     x_min = min(points, key=lambda a: a[0])[0]
     x_max = max(points, key=lambda a: a[0])[0]
     y_min = min(points, key=lambda a: a[1])[1]
@@ -23,7 +23,7 @@ def get_min_max_bounds(points):
     return x_min, x_max, y_min, y_max
 
 
-def manhattan(p1, p2):
+def _manhattan(p1, p2):
     """
     returns the manhattan distance between p1 and p2
     """
@@ -32,25 +32,25 @@ def manhattan(p1, p2):
     return abs(p1_x - p2_x) + abs(p1_y - p2_y)
 
 
-def distances(p1, points):
+def _distances(p1, points):
     """
     returns the distance from p1 to all points
     """
     d = []
     for i, p2 in enumerate(points):
-        dist = manhattan(p1, p2)
+        dist = _manhattan(p1, p2)
         d.append((dist, i))
     return sorted(d)
 
 
 def solve_part_1(puzzle_input: list[str]):
     _, points = parse_input(puzzle_input)
-    x_min, x_max, y_min, y_max = get_min_max_bounds(points)
+    x_min, x_max, y_min, y_max = _get_min_max_bounds(points)
     closest = defaultdict(int)
     extend_to_inf = set()
     for x in range(x_min, x_max + 1):
         for y in range(y_min, y_max + 1):
-            d = distances((x, y), points)
+            d = _distances((x, y), points)
             if d[0][0] != d[1][0]:
                 closest[d[0][1]] += 1
                 if x in [x_min, x_max] or y in [y_min, y_max]:  # perimeter
@@ -62,11 +62,11 @@ def solve_part_1(puzzle_input: list[str]):
 
 def solve_part_2(puzzle_input: list[str]):
     max_total_distance, points = parse_input(puzzle_input)
-    x_min, x_max, y_min, y_max = get_min_max_bounds(points)
+    x_min, x_max, y_min, y_max = _get_min_max_bounds(points)
     region = set()
     for x in range(x_min, x_max + 1):
         for y in range(y_min, y_max + 1):
-            dists = distances((x, y), points)
+            dists = _distances((x, y), points)
             total_d = sum([d[0] for d in dists])
             if total_d < max_total_distance:
                 region.add((x, y))

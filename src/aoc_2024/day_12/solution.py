@@ -9,7 +9,7 @@ from collections.abc import Iterator
 from aoc_utils import Grid
 
 
-def fill_region(g: Grid, i: int, j: int) -> set[tuple[int, int]]:
+def _fill_region(g: Grid, i: int, j: int) -> set[tuple[int, int]]:
     # BFS
     region = {(i, j)}
     q = deque([(i, j)])
@@ -23,13 +23,13 @@ def fill_region(g: Grid, i: int, j: int) -> set[tuple[int, int]]:
     return region
 
 
-def get_all_regions(puzzle_input: list[str]) -> Iterator[set[tuple[int, int]]]:
+def _get_all_regions(puzzle_input: list[str]) -> Iterator[set[tuple[int, int]]]:
     g = Grid.from_puzzle_input(puzzle_input)
     all_seen = set()
     for i, j in g:
         if (i, j) in all_seen:
             continue
-        region = fill_region(g, i, j)
+        region = _fill_region(g, i, j)
         yield region
         all_seen |= region
 
@@ -37,7 +37,7 @@ def get_all_regions(puzzle_input: list[str]) -> Iterator[set[tuple[int, int]]]:
 UndirectedEdge = tuple[tuple[int, int], tuple[int, int]]
 
 
-def get_all_perimeter_edges(region: set[tuple[int, int]]) -> Iterator[UndirectedEdge]:
+def _get_all_perimeter_edges(region: set[tuple[int, int]]) -> Iterator[UndirectedEdge]:
     for i, j in region:
         for di, dj in [(-1, 0), (0, 1), (1, 0), (0, -1)]:
             if (i + di, j + dj) not in region:
@@ -47,31 +47,18 @@ def get_all_perimeter_edges(region: set[tuple[int, int]]) -> Iterator[Undirected
                 yield ((si, sj), (ei, ej))
 
 
-def calc_perimeter(region: set[tuple[int, int]]) -> int:
+def _calc_perimeter(region: set[tuple[int, int]]) -> int:
     perim = 0
-    for _ in get_all_perimeter_edges(region):
+    for _ in _get_all_perimeter_edges(region):
         perim += 1
     return perim
 
 
-def get_dir(curr, prev) -> str:
-    """Return "UD" for up and down, "LR" for left and right"""
-    if prev is None:
-        return None
-    (ci, cj) = curr
-    (pi, pj) = prev
-    if ci == pi:
-        return "LR"
-    if cj == pj:
-        return "UD"
-    raise ValueError(f"Unexpected {curr=} {prev=}")
-
-
-def calc_num_sides(region: set[tuple[int, int]]) -> int:
+def _calc_num_sides(region: set[tuple[int, int]]) -> int:
     # equivalent to counting the number of corners
     num_corners = 0
     vertex_to_edges = defaultdict(set)
-    for start, end in get_all_perimeter_edges(region):
+    for start, end in _get_all_perimeter_edges(region):
         vertex_to_edges[start].add(end)
         vertex_to_edges[end].add(start)
     for s in vertex_to_edges.values():
@@ -86,17 +73,17 @@ def calc_num_sides(region: set[tuple[int, int]]) -> int:
 
 def solve_part_1(puzzle_input: list[str]):
     tot = 0
-    for region in get_all_regions(puzzle_input):
+    for region in _get_all_regions(puzzle_input):
         area = len(region)
-        perimeter = calc_perimeter(region)
+        perimeter = _calc_perimeter(region)
         tot += area * perimeter
     return tot
 
 
 def solve_part_2(puzzle_input: list[str]):
     tot = 0
-    for region in get_all_regions(puzzle_input):
+    for region in _get_all_regions(puzzle_input):
         area = len(region)
-        num_sides = calc_num_sides(region)
+        num_sides = _calc_num_sides(region)
         tot += area * num_sides
     return tot

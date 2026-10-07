@@ -12,7 +12,7 @@ def parse_input(puzzle_input: list[str]) -> list[tuple[int, int]]:
     return locs
 
 
-def any_edges_intersect(
+def _any_edges_intersect(
     x1: int,
     y1: int,
     x2: int,
@@ -52,6 +52,6 @@ def solve_part_2(puzzle_input: list[str]):
         for x2, y2 in locs:
             rect_size = (abs(x2 - x1) + 1) * (abs(y2 - y1) + 1)
             if rect_size > max_rect_size:
-                if not any_edges_intersect(x1, y1, x2, y2, edges):
+                if not _any_edges_intersect(x1, y1, x2, y2, edges):
                     max_rect_size = max(max_rect_size, rect_size)
     return max_rect_size

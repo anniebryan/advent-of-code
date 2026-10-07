@@ -12,7 +12,7 @@ def parse_input(puzzle_input: list[str]) -> list[tuple[int, tuple[int, ...]]]:
     return equations
 
 
-def can_be_true(value: int, nums: tuple[int], memo: dict, part_2: bool) -> bool:
+def _can_be_true(value: int, nums: tuple[int], memo: dict, part_2: bool) -> bool:
     if (value, nums) in memo:
         return memo[(value, nums)]
 
@@ -25,17 +25,17 @@ def can_be_true(value: int, nums: tuple[int], memo: dict, part_2: bool) -> bool:
         return memo[(value, nums)]
 
     if value % nums[-1] == 0:
-        if can_be_true(int(value / nums[-1]), nums[:-1], memo, part_2):
+        if _can_be_true(int(value / nums[-1]), nums[:-1], memo, part_2):
             memo[(value, nums)] = True
             return True
 
-    if can_be_true(value - nums[-1], nums[:-1], memo, part_2):
+    if _can_be_true(value - nums[-1], nums[:-1], memo, part_2):
         memo[(value, nums)] = True
         return True
 
     if part_2:
         if str(value).endswith(str(nums[-1])):
-            if can_be_true(int(str(value)[: -len(str(nums[-1]))]), nums[:-1], memo, part_2):
+            if _can_be_true(int(str(value)[: -len(str(nums[-1]))]), nums[:-1], memo, part_2):
                 memo[(value, nums)] = True
                 return True
 
@@ -47,7 +47,7 @@ def solve_part_1(puzzle_input: list[str]):
     equations = parse_input(puzzle_input)
     tot = 0
     for value, nums in equations:
-        if can_be_true(value, nums, {}, False):
+        if _can_be_true(value, nums, {}, False):
             tot += value
     return tot
 
@@ -56,6 +56,6 @@ def solve_part_2(puzzle_input: list[str]):
     equations = parse_input(puzzle_input)
     tot = 0
     for value, nums in equations:
-        if can_be_true(value, nums, {}, True):
+        if _can_be_true(value, nums, {}, True):
             tot += value
     return tot

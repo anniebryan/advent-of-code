@@ -49,7 +49,7 @@ def solve_part_1(puzzle_input: list[str]):
     return max(dists[end])
 
 
-def build_graph(grid: Grid) -> dict[tuple[int, int], dict[tuple[int, int], int]]:
+def _build_graph(grid: Grid) -> dict[tuple[int, int], dict[tuple[int, int], int]]:
     nodes = {(i, j) for (i, j) in grid if grid.at(i, j) != "#" and len(list(grid.neighbors((i, j)))) != 2}
 
     graph = {n: {} for n in nodes}
@@ -75,7 +75,7 @@ def build_graph(grid: Grid) -> dict[tuple[int, int], dict[tuple[int, int], int]]
     return graph
 
 
-def max_path_length_dfs(
+def _max_path_length_dfs(
     graph: dict[tuple[int, int], dict[tuple[int, int], int]],
     node: tuple[int, int],
     end: tuple[int, int],
@@ -88,7 +88,7 @@ def max_path_length_dfs(
     for node, weight in graph[node].items():
         if node in visited:
             continue
-        best = max(best, weight + max_path_length_dfs(graph, node, end, visited | {node}))
+        best = max(best, weight + _max_path_length_dfs(graph, node, end, visited | {node}))
 
     return best
 
@@ -97,5 +97,5 @@ def solve_part_2(puzzle_input: list[str]):
     grid = parse_input(puzzle_input)
     start, end = grid.where("S")[0], grid.where("E")[0]
 
-    graph = build_graph(grid)
-    return max_path_length_dfs(graph, start, end, {start})
+    graph = _build_graph(grid)
+    return _max_path_length_dfs(graph, start, end, {start})

@@ -10,7 +10,7 @@ def parse_input(puzzle_input: list[str]) -> tuple[bool, list[int]]:
     return replace, ints
 
 
-def handle_opcode(i: int, ints: list):
+def _handle_opcode(i: int, ints: list):
     """
     :param i: index of an opcode
     ints[i] is either 1, 2, or 99
@@ -34,13 +34,13 @@ def handle_opcode(i: int, ints: list):
         return new_ints
 
 
-def run_until_halt(ints: list):
+def _run_until_halt(ints: list):
     i = 0
-    prev_ints, new_ints = ints[:], handle_opcode(i, ints)
+    prev_ints, new_ints = ints[:], _handle_opcode(i, ints)
     while type(new_ints) is not str:
         prev_ints = new_ints
         i += 4
-        new_ints = handle_opcode(i, prev_ints)
+        new_ints = _handle_opcode(i, prev_ints)
     if new_ints == "halt":
         return prev_ints
     else:
@@ -52,7 +52,7 @@ def solve_part_1(puzzle_input: list[str]):
     if replace:
         ints[1] = 12
         ints[2] = 2
-    return run_until_halt(ints)[0]
+    return _run_until_halt(ints)[0]
 
 
 def solve_part_2(puzzle_input: list[str]):
@@ -64,7 +64,7 @@ def solve_part_2(puzzle_input: list[str]):
         for verb in range(100):
             new_ints = ints[:]
             new_ints[1], new_ints[2] = noun, verb
-            new_ints = run_until_halt(new_ints)
+            new_ints = _run_until_halt(new_ints)
             if type(new_ints) is not str:
                 if new_ints[0] == desired_output:
                     return 100 * noun + verb

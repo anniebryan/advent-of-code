@@ -17,7 +17,7 @@ def parse_input(puzzle_input: list[str]) -> tuple[list[tuple[int, int]], list[tu
     return dots, instructions
 
 
-def fold(dots, dir, val):
+def _fold(dots, dir, val):
     new_dots = set()
     for dot in dots:
         x, y = dot
@@ -31,7 +31,7 @@ def fold(dots, dir, val):
     return new_dots
 
 
-def visualize(dots):
+def _visualize(dots):
     max_x = max([dot[0] for dot in dots])
     max_y = max([dot[1] for dot in dots])
 
@@ -45,12 +45,12 @@ def visualize(dots):
 def solve_part_1(puzzle_input: list[str]):
     dots, instructions = parse_input(puzzle_input)
     dir, val = instructions[0]
-    return len(fold(dots, dir, val))
+    return len(_fold(dots, dir, val))
 
 
 def solve_part_2(puzzle_input: list[str]):
     dots, instructions = parse_input(puzzle_input)
     for instruction in instructions:
         dir, val = instruction
-        dots = fold(dots, dir, val)
-    return visualize(dots)
+        dots = _fold(dots, dir, val)
+    return _visualize(dots)

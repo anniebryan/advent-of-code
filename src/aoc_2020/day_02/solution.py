@@ -15,7 +15,7 @@ def parse_input(puzzle_input: list[str]) -> list[tuple[int, int, str, str]]:
     return passwords
 
 
-def get_password_char_count(password, c):
+def _get_password_char_count(password, c):
     count = 0
     for char in password:
         if char == c:
@@ -23,11 +23,11 @@ def get_password_char_count(password, c):
     return count
 
 
-def get_chars_at(password, i, j):
+def _get_chars_at(password, i, j):
     return {password[i - 1], password[j - 1]}
 
 
-def count_valid_passwords(puzzle_input, policy_one):
+def _count_valid_passwords(puzzle_input, policy_one):
     """
     policy one: a password is valid if the number of times the given
     character appears is between low and high inclusive
@@ -40,18 +40,18 @@ def count_valid_passwords(puzzle_input, policy_one):
     for password in passwords:
         i, j, c, p = password
         if policy_one:
-            if i <= get_password_char_count(p, c) <= j:
+            if i <= _get_password_char_count(p, c) <= j:
                 num_valid_passwords += 1
         else:
-            chars = get_chars_at(p, i, j)
+            chars = _get_chars_at(p, i, j)
             if c in chars and len(chars) == 2:
                 num_valid_passwords += 1
     return num_valid_passwords
 
 
 def solve_part_1(puzzle_input: list[str]):
-    return count_valid_passwords(puzzle_input, True)
+    return _count_valid_passwords(puzzle_input, True)
 
 
 def solve_part_2(puzzle_input: list[str]):
-    return count_valid_passwords(puzzle_input, False)
+    return _count_valid_passwords(puzzle_input, False)

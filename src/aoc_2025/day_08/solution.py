@@ -18,7 +18,7 @@ def parse_input(puzzle_input: list[str]) -> tuple[int, list[tuple[int, int, int]
     return num_connections, coordinates
 
 
-def get_dists(coordinates: list[tuple[int, int, int]]) -> dict[int, tuple]:
+def _get_dists(coordinates: list[tuple[int, int, int]]) -> dict[int, tuple]:
     # (i, j) -> squared distance between coordinates[i] and coordinates[j]
     sq_dists = {}
     for i, (x1, y1, z1) in enumerate(coordinates):
@@ -37,7 +37,7 @@ def get_dists(coordinates: list[tuple[int, int, int]]) -> dict[int, tuple]:
 
 def solve_part_1(puzzle_input: list[str]):
     num_connections, coordinates = parse_input(puzzle_input)
-    dists = get_dists(coordinates)
+    dists = _get_dists(coordinates)
 
     g = nx.Graph()
     g.add_nodes_from(coordinates)
@@ -52,7 +52,7 @@ def solve_part_1(puzzle_input: list[str]):
 
 def solve_part_2(puzzle_input: list[str]):
     _, coordinates = parse_input(puzzle_input)
-    dists = get_dists(coordinates)
+    dists = _get_dists(coordinates)
 
     g = nx.Graph()
     g.add_nodes_from(coordinates)

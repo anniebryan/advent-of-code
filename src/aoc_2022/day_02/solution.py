@@ -12,7 +12,7 @@ def parse_input(puzzle_input: list[str]) -> list[tuple[str, str]]:
     return rows
 
 
-def get_score(opp, me, part_1):
+def _get_score(opp, me, part_1):
     opp_move = {"A": 0, "B": 1, "C": 2}[opp]
 
     if part_1:
@@ -27,9 +27,9 @@ def get_score(opp, me, part_1):
 
 def solve_part_1(puzzle_input: list[str]):
     rows = parse_input(puzzle_input)
-    return sum([get_score(opp, me, True) for opp, me in rows])
+    return sum([_get_score(opp, me, True) for opp, me in rows])
 
 
 def solve_part_2(puzzle_input: list[str]):
     rows = parse_input(puzzle_input)
-    return sum([get_score(opp, me, False) for opp, me in rows])
+    return sum([_get_score(opp, me, False) for opp, me in rows])

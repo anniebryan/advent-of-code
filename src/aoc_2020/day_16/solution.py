@@ -8,15 +8,15 @@ from math import prod
 
 def parse_input(puzzle_input: list[str]) -> tuple[dict[str, set[int]], list[int], list[list[int]]]:
     i = puzzle_input.index("")
-    fields = process_fields(puzzle_input[:i])
+    fields = _process_fields(puzzle_input[:i])
     tickets = puzzle_input[i + 1 :]
     i = tickets.index("")
-    my_ticket = process_tickets(tickets[1:i])[0]
-    nearby_tickets = process_tickets(tickets[i + 2 :])
+    my_ticket = _process_tickets(tickets[1:i])[0]
+    nearby_tickets = _process_tickets(tickets[i + 2 :])
     return fields, my_ticket, nearby_tickets
 
 
-def process_fields(ls):
+def _process_fields(ls):
     fields = {}
     for field in ls:
         vals = set()
@@ -28,18 +28,18 @@ def process_fields(ls):
     return fields
 
 
-def process_tickets(ls):
+def _process_tickets(ls):
     return [[int(i) for i in ticket.split(",")] for ticket in ls]
 
 
-def all_valid(ticket, all_values):
+def _all_valid(ticket, all_values):
     for val in ticket:
         if val not in all_values:
             return False
     return True
 
 
-def get_invalid_values(fields, nearby_tickets):
+def _get_invalid_values(fields, nearby_tickets):
     all_values = {n for s in fields.values() for n in s}
     for ticket in nearby_tickets:
         for val in ticket:
@@ -47,13 +47,13 @@ def get_invalid_values(fields, nearby_tickets):
                 yield val
 
 
-def get_valid_tickets(fields, nearby_tickets):
+def _get_valid_tickets(fields, nearby_tickets):
     all_values = {n for s in fields.values() for n in s}
-    return fields, [ticket for ticket in nearby_tickets if all_valid(ticket, all_values)]
+    return fields, [ticket for ticket in nearby_tickets if _all_valid(ticket, all_values)]
 
 
-def get_potential_order(fields, nearby_tickets):
-    fields, valid_tickets = get_valid_tickets(fields, nearby_tickets)
+def _get_potential_order(fields, nearby_tickets):
+    fields, valid_tickets = _get_valid_tickets(fields, nearby_tickets)
     field_names = set(fields.keys())
     potential_orders = {i: field_names for i in range(len(valid_tickets[0]))}
     for ticket in valid_tickets:
@@ -62,9 +62,9 @@ def get_potential_order(fields, nearby_tickets):
     return potential_orders
 
 
-def get_field_order(fields, nearby_tickets):
+def _get_field_order(fields, nearby_tickets):
     final_order = {}
-    potential_orders = get_potential_order(fields, nearby_tickets)
+    potential_orders = _get_potential_order(fields, nearby_tickets)
     while potential_orders:
         removed_i = set()
         fields_to_remove = set()
@@ -82,8 +82,8 @@ def get_field_order(fields, nearby_tickets):
     return final_order
 
 
-def get_values_starting_with(fields, my_ticket, nearby_tickets, word):
-    final_order = get_field_order(fields, nearby_tickets)
+def _get_values_starting_with(fields, my_ticket, nearby_tickets, word):
+    final_order = _get_field_order(fields, nearby_tickets)
     field_names = fields.keys()
     n = len(word)
     field_names_starting = {name for name in field_names if name[:n] == word}
@@ -94,9 +94,9 @@ def get_values_starting_with(fields, my_ticket, nearby_tickets, word):
 
 def solve_part_1(puzzle_input: list[str]):
     fields, _, nearby_tickets = parse_input(puzzle_input)
-    return sum(get_invalid_values(fields, nearby_tickets))
+    return sum(_get_invalid_values(fields, nearby_tickets))
 
 
 def solve_part_2(puzzle_input: list[str]):
     fields, my_ticket, nearby_tickets = parse_input(puzzle_input)
-    return prod(get_values_starting_with(fields, my_ticket, nearby_tickets, "departure"))
+    return prod(_get_values_starting_with(fields, my_ticket, nearby_tickets, "departure"))

@@ -10,7 +10,7 @@ def parse_input(puzzle_input: list[str]) -> list[list[int]]:
     return [[int(x) for x in re.findall(r"-?\d+", i)] for i in puzzle_input]
 
 
-def get_boxes(data):
+def _get_boxes(data):
     boxes = []
     for i in range(20000):
         minx, maxx, miny, maxy = 10000, 0, 10000, 0
@@ -27,13 +27,13 @@ def get_boxes(data):
     return boxes
 
 
-def get_box_size(box):
+def _get_box_size(box):
     maxx, minx, maxy, miny = box
     return maxx - minx + maxy - miny
 
 
-def get_smallest_box(boxes):
-    answer_box = min(get_box_size(box) for box in boxes)
+def _get_smallest_box(boxes):
+    answer_box = min(_get_box_size(box) for box in boxes)
     for i, box in enumerate(boxes):
         maxx, minx, maxy, miny = box
         if answer_box == maxx - minx + maxy - miny:
@@ -43,8 +43,8 @@ def get_smallest_box(boxes):
 
 def solve_part_1(puzzle_input: list[str]):
     data = parse_input(puzzle_input)
-    boxes = get_boxes(data)
-    i, box = get_smallest_box(boxes)
+    boxes = _get_boxes(data)
+    i, box = _get_smallest_box(boxes)
     maxx, minx, maxy, miny = box
 
     grid = [[" "] * (maxx - minx + 1) for j in range(miny, maxy + 1)]
@@ -59,6 +59,6 @@ def solve_part_1(puzzle_input: list[str]):
 
 def solve_part_2(puzzle_input: list[str]):
     data = parse_input(puzzle_input)
-    boxes = get_boxes(data)
-    i, _ = get_smallest_box(boxes)
+    boxes = _get_boxes(data)
+    i, _ = _get_smallest_box(boxes)
     return i

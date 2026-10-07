@@ -60,7 +60,7 @@ def parse_input(puzzle_input: list[str]) -> dict[str, Monkey]:
     return monkeys
 
 
-def set_equal(monkeys):
+def _set_equal(monkeys):
     root_monkey = monkeys["root"]
     monkeys["humn"].number = "X"
     target_value = monkeys[root_monkey.monkey_two_name].get_number(monkeys)
@@ -85,4 +85,4 @@ def solve_part_1(puzzle_input: list[str]):
 
 def solve_part_2(puzzle_input: list[str]):
     monkeys = parse_input(puzzle_input)
-    return set_equal(monkeys)
+    return _set_equal(monkeys)

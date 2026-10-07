@@ -26,7 +26,7 @@ def parse_input(puzzle_input: list[str]) -> tuple[dict[int, list[str]], list[tup
     return crates, instructions
 
 
-def execute_instruction(instruction, crates, part_2):
+def _execute_instruction(instruction, crates, part_2):
     a, b, c = instruction
     elems = [crates[b].pop() for _ in range(a)]
     if part_2:
@@ -36,24 +36,24 @@ def execute_instruction(instruction, crates, part_2):
     return crates
 
 
-def execute_instructions(crates, instructions, part_2):
+def _execute_instructions(crates, instructions, part_2):
     for instruction in instructions:
-        crates = execute_instruction(instruction, crates, part_2)
+        crates = _execute_instruction(instruction, crates, part_2)
     return crates
 
 
-def topmost_crates(crates):
+def _topmost_crates(crates):
     topmost = [crates[i][-1] for i in sorted(crates.keys())]
     return "".join(topmost)
 
 
 def solve_part_1(puzzle_input: list[str]):
     crates, instructions = parse_input(puzzle_input)
-    crates = execute_instructions(crates, instructions, False)
-    return topmost_crates(crates)
+    crates = _execute_instructions(crates, instructions, False)
+    return _topmost_crates(crates)
 
 
 def solve_part_2(puzzle_input: list[str]):
     crates, instructions = parse_input(puzzle_input)
-    crates = execute_instructions(crates, instructions, True)
-    return topmost_crates(crates)
+    crates = _execute_instructions(crates, instructions, True)
+    return _topmost_crates(crates)

@@ -13,7 +13,7 @@ def parse_input(puzzle_input: list[str]) -> Grid:
     return Grid.from_puzzle_input(puzzle_input)
 
 
-def tilt(g: Grid, direction: Literal["N", "S", "E", "W"]) -> Grid:
+def _tilt(g: Grid, direction: Literal["N", "S", "E", "W"]) -> Grid:
     if direction == "N":
         for j in range(g.width):
             cube_ixs = [i for i in range(g.height) if g.at(i, j) == "#"][::-1]
@@ -56,7 +56,7 @@ def tilt(g: Grid, direction: Literal["N", "S", "E", "W"]) -> Grid:
     return g
 
 
-def total_load(g: Grid) -> int:
+def _total_load(g: Grid) -> int:
     tot = 0
     for j in range(g.width):
         for i in range(g.height):
@@ -65,13 +65,13 @@ def total_load(g: Grid) -> int:
     return tot
 
 
-def cycle_n_times(g: Grid, n: int) -> Grid:
+def _cycle_n_times(g: Grid, n: int) -> Grid:
     g_to_ix = {str(g): 0}
     ix_to_g = {0: g}
 
     for i in range(1, n + 1):
         for direction in "NWSE":
-            g = tilt(g, direction)
+            g = _tilt(g, direction)
 
         # detect cycle
         if str(g) in g_to_ix:
@@ -86,11 +86,11 @@ def cycle_n_times(g: Grid, n: int) -> Grid:
 
 def solve_part_1(puzzle_input: list[str]):
     g = parse_input(puzzle_input)
-    g = tilt(g, "N")
-    return total_load(g)
+    g = _tilt(g, "N")
+    return _total_load(g)
 
 
 def solve_part_2(puzzle_input: list[str]):
     g = parse_input(puzzle_input)
-    g = cycle_n_times(g, 1000000000)
-    return total_load(g)
+    g = _cycle_n_times(g, 1000000000)
+    return _total_load(g)

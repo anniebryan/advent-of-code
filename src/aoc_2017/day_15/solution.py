@@ -16,7 +16,7 @@ def parse_input(puzzle_input: list[str]):
     return (a, b)
 
 
-def generator_a(prev_a: int, part_2: bool) -> int:
+def _generator_a(prev_a: int, part_2: bool) -> int:
     a = (prev_a * FACTOR_A) % DIVISOR
     if not part_2:
         return a
@@ -26,7 +26,7 @@ def generator_a(prev_a: int, part_2: bool) -> int:
     return a
 
 
-def generator_b(prev_b: int, part_2: bool) -> int:
+def _generator_b(prev_b: int, part_2: bool) -> int:
     b = (prev_b * FACTOR_B) % DIVISOR
     if not part_2:
         return b
@@ -36,7 +36,7 @@ def generator_b(prev_b: int, part_2: bool) -> int:
     return b
 
 
-def same_lower_16_bits(a: int, b: int) -> bool:
+def _same_lower_16_bits(a: int, b: int) -> bool:
     return (a % (2**16)) == (b % (2**16))
 
 
@@ -45,9 +45,9 @@ def solve_part_1(puzzle_input: list[str]):
     final_count = 0
     for _ in range(NUM_PAIRS_PART_1):
         prev_a, prev_b = a, b
-        a = generator_a(prev_a, False)
-        b = generator_b(prev_b, False)
-        if same_lower_16_bits(a, b):
+        a = _generator_a(prev_a, False)
+        b = _generator_b(prev_b, False)
+        if _same_lower_16_bits(a, b):
             final_count += 1
     return final_count
 
@@ -57,8 +57,8 @@ def solve_part_2(puzzle_input: list[str]):
     final_count = 0
     for _ in range(NUM_PAIRS_PART_2):
         prev_a, prev_b = a, b
-        a = generator_a(prev_a, True)
-        b = generator_b(prev_b, True)
-        if same_lower_16_bits(a, b):
+        a = _generator_a(prev_a, True)
+        b = _generator_b(prev_b, True)
+        if _same_lower_16_bits(a, b):
             final_count += 1
     return final_count

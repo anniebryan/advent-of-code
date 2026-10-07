@@ -29,7 +29,7 @@ def parse_input(puzzle_input: list[str], part_2: bool) -> list[Blueprint]:
     return blueprints
 
 
-def neighbors(blueprint: Blueprint, materials, robots, prev_skipped, time_remaining):
+def _neighbors(blueprint: Blueprint, materials, robots, prev_skipped, time_remaining):
     (ore, clay, obsidian, _) = materials
     (ore_robots, clay_robots, obsidian_robots, _) = robots
     new_values = tuple([i + j for (i, j) in zip(materials, robots)])
@@ -108,7 +108,7 @@ def neighbors(blueprint: Blueprint, materials, robots, prev_skipped, time_remain
         yield (new_materials, new_robots, skipped)
 
 
-def max_num_geodes(blueprint: Blueprint, init_materials, init_robots, total_time):
+def _max_num_geodes(blueprint: Blueprint, init_materials, init_robots, total_time):
     queue = deque()
     seen = set()
 
@@ -129,7 +129,7 @@ def max_num_geodes(blueprint: Blueprint, init_materials, init_robots, total_time
                 best_path = prev
             continue
 
-        for neighbor in neighbors(blueprint, materials, robots, skipped, t):
+        for neighbor in _neighbors(blueprint, materials, robots, skipped, t):
             (neighbor_materials, neighbor_robots, neighbor_skipped) = neighbor
             key = (neighbor_materials, neighbor_robots, neighbor_skipped, t - 1)
             if key not in seen:
@@ -143,7 +143,7 @@ def solve_part_1(puzzle_input: list[str]):
     blueprints = parse_input(puzzle_input, False)
     quality = []
     for blueprint in blueprints:
-        max_geodes, _ = max_num_geodes(blueprint, (0, 0, 0, 0), (1, 0, 0, 0), 24)
+        max_geodes, _ = _max_num_geodes(blueprint, (0, 0, 0, 0), (1, 0, 0, 0), 24)
         quality.append(max_geodes * blueprint.id)
     return sum(quality)
 
@@ -152,6 +152,6 @@ def solve_part_2(puzzle_input: list[str]):
     blueprints = parse_input(puzzle_input, True)
     product = 1
     for blueprint in blueprints:
-        max_geodes, _ = max_num_geodes(blueprint, (0, 0, 0, 0), (1, 0, 0, 0), 32)
+        max_geodes, _ = _max_num_geodes(blueprint, (0, 0, 0, 0), (1, 0, 0, 0), 32)
         product *= max_geodes
     return product

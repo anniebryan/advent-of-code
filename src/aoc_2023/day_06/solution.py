@@ -16,7 +16,7 @@ def parse_input(puzzle_input: list[str], part_2: bool) -> list[tuple[int, int]]:
     return list(zip(times, dists))
 
 
-def num_ways_to_win(time, dist_record):
+def _num_ways_to_win(time, dist_record):
     num_ways = 0
     for num_ms in range(time + 1):
         distance_traveled = num_ms * (time - num_ms)
@@ -29,10 +29,10 @@ def solve_part_1(puzzle_input: list[str]):
     races = parse_input(puzzle_input, False)
     all_num_ways = []
     for time, dist_record in races:
-        all_num_ways.append(num_ways_to_win(time, dist_record))
+        all_num_ways.append(_num_ways_to_win(time, dist_record))
     return prod(all_num_ways)
 
 
 def solve_part_2(puzzle_input: list[str]):
     time, dist_record = parse_input(puzzle_input, True)[0]
-    return num_ways_to_win(time, dist_record)
+    return _num_ways_to_win(time, dist_record)

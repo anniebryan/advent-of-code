@@ -23,7 +23,7 @@ class Outcome(Enum):
         raise ValueError(f"Invalid Outcome: {self}")
 
 
-def parse_outcome(outcome: str) -> "Outcome | Rule | str":
+def _parse_outcome(outcome: str) -> "Outcome | Rule | str":
     if "," in outcome:
         return Rule(outcome)
     if outcome == "A":
@@ -44,8 +44,8 @@ class Rule:
         self.cond = lambda x: (x > self.threshold) if self.sign == ">" else (x < self.threshold)
 
         outcome_if_true, outcome_if_false = rest.split(",", 1)
-        self.outcome_if_true = parse_outcome(outcome_if_true)
-        self.outcome_if_false = parse_outcome(outcome_if_false)
+        self.outcome_if_true = _parse_outcome(outcome_if_true)
+        self.outcome_if_false = _parse_outcome(outcome_if_false)
 
     def __repr__(self) -> str:
         return (
@@ -86,17 +86,17 @@ def parse_input(puzzle_input: list[str]) -> tuple[dict[str, Rule], list[dict[str
     return rules, all_parts
 
 
-def part_is_accepted(part: dict[str, int], rules: dict[str, Rule], rule_name: str) -> bool:
+def _part_is_accepted(part: dict[str, int], rules: dict[str, Rule], rule_name: str) -> bool:
     rule = rules[rule_name]
     outcome = rule.execute(**part)
     if outcome == Outcome.ACCEPT:
         return True
     if outcome == Outcome.REJECT:
         return False
-    return part_is_accepted(part, rules, outcome)
+    return _part_is_accepted(part, rules, outcome)
 
 
-def num_combinations_accepted(
+def _num_combinations_accepted(
     rules: dict[str, Rule],
     rule: Rule,
     **kwargs: int,
@@ -123,9 +123,9 @@ def num_combinations_accepted(
                     max(kwargs[f"{v}_max"] - kwargs[f"{v}_min"] + 1, 0) for v in "xmas" if v != rule.varname
                 )
             elif isinstance(rule.outcome_if_true, Rule):
-                num_combinations += num_combinations_accepted(rules, rule.outcome_if_true, **kwargs)
+                num_combinations += _num_combinations_accepted(rules, rule.outcome_if_true, **kwargs)
             else:
-                num_combinations += num_combinations_accepted(rules, rules[rule.outcome_if_true], **kwargs)
+                num_combinations += _num_combinations_accepted(rules, rules[rule.outcome_if_true], **kwargs)
 
     if rule.outcome_if_false != Outcome.REJECT:
         if rule.sign == "<":
@@ -144,9 +144,9 @@ def num_combinations_accepted(
                     max(kwargs[f"{v}_max"] - kwargs[f"{v}_min"] + 1, 0) for v in "xmas" if v != rule.varname
                 )
             elif isinstance(rule.outcome_if_false, Rule):
-                num_combinations += num_combinations_accepted(rules, rule.outcome_if_false, **kwargs)
+                num_combinations += _num_combinations_accepted(rules, rule.outcome_if_false, **kwargs)
             elif rule.outcome_if_false != Outcome.REJECT:
-                num_combinations += num_combinations_accepted(rules, rules[rule.outcome_if_false], **kwargs)
+                num_combinations += _num_combinations_accepted(rules, rules[rule.outcome_if_false], **kwargs)
 
     return num_combinations
 
@@ -155,14 +155,14 @@ def solve_part_1(puzzle_input: list[str]):
     rules, all_parts = parse_input(puzzle_input)
     total_rating = 0
     for part in all_parts:
-        if part_is_accepted(part, rules, "in"):
+        if _part_is_accepted(part, rules, "in"):
             total_rating += sum(part.values())
     return total_rating
 
 
 def solve_part_2(puzzle_input: list[str]):
     rules, _ = parse_input(puzzle_input)
-    return num_combinations_accepted(
+    return _num_combinations_accepted(
         rules,
         rules["in"],
         x_min=MIN_VALUE,

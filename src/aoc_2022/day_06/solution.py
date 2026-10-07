@@ -8,14 +8,14 @@ def parse_input(puzzle_input: list[str]) -> str:
     return puzzle_input[0]
 
 
-def all_different(last_elems):
+def _all_different(last_elems):
     return len(last_elems) == len(set(last_elems))
 
 
-def find_marker(p, n):
+def _find_marker(p, n):
     last_n = tuple(p[:n])
     for i, ch in enumerate(p[n:]):
-        if all_different(last_n):
+        if _all_different(last_n):
             return i + n
         else:
             last_n = last_n[1:] + (ch,)
@@ -23,9 +23,9 @@ def find_marker(p, n):
 
 def solve_part_1(puzzle_input: list[str]):
     p = parse_input(puzzle_input)
-    return find_marker(p, 4)
+    return _find_marker(p, 4)
 
 
 def solve_part_2(puzzle_input: list[str]):
     p = parse_input(puzzle_input)
-    return find_marker(p, 14)
+    return _find_marker(p, 14)

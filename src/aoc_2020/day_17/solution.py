@@ -17,7 +17,7 @@ def parse_input(puzzle_input: list[str], num_dim: int) -> set[tuple[int, int, in
     return active
 
 
-def neighbors(cube, num_dim):
+def _neighbors(cube, num_dim):
     x, y, z = cube[:3]
     if num_dim == 4:
         w = cube[3]
@@ -35,18 +35,18 @@ def neighbors(cube, num_dim):
     return ns
 
 
-def num_active(neighbors, active):
+def _num_active(neighbors, active):
     return len(list(filter(lambda x: x in active, neighbors)))
 
 
-def add_cube(cube, active, num_dim):
+def _add_cube(cube, active, num_dim):
     if cube in active:
-        return num_active(neighbors(cube, num_dim), active) in {2, 3}
+        return _num_active(_neighbors(cube, num_dim), active) in {2, 3}
     else:
-        return num_active(neighbors(cube, num_dim), active) == 3
+        return _num_active(_neighbors(cube, num_dim), active) == 3
 
 
-def run_cycle(active, num_dim):
+def _run_cycle(active, num_dim):
     min_x, max_x = min(active, key=lambda x: x[0])[0], max(active, key=lambda x: x[0])[0]
     min_y, max_y = min(active, key=lambda x: x[1])[1], max(active, key=lambda x: x[1])[1]
     min_z, max_z = min(active, key=lambda x: x[2])[2], max(active, key=lambda x: x[2])[2]
@@ -58,27 +58,27 @@ def run_cycle(active, num_dim):
             for z in range(min_z - 1, max_z + 2):
                 if num_dim == 3:
                     cube = (x, y, z)
-                    if add_cube(cube, active, num_dim):
+                    if _add_cube(cube, active, num_dim):
                         new_active.add(cube)
                 else:
                     for w in range(min_w - 1, max_w + 2):
                         cube = (x, y, z, w)
-                        if add_cube(cube, active, num_dim):
+                        if _add_cube(cube, active, num_dim):
                             new_active.add(cube)
 
     return new_active
 
 
-def run_n_cycles(puzzle_input, n, num_dim):
+def _run_n_cycles(puzzle_input, n, num_dim):
     active = parse_input(puzzle_input, num_dim)
     for _ in range(n):
-        active = run_cycle(active, num_dim)
+        active = _run_cycle(active, num_dim)
     return active
 
 
 def solve_part_1(puzzle_input: list[str]):
-    return len(run_n_cycles(puzzle_input, 6, 3))
+    return len(_run_n_cycles(puzzle_input, 6, 3))
 
 
 def solve_part_2(puzzle_input: list[str]):
-    return len(run_n_cycles(puzzle_input, 6, 4))
+    return len(_run_n_cycles(puzzle_input, 6, 4))

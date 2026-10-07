@@ -4,7 +4,7 @@ Day 14: Regolith Reservoir
 """
 
 
-def points(line):
+def _points(line):
     path = []
     for point in line.split(" -> "):
         x, y = point.split(",")
@@ -25,13 +25,13 @@ def points(line):
 def parse_input(puzzle_input: list[str]) -> tuple[set[tuple[int, int]], int]:
     rock = set()
     for line in puzzle_input:
-        for point in points(line):
+        for point in _points(line):
             rock.add(point)
     ys = {p[1] for p in rock}
     return rock, max(ys)
 
 
-def move(sand_loc, rock, sand):
+def _move(sand_loc, rock, sand):
     x, y = sand_loc
     filled = rock.union(sand)
 
@@ -51,7 +51,7 @@ def move(sand_loc, rock, sand):
     return sand_loc
 
 
-def print_pile(rock, sand):
+def _print_pile(rock, sand):
     filled = rock.union(sand)
     xs = {p[0] for p in filled}
     ys = {p[1] for p in filled}
@@ -69,18 +69,18 @@ def print_pile(rock, sand):
     return
 
 
-def pour_sand(rock, y_max, sand_start, verbose=False):
+def _pour_sand(rock, y_max, sand_start, verbose=False):
     num_sand_dropped = 0
     sand = set()
     done = False
     while not done:
         if num_sand_dropped % 1000 == 0 and verbose:
-            print_pile(rock, sand)
+            _print_pile(rock, sand)
 
         # drop sand
-        (prev_sand_loc, sand_loc) = (sand_start, move(sand_start, rock, sand))
+        (prev_sand_loc, sand_loc) = (sand_start, _move(sand_start, rock, sand))
         while prev_sand_loc != sand_loc and sand_loc[1] <= y_max:
-            (prev_sand_loc, sand_loc) = (sand_loc, move(sand_loc, rock, sand))
+            (prev_sand_loc, sand_loc) = (sand_loc, _move(sand_loc, rock, sand))
 
         if sand_loc[1] > y_max:
             done = True
@@ -95,7 +95,7 @@ def pour_sand(rock, y_max, sand_start, verbose=False):
 
 def solve_part_1(puzzle_input: list[str]):
     rock, y_max = parse_input(puzzle_input)
-    return pour_sand(rock, y_max, (500, 0))
+    return _pour_sand(rock, y_max, (500, 0))
 
 
 # TODO speedup
@@ -103,7 +103,7 @@ def solve_part_2(puzzle_input: list[str]):
     rock, y_max = parse_input(puzzle_input)
 
     floor_depth = y_max + 2
-    floor = points(f"{500 - floor_depth - 2},{floor_depth} -> {500 + floor_depth + 2},{floor_depth}")
+    floor = _points(f"{500 - floor_depth - 2},{floor_depth} -> {500 + floor_depth + 2},{floor_depth}")
     for point in floor:
         rock.add(point)
-    return pour_sand(rock, floor_depth, (500, 0))
+    return _pour_sand(rock, floor_depth, (500, 0))

@@ -15,7 +15,7 @@ def parse_input(puzzle_input: list[str]) -> list[tuple[list[str], int]]:
     return hands
 
 
-def get_type(cards: Counter) -> int:
+def _get_type(cards: Counter) -> int:
     """
     Return an integer between 0-6 (inclusive), corresponding to the hand's type.
     Higher values correspond to better types.
@@ -36,9 +36,9 @@ def get_type(cards: Counter) -> int:
     return 0
 
 
-def get_best_type(cards: Counter) -> int:
+def _get_best_type(cards: Counter) -> int:
     if "J" not in cards:
-        return get_type(cards)
+        return _get_type(cards)
     num_j = cards["J"]
     if len(cards) in {1, 2}:  # 5 of a kind
         return 6
@@ -59,7 +59,7 @@ def get_best_type(cards: Counter) -> int:
     return 0
 
 
-def compare_hands(hand_1, hand_2, type_fn, card_values) -> int:
+def _compare_hands(hand_1, hand_2, type_fn, card_values) -> int:
 
     cards_1, cards_2 = hand_1[0], hand_2[0]
     counter_1, counter_2 = Counter(cards_1), Counter(cards_2)
@@ -75,7 +75,7 @@ def compare_hands(hand_1, hand_2, type_fn, card_values) -> int:
     raise ValueError(f"Could not determine order between {cards_1} and {cards_2}")
 
 
-def calc_total_winnings(hands, key) -> int:
+def _calc_total_winnings(hands, key) -> int:
     total_winnings = 0
     for i, (_, bid) in enumerate(sorted(hands, key=key)):
         total_winnings += bid * (i + 1)
@@ -85,12 +85,12 @@ def calc_total_winnings(hands, key) -> int:
 def solve_part_1(puzzle_input: list[str]):
     hands = parse_input(puzzle_input)
     card_values = {ch: ix for ix, ch in enumerate("23456789TJQKA")}
-    key = cmp_to_key(lambda x, y: compare_hands(x, y, get_type, card_values))
-    return calc_total_winnings(hands, key)
+    key = cmp_to_key(lambda x, y: _compare_hands(x, y, _get_type, card_values))
+    return _calc_total_winnings(hands, key)
 
 
 def solve_part_2(puzzle_input: list[str]):
     hands = parse_input(puzzle_input)
     card_values = {ch: ix for ix, ch in enumerate("J23456789TQKA")}
-    key = cmp_to_key(lambda x, y: compare_hands(x, y, get_best_type, card_values))
-    return calc_total_winnings(hands, key)
+    key = cmp_to_key(lambda x, y: _compare_hands(x, y, _get_best_type, card_values))
+    return _calc_total_winnings(hands, key)

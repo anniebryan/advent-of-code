@@ -23,7 +23,7 @@ def parse_input(puzzle_input: list[str]) -> dict[int, list[dict[str, int]]]:
     return game_map
 
 
-def is_game_possible(game_records: list[dict[str, int]], red_cubes: int, green_cubes: int, blue_cubes: int) -> bool:
+def _is_game_possible(game_records: list[dict[str, int]], red_cubes: int, green_cubes: int, blue_cubes: int) -> bool:
     for game_record in game_records:
         if game_record.get("red", 0) > red_cubes:
             return False
@@ -34,7 +34,7 @@ def is_game_possible(game_records: list[dict[str, int]], red_cubes: int, green_c
     return True
 
 
-def determine_min_cubes_needed(game_records: list[dict[str, int]]) -> tuple[int, int, int]:
+def _determine_min_cubes_needed(game_records: list[dict[str, int]]) -> tuple[int, int, int]:
     max_red_seen, max_green_seen, max_blue_seen = 0, 0, 0
     for game_record in game_records:
         max_red_seen = max(max_red_seen, game_record.get("red", 0))
@@ -47,7 +47,7 @@ def solve_part_1(puzzle_input: list[str]) -> int:
     game_map = parse_input(puzzle_input)
     all_possible_game_ids = []
     for game_id, game_records in game_map.items():
-        if is_game_possible(game_records, red_cubes=12, green_cubes=13, blue_cubes=14):
+        if _is_game_possible(game_records, red_cubes=12, green_cubes=13, blue_cubes=14):
             all_possible_game_ids.append(game_id)
     return sum(all_possible_game_ids)
 
@@ -56,7 +56,7 @@ def solve_part_2(puzzle_input: list[str]) -> int:
     game_map = parse_input(puzzle_input)
     all_powers = []
     for game_records in game_map.values():
-        red, green, blue = determine_min_cubes_needed(game_records)
+        red, green, blue = _determine_min_cubes_needed(game_records)
         power = red * green * blue
         all_powers.append(power)
     return sum(all_powers)

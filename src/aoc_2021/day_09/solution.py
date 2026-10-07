@@ -14,7 +14,7 @@ def parse_input(puzzle_input: list[str]) -> tuple[dict[tuple[int, int], int], in
     return heightmap_dict, num_rows, num_cols
 
 
-def horizontal_neighbor_locs(num_cols, i, j):
+def _horizontal_neighbor_locs(num_cols, i, j):
     left, right = (i - 1, j), (i + 1, j)
     locs = set()
     if i != 0:
@@ -24,7 +24,7 @@ def horizontal_neighbor_locs(num_cols, i, j):
     return locs
 
 
-def vertical_neighbor_locs(num_rows, i, j):
+def _vertical_neighbor_locs(num_rows, i, j):
     up, down = (i, j - 1), (i, j + 1)
     locs = set()
     if j != 0:
@@ -34,44 +34,44 @@ def vertical_neighbor_locs(num_rows, i, j):
     return locs
 
 
-def is_low_point(heightmap_dict, num_rows, num_cols, i, j):
+def _is_low_point(heightmap_dict, num_rows, num_cols, i, j):
     val = heightmap_dict[(i, j)]
-    neighbors = horizontal_neighbor_locs(num_cols, i, j) | vertical_neighbor_locs(num_rows, i, j)
+    neighbors = _horizontal_neighbor_locs(num_cols, i, j) | _vertical_neighbor_locs(num_rows, i, j)
     return all([val < heightmap_dict[n] for n in neighbors])
 
 
-def expand_basin_horizontally(heightmap_dict, num_cols, i, j):
+def _expand_basin_horizontally(heightmap_dict, num_cols, i, j):
     basin = {(i, j)}
     val = heightmap_dict[(i, j)]
-    neighbors = horizontal_neighbor_locs(num_cols, i, j)
+    neighbors = _horizontal_neighbor_locs(num_cols, i, j)
     add_to_basin = {v for v in neighbors if val < heightmap_dict[v] and heightmap_dict[v] != 9}
     for loc in add_to_basin:
-        basin |= expand_basin_horizontally(heightmap_dict, num_cols, *loc)
+        basin |= _expand_basin_horizontally(heightmap_dict, num_cols, *loc)
     return basin
 
 
-def expand_basin_vertically(heightmap_dict, num_rows, i, j):
+def _expand_basin_vertically(heightmap_dict, num_rows, i, j):
     basin = {(i, j)}
     val = heightmap_dict[(i, j)]
-    neighbors = vertical_neighbor_locs(num_rows, i, j)
+    neighbors = _vertical_neighbor_locs(num_rows, i, j)
     basin |= {v for v in neighbors if val < heightmap_dict[v] and heightmap_dict[v] != 9}
     return basin
 
 
-def create_basin(heightmap_dict, num_rows, num_cols, i, j):
-    basin = expand_basin_horizontally(heightmap_dict, num_cols, i, j)
+def _create_basin(heightmap_dict, num_rows, num_cols, i, j):
+    basin = _expand_basin_horizontally(heightmap_dict, num_cols, i, j)
     prev_size = len(basin)
     finished = False
 
     while not finished:
         expand_vertically = set()
         for loc in basin:
-            expand_vertically |= expand_basin_vertically(heightmap_dict, num_rows, *loc)
+            expand_vertically |= _expand_basin_vertically(heightmap_dict, num_rows, *loc)
         basin |= expand_vertically
 
         expand_horizontally = set()
         for loc in basin:
-            expand_horizontally |= expand_basin_horizontally(heightmap_dict, num_cols, *loc)
+            expand_horizontally |= _expand_basin_horizontally(heightmap_dict, num_cols, *loc)
         basin |= expand_horizontally
 
         new_size = len(basin)
@@ -81,19 +81,19 @@ def create_basin(heightmap_dict, num_rows, num_cols, i, j):
     return basin
 
 
-def get_low_points(heightmap_dict, num_rows, num_cols):
-    return [loc for loc in heightmap_dict.keys() if is_low_point(heightmap_dict, num_rows, num_cols, *loc)]
+def _get_low_points(heightmap_dict, num_rows, num_cols):
+    return [loc for loc in heightmap_dict.keys() if _is_low_point(heightmap_dict, num_rows, num_cols, *loc)]
 
 
 def solve_part_1(puzzle_input: list[str]):
     heightmap_dict, num_rows, num_cols = parse_input(puzzle_input)
-    low_points = get_low_points(heightmap_dict, num_rows, num_cols)
+    low_points = _get_low_points(heightmap_dict, num_rows, num_cols)
     return sum([1 + heightmap_dict[loc] for loc in low_points])
 
 
 def solve_part_2(puzzle_input: list[str]):
     heightmap_dict, num_rows, num_cols = parse_input(puzzle_input)
-    low_points = get_low_points(heightmap_dict, num_rows, num_cols)
-    basin_sizes = [len(create_basin(heightmap_dict, num_rows, num_cols, *loc)) for loc in low_points]
+    low_points = _get_low_points(heightmap_dict, num_rows, num_cols)
+    basin_sizes = [len(_create_basin(heightmap_dict, num_rows, num_cols, *loc)) for loc in low_points]
     three_largest_basins = sorted(basin_sizes, reverse=True)[:3]
     return prod(three_largest_basins)

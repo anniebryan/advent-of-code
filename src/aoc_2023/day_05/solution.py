@@ -33,7 +33,7 @@ def parse_input(puzzle_input: list[str], part_2: bool) -> tuple[IntRangeSet, dic
     return seeds, all_maps
 
 
-def map_seed_to_location(seed_range: IntRangeSet, all_maps: dict[tuple[str, str], IntRangeMap]) -> IntRangeSet:
+def _map_seed_to_location(seed_range: IntRangeSet, all_maps: dict[tuple[str, str], IntRangeMap]) -> IntRangeSet:
     MAP_ORDER = ["seed", "soil", "fertilizer", "water", "light", "temperature", "humidity", "location"]
     curr_range = seed_range
     for src, dst in zip(MAP_ORDER[:-1], MAP_ORDER[1:]):
@@ -44,11 +44,11 @@ def map_seed_to_location(seed_range: IntRangeSet, all_maps: dict[tuple[str, str]
 
 def solve_part_1(puzzle_input: list[str]) -> int:
     seeds_to_plant, all_maps = parse_input(puzzle_input, False)
-    location_range = map_seed_to_location(seeds_to_plant, all_maps)
+    location_range = _map_seed_to_location(seeds_to_plant, all_maps)
     return location_range.min_value
 
 
 def solve_part_2(puzzle_input: list[str]) -> int:
     seeds_to_plant, all_maps = parse_input(puzzle_input, True)
-    location_range = map_seed_to_location(seeds_to_plant, all_maps)
+    location_range = _map_seed_to_location(seeds_to_plant, all_maps)
     return location_range.min_value

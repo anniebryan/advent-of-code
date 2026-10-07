@@ -12,7 +12,7 @@ def parse_input(puzzle_input: list[str]) -> tuple[int, str]:
     return list_size, input_key
 
 
-def get_input_lengths(input_key: str, part_2: bool) -> list[int]:
+def _get_input_lengths(input_key: str, part_2: bool) -> list[int]:
     if part_2:
         input_lengths = [ord(n) for n in input_key] + [17, 31, 73, 47, 23]
     else:
@@ -50,7 +50,7 @@ def _run_one_round(
 
 def solve_part_1(puzzle_input: list[str]):
     list_size, input_key = parse_input(puzzle_input)
-    input_lengths = get_input_lengths(input_key, False)
+    input_lengths = _get_input_lengths(input_key, False)
 
     c = cycle(range(list_size))
 
@@ -64,8 +64,8 @@ def solve_part_1(puzzle_input: list[str]):
     return first_val * second_val
 
 
-def calc_knot_hash(input_key: str, list_size: int = 256) -> str:
-    input_lengths = get_input_lengths(input_key, True)
+def _calc_knot_hash(input_key: str, list_size: int = 256) -> str:
+    input_lengths = _get_input_lengths(input_key, True)
 
     c = cycle(range(list_size))
     start_ix = 0
@@ -100,4 +100,4 @@ def calc_knot_hash(input_key: str, list_size: int = 256) -> str:
 
 def solve_part_2(puzzle_input: list[str]):
     list_size, input_key = parse_input(puzzle_input)
-    return calc_knot_hash(input_key, list_size)
+    return _calc_knot_hash(input_key, list_size)

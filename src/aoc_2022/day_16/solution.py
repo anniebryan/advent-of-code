@@ -30,7 +30,7 @@ def parse_input(puzzle_input: list[str]) -> dict[str, Valve]:
     return valves
 
 
-def get_dist_graph(valves):
+def _get_dist_graph(valves):
 
     def init_dist(v1, v2):
         if v1 == v2:
@@ -50,7 +50,7 @@ def get_dist_graph(valves):
     return d
 
 
-def get_max_pressure(valves, dist, unvisited, start_valve, time_remaining, memo):
+def _get_max_pressure(valves, dist, unvisited, start_valve, time_remaining, memo):
     key = (tuple(sorted(unvisited)), start_valve, time_remaining)
 
     if key in memo:
@@ -61,7 +61,7 @@ def get_max_pressure(valves, dist, unvisited, start_valve, time_remaining, memo)
     for valve in unvisited:
         t = time_remaining - dist[start_valve][valve] - 1
         if t > 0:
-            path, pressure = get_max_pressure(valves, dist, unvisited - {valve}, valve, t, memo)
+            path, pressure = _get_max_pressure(valves, dist, unvisited - {valve}, valve, t, memo)
             total_path = [valve] + path
             total_pressure = (t * valves[valve].flow_rate) + pressure
             if total_pressure > best_pressure:
@@ -73,16 +73,16 @@ def get_max_pressure(valves, dist, unvisited, start_valve, time_remaining, memo)
 
 def solve_part_1(puzzle_input: list[str]):
     valves = parse_input(puzzle_input)
-    dist = get_dist_graph(valves)
+    dist = _get_dist_graph(valves)
     unvisited = {v for v in valves if valves[v].flow_rate != 0}
-    best_path, max_pressure = get_max_pressure(valves, dist, unvisited, "AA", 30, {})
+    best_path, max_pressure = _get_max_pressure(valves, dist, unvisited, "AA", 30, {})
     return max_pressure
 
 
 # TODO speedup
 def solve_part_2(puzzle_input: list[str]):
     valves = parse_input(puzzle_input)
-    dist = get_dist_graph(valves)
+    dist = _get_dist_graph(valves)
     unvisited = {v for v in valves if valves[v].flow_rate != 0}
 
     # O(2^|unvisited|), |unvisited| = 15 -> 2^15 = 32768 iterations (about 3 minutes)
@@ -91,8 +91,8 @@ def solve_part_2(puzzle_input: list[str]):
         for c in combinations(unvisited, i):
             visit_1 = set(c)
             visit_2 = unvisited - visit_1
-            path_1, pressure_1 = get_max_pressure(valves, dist, visit_1, "AA", 26, {})
-            path_2, pressure_2 = get_max_pressure(valves, dist, visit_2, "AA", 26, {})
+            path_1, pressure_1 = _get_max_pressure(valves, dist, visit_1, "AA", 26, {})
+            path_2, pressure_2 = _get_max_pressure(valves, dist, visit_2, "AA", 26, {})
             total_pressure = pressure_1 + pressure_2
             if total_pressure > max_pressure:
                 (best_path_1, best_path_2, max_pressure) = (path_1, path_2, total_pressure)

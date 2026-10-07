@@ -12,18 +12,18 @@ def parse_input(puzzle_input: list[str]) -> list[int]:
     return [int(n) for n in puzzle_input]
 
 
-def mix(secret_number: int, res: int) -> int:
+def _mix(secret_number: int, res: int) -> int:
     return secret_number ^ res
 
 
-def prune(secret_number: int) -> int:
+def _prune(secret_number: int) -> int:
     return secret_number % 16777216
 
 
-def calc_next_secret_number(secret_number: int) -> int:
-    secret_number = prune(mix(secret_number, secret_number * 64))
-    secret_number = prune(mix(secret_number, int(secret_number / 32)))
-    secret_number = prune(mix(secret_number, secret_number * 2048))
+def _calc_next_secret_number(secret_number: int) -> int:
+    secret_number = _prune(_mix(secret_number, secret_number * 64))
+    secret_number = _prune(_mix(secret_number, int(secret_number / 32)))
+    secret_number = _prune(_mix(secret_number, secret_number * 2048))
     return secret_number
 
 
@@ -33,7 +33,7 @@ def solve_part_1(puzzle_input: list[str]):
     tot = 0
     for secret_number in secret_numbers:
         for _ in range(N_SECRET_NUMS):
-            secret_number = calc_next_secret_number(secret_number)
+            secret_number = _calc_next_secret_number(secret_number)
         tot += secret_number
     return tot
 
@@ -45,7 +45,7 @@ def solve_part_2(puzzle_input: list[str]):
     for secret_number in secret_numbers:
         prices = []
         for _ in range(N_SECRET_NUMS):
-            secret_number = calc_next_secret_number(secret_number)
+            secret_number = _calc_next_secret_number(secret_number)
             price = secret_number % 10
             prices.append(price)
 

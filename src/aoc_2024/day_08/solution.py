@@ -16,13 +16,13 @@ def parse_input(puzzle_input: list[str]) -> tuple[dict[str, set[tuple[int, int]]
     return antenna_locs, puzzle_size
 
 
-def in_bounds(antinode_loc, puzzle_size):
+def _in_bounds(antinode_loc, puzzle_size):
     i, j = antinode_loc
     height, width = puzzle_size
     return 0 <= i < height and 0 <= j < width
 
 
-def get_antinode_locs(antenna_locs, puzzle_size, part_2):
+def _get_antinode_locs(antenna_locs, puzzle_size, part_2):
     antinode_locs = set()
     for antennas in antenna_locs.values():
         for antenna_a in antennas:
@@ -31,28 +31,28 @@ def get_antinode_locs(antenna_locs, puzzle_size, part_2):
                 diff_j = antenna_a[1] - antenna_b[1]
                 if part_2:
                     new_antinode_loc = antenna_a
-                    while in_bounds(new_antinode_loc, puzzle_size):
+                    while _in_bounds(new_antinode_loc, puzzle_size):
                         antinode_locs.add(new_antinode_loc)
                         new_antinode_loc = (new_antinode_loc[0] + diff_i, new_antinode_loc[1] + diff_j)
                     new_antinode_loc = antenna_b
-                    while in_bounds(new_antinode_loc, puzzle_size):
+                    while _in_bounds(new_antinode_loc, puzzle_size):
                         antinode_locs.add(new_antinode_loc)
                         new_antinode_loc = (new_antinode_loc[0] - diff_i, new_antinode_loc[1] - diff_j)
                 else:
                     antinode_1 = (antenna_a[0] + diff_i, antenna_a[1] + diff_j)
                     antinode_2 = (antenna_b[0] - diff_i, antenna_b[1] - diff_j)
-                    if in_bounds(antinode_1, puzzle_size):
+                    if _in_bounds(antinode_1, puzzle_size):
                         antinode_locs.add(antinode_1)
-                    if in_bounds(antinode_2, puzzle_size):
+                    if _in_bounds(antinode_2, puzzle_size):
                         antinode_locs.add(antinode_2)
     return antinode_locs
 
 
 def solve_part_1(puzzle_input: list[str]):
     antenna_locs, puzzle_size = parse_input(puzzle_input)
-    return len(get_antinode_locs(antenna_locs, puzzle_size, False))
+    return len(_get_antinode_locs(antenna_locs, puzzle_size, False))
 
 
 def solve_part_2(puzzle_input: list[str]):
     antenna_locs, puzzle_size = parse_input(puzzle_input)
-    return len(get_antinode_locs(antenna_locs, puzzle_size, True))
+    return len(_get_antinode_locs(antenna_locs, puzzle_size, True))

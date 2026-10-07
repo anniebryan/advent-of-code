@@ -28,31 +28,7 @@ def parse_input(puzzle_input: list[str], part_2: bool) -> deque:
     return disk_map_queue
 
 
-def visualize_disk_map(disk_map_queue: deque, part_2: bool) -> str:
-    disk_map_queue = disk_map_queue.copy()
-    s = []
-    while disk_map_queue:
-        if part_2:
-            (length, file_id) = disk_map_queue.popleft()
-            for _ in range(length):
-                s.append(file_id)
-        else:
-            file_id = disk_map_queue.popleft()
-            s.append(file_id)
-    return "".join(s)
-
-
-def visualize_ix_to_file_id(ix_to_file_id: dict, total_len: int) -> str:
-    s = []
-    for i in range(total_len):
-        if i in ix_to_file_id:
-            s.append(ix_to_file_id[i])
-        else:
-            s.append(".")
-    return "".join(s)
-
-
-def move_file_blocks_part_1(disk_map_queue: deque) -> deque:
+def _move_file_blocks_part_1(disk_map_queue: deque) -> deque:
     disk_map_stack = disk_map_queue.copy()
     res = deque()
     while disk_map_stack:
@@ -72,7 +48,7 @@ def move_file_blocks_part_1(disk_map_queue: deque) -> deque:
     return res
 
 
-def move_file_blocks_part_2(disk_map_queue: deque) -> deque:
+def _move_file_blocks_part_2(disk_map_queue: deque) -> deque:
     ix_to_file_id = {}
     empty_ranges = IntRangeSet()
     stack_to_insert = deque()
@@ -107,7 +83,7 @@ def move_file_blocks_part_2(disk_map_queue: deque) -> deque:
     return res_queue
 
 
-def calc_checksum(res: deque) -> int:
+def _calc_checksum(res: deque) -> int:
     tot, ix = 0, 0
     while res:
         file_id = res.popleft()
@@ -119,11 +95,11 @@ def calc_checksum(res: deque) -> int:
 
 def solve_part_1(puzzle_input: list[str]):
     disk_map_queue = parse_input(puzzle_input, False)
-    res = move_file_blocks_part_1(disk_map_queue)
-    return calc_checksum(res)
+    res = _move_file_blocks_part_1(disk_map_queue)
+    return _calc_checksum(res)
 
 
 def solve_part_2(puzzle_input: list[str]):
     disk_map_queue = parse_input(puzzle_input, True)
-    res = move_file_blocks_part_2(disk_map_queue)
-    return calc_checksum(res)
+    res = _move_file_blocks_part_2(disk_map_queue)
+    return _calc_checksum(res)

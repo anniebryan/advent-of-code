@@ -70,7 +70,7 @@ def parse_input(puzzle_input: list[str], part_2: bool) -> LinkedList:
     return ls
 
 
-def solve(ls, num_times):
+def _solve(ls, num_times):
     nodes = ls.nodes
     for _ in range(num_times):
         for node in nodes:
@@ -80,9 +80,9 @@ def solve(ls, num_times):
 
 def solve_part_1(puzzle_input: list[str]):
     ls = parse_input(puzzle_input, False)
-    return solve(ls, 1)
+    return _solve(ls, 1)
 
 
 def solve_part_2(puzzle_input: list[str]):
     ls = parse_input(puzzle_input, True)
-    return solve(ls, 10)
+    return _solve(ls, 10)

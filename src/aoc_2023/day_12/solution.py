@@ -19,7 +19,7 @@ def parse_input(puzzle_input: list[str], part_2: bool) -> list[tuple[str, list[i
 
 
 @lru_cache(None)
-def num_arrangements(line: str, criteria: tuple[int]) -> int:
+def _num_arrangements(line: str, criteria: tuple[int]) -> int:
 
     if len(line) == 0:
         if len(criteria) == 0:
@@ -35,7 +35,7 @@ def num_arrangements(line: str, criteria: tuple[int]) -> int:
         return 0
 
     if line[0] == ".":
-        return num_arrangements(line[1:], criteria)
+        return _num_arrangements(line[1:], criteria)
 
     if line[0] == "#":
         first_num = criteria[0]
@@ -46,16 +46,16 @@ def num_arrangements(line: str, criteria: tuple[int]) -> int:
                 return 0
         if len(line) > first_num and line[first_num] == "#":
             return 0
-        return num_arrangements(line[first_num + 1 :], criteria[1:])
+        return _num_arrangements(line[first_num + 1 :], criteria[1:])
 
-    return num_arrangements(f"#{line[1:]}", criteria) + num_arrangements(line[1:], criteria)
+    return _num_arrangements(f"#{line[1:]}", criteria) + _num_arrangements(line[1:], criteria)
 
 
 def solve_part_1(puzzle_input: list[str]):
     values = parse_input(puzzle_input, False)
     total_num_arrangements = []
     for record, criteria in values:
-        n = num_arrangements(record, tuple(criteria))
+        n = _num_arrangements(record, tuple(criteria))
         total_num_arrangements.append(n)
     return sum(total_num_arrangements)
 
@@ -64,6 +64,6 @@ def solve_part_2(puzzle_input: list[str]):
     values = parse_input(puzzle_input, True)
     total_num_arrangements = []
     for record, criteria in values:
-        n = num_arrangements(record, tuple(criteria))
+        n = _num_arrangements(record, tuple(criteria))
         total_num_arrangements.append(n)
     return sum(total_num_arrangements)

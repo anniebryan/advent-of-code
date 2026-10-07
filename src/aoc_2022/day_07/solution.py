@@ -47,13 +47,13 @@ class Directory:
                 return child
 
 
-def stringify(directory, level=0):
+def _stringify(directory, level=0):
     print("     " * level + f"- {directory.name} (dir, total size={directory.total_size()})")
     for child in directory.contents:
         if isinstance(child, File):
             print("     " * (level + 1) + f"- {child.name} (file, size={child.size})")
         else:
-            stringify(child, level + 1)
+            _stringify(child, level + 1)
 
 
 def parse_input(puzzle_input: list[str]) -> Directory:
@@ -87,21 +87,17 @@ def parse_input(puzzle_input: list[str]) -> Directory:
     return root_directory
 
 
-def all_directory_sizes(directory):
+def _all_directory_sizes(directory):
     yield directory.total_size()
     for child in directory.contents:
         if isinstance(child, Directory):
-            yield from all_directory_sizes(child)
-
-
-def remaining_space_needed(directory, disk_space, total_needed):
-    return directory.total_size() - (disk_space - total_needed)
+            yield from _all_directory_sizes(child)
 
 
 def solve_part_1(puzzle_input: list[str]):
     filesystem = parse_input(puzzle_input)
     max_size = 100000
-    return sum([s for s in all_directory_sizes(filesystem) if s <= max_size])
+    return sum([s for s in _all_directory_sizes(filesystem) if s <= max_size])
 
 
 def solve_part_2(puzzle_input: list[str]):
@@ -109,4 +105,4 @@ def solve_part_2(puzzle_input: list[str]):
     disk_space = 70000000
     space_needed = 30000000
     total_space_occupied = filesystem.total_size()
-    return min([s for s in all_directory_sizes(filesystem) if total_space_occupied - s <= disk_space - space_needed])
+    return min([s for s in _all_directory_sizes(filesystem) if total_space_occupied - s <= disk_space - space_needed])

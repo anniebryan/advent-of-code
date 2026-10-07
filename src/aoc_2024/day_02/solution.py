@@ -12,7 +12,7 @@ def parse_input(puzzle_input: list[str]) -> list[list[int]]:
     return all_nums
 
 
-def is_safe(nums: list[int]) -> bool:
+def _is_safe(nums: list[int]) -> bool:
     all_increasing = True
     all_decreasing = True
     for a, b in zip(nums, nums[1:]):
@@ -29,7 +29,7 @@ def solve_part_1(puzzle_input: list[str]):
     all_nums = parse_input(puzzle_input)
     num_safe = 0
     for nums in all_nums:
-        if is_safe(nums):
+        if _is_safe(nums):
             num_safe += 1
     return num_safe
 
@@ -38,12 +38,12 @@ def solve_part_2(puzzle_input: list[str]):
     all_nums = parse_input(puzzle_input)
     num_safe = 0
     for nums in all_nums:
-        if is_safe(nums):
+        if _is_safe(nums):
             num_safe += 1
         else:
             for i in range(len(nums)):
                 nums_ex_i = nums[:i] + nums[i + 1 :]
-                if is_safe(nums_ex_i):
+                if _is_safe(nums_ex_i):
                     num_safe += 1
                     break
     return num_safe

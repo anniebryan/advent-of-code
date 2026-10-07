@@ -11,19 +11,19 @@ def parse_input(puzzle_input: list[str]) -> tuple[int, int]:
     return min_r, max_r
 
 
-def adjacent_digits(n):
+def _adjacent_digits(n):
     s = str(n)
     adjacent = [s[i] == s[i + 1] for i in range(len(s) - 1)]
     return any(adjacent)
 
 
-def never_decreases(n):
+def _never_decreases(n):
     s = str(n)
     decreases = [s[i] > s[i + 1] for i in range(len(s) - 1)]
     return not any(decreases)
 
 
-def contains_double(n):
+def _contains_double(n):
     s = str(n)
     lengths = []
     current = 1
@@ -39,11 +39,11 @@ def contains_double(n):
 
 def solve_part_1(puzzle_input: list[str]):
     min_r, max_r = parse_input(puzzle_input)
-    valid_passwords = [n for n in range(min_r, max_r + 1) if adjacent_digits(n) and never_decreases(n)]
+    valid_passwords = [n for n in range(min_r, max_r + 1) if _adjacent_digits(n) and _never_decreases(n)]
     return len(valid_passwords)
 
 
 def solve_part_2(puzzle_input: list[str]):
     min_r, max_r = parse_input(puzzle_input)
-    valid_passwords = [n for n in range(min_r, max_r + 1) if contains_double(n) and never_decreases(n)]
+    valid_passwords = [n for n in range(min_r, max_r + 1) if _contains_double(n) and _never_decreases(n)]
     return len(valid_passwords)

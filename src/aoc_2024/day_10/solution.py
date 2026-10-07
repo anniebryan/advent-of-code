@@ -27,7 +27,7 @@ def parse_input(puzzle_input: list[str]) -> tuple[DirectedGraph, dict[tuple[int,
     return g, loc_to_val
 
 
-def path_exists(g: DirectedGraph, start: tuple[int, int], end: tuple[int, int], memo) -> bool:
+def _path_exists(g: DirectedGraph, start: tuple[int, int], end: tuple[int, int], memo) -> bool:
     if (start, end) in memo:
         return memo[(start, end)]
 
@@ -36,7 +36,7 @@ def path_exists(g: DirectedGraph, start: tuple[int, int], end: tuple[int, int], 
         return True
 
     for n in g.graph[start]:
-        if path_exists(g, n, end, memo):
+        if _path_exists(g, n, end, memo):
             memo[(start, end)] = True
             return True
 
@@ -44,7 +44,7 @@ def path_exists(g: DirectedGraph, start: tuple[int, int], end: tuple[int, int], 
     return False
 
 
-def num_paths(g: DirectedGraph, start: tuple[int, int], end: tuple[int, int], memo) -> int:
+def _num_paths(g: DirectedGraph, start: tuple[int, int], end: tuple[int, int], memo) -> int:
     if (start, end) in memo:
         return memo[(start, end)]
 
@@ -52,12 +52,12 @@ def num_paths(g: DirectedGraph, start: tuple[int, int], end: tuple[int, int], me
         memo[(start, end)] = 1
         return 1
 
-    ans = sum([num_paths(g, n, end, memo) for n in g.graph[start]])
+    ans = sum([_num_paths(g, n, end, memo) for n in g.graph[start]])
     memo[(start, end)] = ans
     return ans
 
 
-def get_start_end_locs(loc_to_val):
+def _get_start_end_locs(loc_to_val):
     start_locs = {loc for loc, val in loc_to_val.items() if val == "0"}
     end_locs = {loc for loc, val in loc_to_val.items() if val == "9"}
     return start_locs, end_locs
@@ -65,20 +65,20 @@ def get_start_end_locs(loc_to_val):
 
 def solve_part_1(puzzle_input: list[str]):
     g, loc_to_val = parse_input(puzzle_input)
-    start_locs, end_locs = get_start_end_locs(loc_to_val)
+    start_locs, end_locs = _get_start_end_locs(loc_to_val)
     total_score = 0
     for start in start_locs:
         for end in end_locs:
-            if path_exists(g, start, end, {}):
+            if _path_exists(g, start, end, {}):
                 total_score += 1
     return total_score
 
 
 def solve_part_2(puzzle_input: list[str]):
     g, loc_to_val = parse_input(puzzle_input)
-    start_locs, end_locs = get_start_end_locs(loc_to_val)
+    start_locs, end_locs = _get_start_end_locs(loc_to_val)
     total_rating = 0
     for start in start_locs:
         for end in end_locs:
-            total_rating += num_paths(g, start, end, {})
+            total_rating += _num_paths(g, start, end, {})
     return total_rating

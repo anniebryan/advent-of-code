@@ -12,7 +12,7 @@ def parse_input(puzzle_input: list[str]):
     return programs, moves
 
 
-def apply_move(move: str, programs: list[str]) -> list[str]:
+def _apply_move(move: str, programs: list[str]) -> list[str]:
     if move.startswith("s"):
         spin_size = int(move.removeprefix("s"))
         programs = programs[-spin_size:] + programs[:-spin_size]
@@ -34,7 +34,7 @@ def apply_move(move: str, programs: list[str]) -> list[str]:
 def solve_part_1(puzzle_input: list[str]):
     programs, moves = parse_input(puzzle_input)
     for move in moves:
-        programs = apply_move(move, programs)
+        programs = _apply_move(move, programs)
     return "".join(programs)
 
 
@@ -44,7 +44,7 @@ def solve_part_2(puzzle_input: list[str]):
     seen = {}
     for i in range(NUM_DANCES):
         for move in moves:
-            programs = apply_move(move, programs)
+            programs = _apply_move(move, programs)
         p = "".join(programs)
         if p == init_program:
             break

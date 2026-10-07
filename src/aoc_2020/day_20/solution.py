@@ -26,7 +26,7 @@ def parse_input(puzzle_input: list[str]) -> dict[int, list[str]]:
     return tiles
 
 
-def get_edge(tiles, tile, edge):
+def _get_edge(tiles, tile, edge):
     """
     tiles:    dictionary mapping tile_id to values
     tile:     tuple of (tile_id, rotation, flipped)
@@ -58,39 +58,39 @@ def get_edge(tiles, tile, edge):
         return row if edge in {2, 3} else row[::-1]
 
 
-def match_tile_horizontal(tiles, right_edge, tile_id):
+def _match_tile_horizontal(tiles, right_edge, tile_id):
     for rotation in {0, 1, 2, 3}:
         for flipped in {True, False}:
-            left_edge = get_edge(tiles, (tile_id, rotation, flipped), 3)
+            left_edge = _get_edge(tiles, (tile_id, rotation, flipped), 3)
             if left_edge == right_edge:
                 yield (rotation, flipped)
 
 
-def match_tile_vertical(tiles, bottom_edge, tile_id):
+def _match_tile_vertical(tiles, bottom_edge, tile_id):
     for rotation in {0, 1, 2, 3}:
         for flipped in {True, False}:
-            top_edge = get_edge(tiles, (tile_id, rotation, flipped), 0)
+            top_edge = _get_edge(tiles, (tile_id, rotation, flipped), 0)
             if top_edge == bottom_edge:
                 yield (rotation, flipped)
 
 
-def add_tile(tiles, ids_used, right_edge, bottom_edge):
+def _add_tile(tiles, ids_used, right_edge, bottom_edge):
     for tile_id in tiles:
         if tile_id not in ids_used:
             if right_edge and bottom_edge:
-                right_matches = {(r, f) for (r, f) in match_tile_horizontal(tiles, right_edge, tile_id)}
-                bottom_matches = {(r, f) for (r, f) in match_tile_vertical(tiles, bottom_edge, tile_id)}
+                right_matches = {(r, f) for (r, f) in _match_tile_horizontal(tiles, right_edge, tile_id)}
+                bottom_matches = {(r, f) for (r, f) in _match_tile_vertical(tiles, bottom_edge, tile_id)}
                 for r, f in right_matches.intersection(bottom_matches):
                     yield (tile_id, r, f)
             elif right_edge:
-                for r, f in match_tile_horizontal(tiles, right_edge, tile_id):
+                for r, f in _match_tile_horizontal(tiles, right_edge, tile_id):
                     yield (tile_id, r, f)
             elif bottom_edge:
-                for r, f in match_tile_vertical(tiles, bottom_edge, tile_id):
+                for r, f in _match_tile_vertical(tiles, bottom_edge, tile_id):
                     yield (tile_id, r, f)
 
 
-def build_square(tiles, top_left_tile_id, rotation, flipped):
+def _build_square(tiles, top_left_tile_id, rotation, flipped):
     square = [(top_left_tile_id, rotation, flipped)]
     width = int(len(tiles) ** 0.5)
     q = deque()
@@ -101,39 +101,39 @@ def build_square(tiles, top_left_tile_id, rotation, flipped):
         if len(square) == len(tiles):
             return square
 
-        right_edge = get_edge(tiles, square[-1], 1) if len(square) % width != 0 else None
-        bottom_edge = get_edge(tiles, square[len(square) - width], 2) if len(square) >= width else None
+        right_edge = _get_edge(tiles, square[-1], 1) if len(square) % width != 0 else None
+        bottom_edge = _get_edge(tiles, square[len(square) - width], 2) if len(square) >= width else None
 
-        for tile in add_tile(tiles, ids_used, right_edge, bottom_edge):
+        for tile in _add_tile(tiles, ids_used, right_edge, bottom_edge):
             q.append(square + [tile])
     return None
 
 
-def find_top_left_tile(tiles):
+def _find_top_left_tile(tiles):
     for tile_id in tiles:
         for rotation in {0, 1, 2, 3}:
             for flipped in {True, False}:
-                square = build_square(tiles, tile_id, rotation, flipped)
+                square = _build_square(tiles, tile_id, rotation, flipped)
                 if square is not None:
                     return square
     return None
 
 
-def get_corners(tiles):
-    square = find_top_left_tile(tiles)
+def _get_corners(tiles):
+    square = _find_top_left_tile(tiles)
     width = int(len(tiles) ** 0.5)
     return {square[0][0], square[width - 1][0], square[len(square) - width][0], square[-1][0]}
 
 
-def remove_border(tiles, tile):
+def _remove_border(tiles, tile):
     tile_id = tile[0]
     values = tiles[tile_id]
     return [row[1:-1] for row in values[1:-1]]
 
 
-def get_tile_image(tiles, tile, borderless):
+def _get_tile_image(tiles, tile, borderless):
     tile_id, rotation, flipped = tile
-    tile_image = remove_border(tiles, tile) if borderless else tiles[tile_id]
+    tile_image = _remove_border(tiles, tile) if borderless else tiles[tile_id]
     width = len(tile_image)
 
     if flipped:
@@ -149,26 +149,26 @@ def get_tile_image(tiles, tile, borderless):
         return ["".join(tile_image[j][width - i - 1] for j in range(width)) for i in range(width)]
 
 
-def get_image(tiles):
-    square = find_top_left_tile(tiles)
+def _get_image(tiles):
+    square = _find_top_left_tile(tiles)
     width = int(len(tiles) ** 0.5)
     image = []
     for i in range(width):
-        image_row = [get_tile_image(tiles, square[width * i + j], True) for j in range(width)]
+        image_row = [_get_tile_image(tiles, square[width * i + j], True) for j in range(width)]
         for k in range(len(image_row[0])):
             image.append("".join(col[k] for col in image_row))
     return image
 
 
-def get_squares(tiles, char):
-    image = get_image(tiles)
+def _get_squares(tiles, char):
+    image = _get_image(tiles)
     for i, row in enumerate(image):
         for j, c in enumerate(row):
             if c == char:
                 yield (i, j)
 
 
-def get_pattern(rotation, flipped, pattern):
+def _get_pattern(rotation, flipped, pattern):
     if flipped:
         pattern = {(18 - i, j) for (i, j) in pattern}
     if rotation == 1:
@@ -180,11 +180,11 @@ def get_pattern(rotation, flipped, pattern):
     return pattern
 
 
-def fits_pattern(tiles, image, char, rotation, flipped, pattern):
+def _fits_pattern(tiles, image, char, rotation, flipped, pattern):
     dim = (2, 18) if rotation % 2 == 0 else (18, 2)
-    pattern = get_pattern(rotation, flipped, pattern)
+    pattern = _get_pattern(rotation, flipped, pattern)
 
-    locs = set(get_squares(tiles, char))
+    locs = set(_get_squares(tiles, char))
     num_pattern_matches = 0
 
     width = len(image)
@@ -195,18 +195,18 @@ def fits_pattern(tiles, image, char, rotation, flipped, pattern):
     return num_pattern_matches
 
 
-def num_char_not_in_pattern(tiles, char, pattern):
-    image = get_image(tiles)
+def _num_char_not_in_pattern(tiles, char, pattern):
+    image = _get_image(tiles)
     max_matches = 0
     for rotation in {0, 1, 2, 3}:
         for flipped in {True, False}:
-            max_matches = max(fits_pattern(tiles, image, char, rotation, flipped, pattern), max_matches)
-    return len(set(get_squares(tiles, char))) - len(pattern) * max_matches
+            max_matches = max(_fits_pattern(tiles, image, char, rotation, flipped, pattern), max_matches)
+    return len(set(_get_squares(tiles, char))) - len(pattern) * max_matches
 
 
 def solve_part_1(puzzle_input: list[str]):
     tiles = parse_input(puzzle_input)
-    corners = list(get_corners(tiles))
+    corners = list(_get_corners(tiles))
     return f"{corners[0]} * {corners[1]} * {corners[2]} * {corners[3]} = {prod(corners)}"
 
 
@@ -229,4 +229,4 @@ def solve_part_2(puzzle_input: list[str]):
         (2, 13),
         (2, 16),
     }
-    return num_char_not_in_pattern(tiles, "#", pattern)
+    return _num_char_not_in_pattern(tiles, "#", pattern)

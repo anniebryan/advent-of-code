@@ -14,7 +14,7 @@ def parse_input(puzzle_input: list[str]) -> list[tuple[int, int, int]]:
     return cubes
 
 
-def get_sides(cube):
+def _get_sides(cube):
     x, y, z = cube
     return {
         ("xy", x - 1, y - 1, z - 1),
@@ -26,20 +26,20 @@ def get_sides(cube):
     }
 
 
-def get_all_sides(cubes):
+def _get_all_sides(cubes):
     all_sides = defaultdict(int)
     for cube in cubes:
-        for side in get_sides(cube):
+        for side in _get_sides(cube):
             all_sides[side] += 1
     return all_sides
 
 
-def unique_sides(cubes):
-    all_sides = get_all_sides(cubes)
+def _unique_sides(cubes):
+    all_sides = _get_all_sides(cubes)
     return [s for s in all_sides if all_sides[s] == 1]
 
 
-def neighbors(cube):
+def _neighbors(cube):
     x, y, z = cube
     yield (x + 1, y, z)
     yield (x - 1, y, z)
@@ -49,7 +49,7 @@ def neighbors(cube):
     yield (x, y, z - 1)
 
 
-def unreachable_air_space(cubes):
+def _unreachable_air_space(cubes):
     # maps (x, y, z) -> True if reachable, else False
     air_space = {}
     xs = list(map(lambda cube: cube[0], cubes))
@@ -70,7 +70,7 @@ def unreachable_air_space(cubes):
     while queue:
         cube = queue.popleft()
         air_space[cube] = True
-        for neighbor in neighbors(cube):
+        for neighbor in _neighbors(cube):
             if neighbor in air_space and neighbor not in seen:
                 queue.append(neighbor)
                 seen.add(neighbor)
@@ -80,10 +80,10 @@ def unreachable_air_space(cubes):
 
 def solve_part_1(puzzle_input: list[str]):
     cubes = parse_input(puzzle_input)
-    return len(unique_sides(cubes))
+    return len(_unique_sides(cubes))
 
 
 def solve_part_2(puzzle_input: list[str]):
     cubes = parse_input(puzzle_input)
-    internal = set().union(side for cube in unreachable_air_space(cubes) for side in get_sides(cube))
-    return len([side for side in unique_sides(cubes) if side not in internal])
+    internal = set().union(side for cube in _unreachable_air_space(cubes) for side in _get_sides(cube))
+    return len([side for side in _unique_sides(cubes) if side not in internal])

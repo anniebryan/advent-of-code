@@ -15,21 +15,21 @@ def parse_input(puzzle_input: list[str]) -> tuple[bool, Grid]:
     return verbose, g
 
 
-def neighbors(g: Grid, loc: tuple[int, int]) -> Iterable[tuple[int, int]]:
+def _neighbors(g: Grid, loc: tuple[int, int]) -> Iterable[tuple[int, int]]:
     i, j = loc
     for ni, nj in [(i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)]:
         if g.in_bounds(ni, nj):
             yield (ni, nj)
 
 
-def bfs(g: Grid, start: tuple[int, int], max_cheat_len: int) -> Iterable[tuple[int, int]]:
+def _bfs(g: Grid, start: tuple[int, int], max_cheat_len: int) -> Iterable[tuple[int, int]]:
     """Yields locs (i, j) where `g.at(i, j)` is either "." or "E" which can be reached from `start`
     in at most `max_cheat_len` steps through a path consisting of only '#' spaces."""
     q = deque([(start, max_cheat_len)])
     seen = set()
     while q:
         (curr, l) = q.popleft()
-        for ni, nj in neighbors(g, curr):
+        for ni, nj in _neighbors(g, curr):
             if (ni, nj) not in seen:
                 seen.add((ni, nj))
                 if g.at(ni, nj) in ".E":
@@ -38,7 +38,7 @@ def bfs(g: Grid, start: tuple[int, int], max_cheat_len: int) -> Iterable[tuple[i
                     q.append(((ni, nj), max_cheat_len - 1))
 
 
-def get_times_saved(g: Grid, max_cheat_len: int) -> dict[int, int]:
+def _get_times_saved(g: Grid, max_cheat_len: int) -> dict[int, int]:
     start = g.where("S")[0]
     end = g.where("E")[0]
 
@@ -60,7 +60,7 @@ def get_times_saved(g: Grid, max_cheat_len: int) -> dict[int, int]:
     return time_saved_dict
 
 
-def display_res(time_saved_dict: dict[int, int]) -> None:
+def _display_res(time_saved_dict: dict[int, int]) -> None:
     for t in sorted(time_saved_dict):
         num_cheats = time_saved_dict[t]
         if t > 0:
@@ -70,20 +70,20 @@ def display_res(time_saved_dict: dict[int, int]) -> None:
                 print(f"There is one cheat that saves {t} picoseconds.")
 
 
-def num_cheats(verbose: bool, g: Grid, max_cheat_len: int, picoseconds_saved: int) -> int:
-    time_saved_dict = get_times_saved(g, max_cheat_len)
+def _num_cheats(verbose: bool, g: Grid, max_cheat_len: int, picoseconds_saved: int) -> int:
+    time_saved_dict = _get_times_saved(g, max_cheat_len)
 
     if verbose:
-        display_res(time_saved_dict)
+        _display_res(time_saved_dict)
 
     return sum([v for k, v in time_saved_dict.items() if k >= picoseconds_saved])
 
 
 def solve_part_1(puzzle_input: list[str]):
     verbose, g = parse_input(puzzle_input)
-    return num_cheats(verbose, g, 2, 100)
+    return _num_cheats(verbose, g, 2, 100)
 
 
 def solve_part_2(puzzle_input: list[str]):
     verbose, g = parse_input(puzzle_input)
-    return num_cheats(verbose, g, 20, 100)
+    return _num_cheats(verbose, g, 20, 100)

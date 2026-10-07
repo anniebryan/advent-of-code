@@ -6,7 +6,7 @@ Day 4: Scratchcards
 import regex as re
 
 
-def get_num_matches(winning_numbers: set[int], numbers_you_have: set[int]) -> int:
+def _get_num_matches(winning_numbers: set[int], numbers_you_have: set[int]) -> int:
     return len(winning_numbers & numbers_you_have)
 
 
@@ -27,7 +27,7 @@ def solve_part_1(puzzle_input: list[str]):
     cards = parse_input(puzzle_input)
     points = []
     for _, winning_numbers, numbers_you_have in cards:
-        num_winners = get_num_matches(winning_numbers, numbers_you_have)
+        num_winners = _get_num_matches(winning_numbers, numbers_you_have)
         num_points = 0 if num_winners == 0 else 2 ** (num_winners - 1)
         points.append(num_points)
     return sum(points)
@@ -40,7 +40,7 @@ def solve_part_2(puzzle_input: list[str]):
     copies = {card_num: 1 for card_num in all_card_nums}
 
     for card_num, winning_numbers, numbers_you_have in cards:
-        num_winners = get_num_matches(winning_numbers, numbers_you_have)
+        num_winners = _get_num_matches(winning_numbers, numbers_you_have)
         for i in range(num_winners):
             copy_card_num = card_num + i + 1
             if copy_card_num in copies:

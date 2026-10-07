@@ -12,7 +12,7 @@ def parse_input(puzzle_input: list[str]) -> dict[int, tuple[str, int]]:
     return instructions
 
 
-def process_instruction(instructions, i, acc, override=None):
+def _process_instruction(instructions, i, acc, override=None):
     if override is not None and override[0] == i:
         instruction = (override[1], instructions[i][1])
     else:
@@ -22,11 +22,11 @@ def process_instruction(instructions, i, acc, override=None):
     return next_i, new_acc
 
 
-def run_sequence(instructions, override=None):
+def _run_sequence(instructions, override=None):
     seen = {0}
     i, acc = 0, 0
     while True:
-        i, acc = process_instruction(instructions, i, acc, override)
+        i, acc = _process_instruction(instructions, i, acc, override)
         if i in seen:  # found cycle
             return (False, acc)
         elif i == len(instructions):  # properly terminated
@@ -35,25 +35,25 @@ def run_sequence(instructions, override=None):
             seen.add(i)
 
 
-def try_all_sequences(instructions):
+def _try_all_sequences(instructions):
     for i in instructions:
         if instructions[i][0] == "nop":  # change to 'jmp'
             override = (i, "jmp")
-            result = run_sequence(instructions, override)
+            result = _run_sequence(instructions, override)
             if result[0]:
                 return result[1]
         elif instructions[i][0] == "jmp":  # change to 'nop'
             override = (i, "nop")
-            result = run_sequence(instructions, override)
+            result = _run_sequence(instructions, override)
             if result[0]:
                 return result[1]
 
 
 def solve_part_1(puzzle_input: list[str]):
     instructions = parse_input(puzzle_input)
-    return run_sequence(instructions)[1]
+    return _run_sequence(instructions)[1]
 
 
 def solve_part_2(puzzle_input: list[str]):
     instructions = parse_input(puzzle_input)
-    return try_all_sequences(instructions)
+    return _try_all_sequences(instructions)

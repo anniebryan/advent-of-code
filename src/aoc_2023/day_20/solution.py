@@ -43,11 +43,11 @@ def parse_input(
     return broadcast, flip_flop, conjunction, module_to_all_inputs
 
 
-def get_initial_low_pulses_received(conjunction, module_to_all_inputs):
+def _get_initial_low_pulses_received(conjunction, module_to_all_inputs):
     return {c: {inp: Pulse.LOW for inp in module_to_all_inputs[c]} for c in conjunction}
 
 
-def press_button(broadcast, flip_flop, conjunction, state, most_recent_pulse_recieved, penultimate):
+def _press_button(broadcast, flip_flop, conjunction, state, most_recent_pulse_recieved, penultimate):
     num_low_pulses = 1  # ensure we count 'button -low-> broadcaster'
     num_high_pulses = 0
     wrote_to_penultimate = False
@@ -88,11 +88,11 @@ def solve_part_1(puzzle_input: list[str]):
     broadcast, flip_flop, conjunction, module_to_all_inputs = parse_input(puzzle_input)
 
     state = {x: State.OFF for x in flip_flop}
-    most_recent_pulse_recieved = get_initial_low_pulses_received(conjunction, module_to_all_inputs)
+    most_recent_pulse_recieved = _get_initial_low_pulses_received(conjunction, module_to_all_inputs)
 
     total_low_pulses, total_high_pulses = 0, 0
     for _ in range(1000):
-        num_low_pulses, num_high_pulses, state, most_recent_pulse_recieved, _ = press_button(
+        num_low_pulses, num_high_pulses, state, most_recent_pulse_recieved, _ = _press_button(
             broadcast, flip_flop, conjunction, state, most_recent_pulse_recieved, set()
         )
         total_low_pulses += num_low_pulses
@@ -105,7 +105,7 @@ def solve_part_2(puzzle_input: list[str]):
     broadcast, flip_flop, conjunction, module_to_all_inputs = parse_input(puzzle_input)
 
     state = {x: State.OFF for x in flip_flop}
-    most_recent_pulse_recieved = get_initial_low_pulses_received(conjunction, module_to_all_inputs)
+    most_recent_pulse_recieved = _get_initial_low_pulses_received(conjunction, module_to_all_inputs)
 
     set_writes_to_rx = module_to_all_inputs["rx"]
     assert len(set_writes_to_rx) == 1
@@ -118,7 +118,7 @@ def solve_part_2(puzzle_input: list[str]):
     i = 0
     while True:
         i += 1
-        _, _, state, most_recent_pulse_recieved, wrote_to_penultimate = press_button(
+        _, _, state, most_recent_pulse_recieved, wrote_to_penultimate = _press_button(
             broadcast, flip_flop, conjunction, state, most_recent_pulse_recieved, penultimate_to_rx
         )
         if wrote_to_penultimate:

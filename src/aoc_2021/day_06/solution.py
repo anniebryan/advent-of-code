@@ -13,7 +13,7 @@ def parse_input(puzzle_input: list[str]) -> dict[int, int]:
     return timers
 
 
-def simulate_day(timers):
+def _simulate_day(timers):
     new_timers = {key - 1: val for key, val in timers.items() if key != 0}
     if 0 in timers:
         new_timers[6] = new_timers[6] + timers[0] if 6 in new_timers else timers[0]
@@ -21,19 +21,19 @@ def simulate_day(timers):
     return new_timers
 
 
-def simulate_n_days(timers, n):
+def _simulate_n_days(timers, n):
     for _ in range(n):
-        timers = simulate_day(timers)
+        timers = _simulate_day(timers)
     return timers
 
 
 def solve_part_1(puzzle_input: list[str]):
     timers = parse_input(puzzle_input)
-    timers = simulate_n_days(timers, 80)
+    timers = _simulate_n_days(timers, 80)
     return sum(timers.values())
 
 
 def solve_part_2(puzzle_input: list[str]):
     timers = parse_input(puzzle_input)
-    timers = simulate_n_days(timers, 256)
+    timers = _simulate_n_days(timers, 256)
     return sum(timers.values())

@@ -10,14 +10,14 @@ def parse_input(puzzle_input: list[str]) -> list[int]:
     return [int(n) for n in puzzle_input]
 
 
-def init_preamble(numbers, consider_prev):
+def _init_preamble(numbers, consider_prev):
     last_numbers = deque()
     for i in range(consider_prev):
         last_numbers.append(numbers[i])
     return last_numbers, numbers[consider_prev:]
 
 
-def exists_sum(last_numbers, n):
+def _exists_sum(last_numbers, n):
     seen = set()
     for i in last_numbers:
         if n - i in seen:
@@ -27,16 +27,16 @@ def exists_sum(last_numbers, n):
     return False
 
 
-def find_first_invalid(numbers, consider_prev):
-    last_numbers, remaining = init_preamble(numbers, consider_prev)
-    while exists_sum(last_numbers, remaining[0]):
+def _find_first_invalid(numbers, consider_prev):
+    last_numbers, remaining = _init_preamble(numbers, consider_prev)
+    while _exists_sum(last_numbers, remaining[0]):
         last_numbers.popleft()
         last_numbers.append(remaining[0])
         remaining = remaining[1:]
     return remaining[0]
 
 
-def contiguous_sequence(numbers, target):
+def _contiguous_sequence(numbers, target):
     sequence = deque()
     current_sum = 0
     i = 0
@@ -52,17 +52,17 @@ def contiguous_sequence(numbers, target):
     return sequence
 
 
-def encryption_weakness(numbers, target):
-    sequence = contiguous_sequence(numbers, target)
+def _encryption_weakness(numbers, target):
+    sequence = _contiguous_sequence(numbers, target)
     return max(sequence) + min(sequence)
 
 
 def solve_part_1(puzzle_input: list[str]):
     preamble = int(puzzle_input[0].split("=")[1])
     numbers = parse_input(puzzle_input[1:])
-    return find_first_invalid(numbers, preamble)
+    return _find_first_invalid(numbers, preamble)
 
 
 def solve_part_2(puzzle_input: list[str]):
     numbers = parse_input(puzzle_input[1:])
-    return encryption_weakness(numbers, solve_part_1(puzzle_input))
+    return _encryption_weakness(numbers, solve_part_1(puzzle_input))

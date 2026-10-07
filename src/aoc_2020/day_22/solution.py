@@ -20,7 +20,7 @@ def parse_input(puzzle_input: list[str]) -> tuple[deque[int], deque[int]]:
     return p1, p2
 
 
-def play_round(p1, p2):
+def _play_round(p1, p2):
     p1_card = p1.popleft()
     p2_card = p2.popleft()
     if p1_card > p2_card:
@@ -30,13 +30,13 @@ def play_round(p1, p2):
     return p1, p2
 
 
-def to_str(p1, p2):
+def _to_str(p1, p2):
     p1_str = "".join(str(card) for card in p1)
     p2_str = "".join(str(card) for card in p2)
     return f"{p1_str}-{p2_str}"
 
 
-def get_new_deques(p1, p1_card, p2, p2_card):
+def _get_new_deques(p1, p1_card, p2, p2_card):
     new_p1 = deque()
     for i in range(p1_card):
         new_p1.append(p1[i])
@@ -46,18 +46,18 @@ def get_new_deques(p1, p1_card, p2, p2_card):
     return new_p1, new_p2
 
 
-def play_recursive_round(p1, p2, seen):
-    if to_str(p1, p2) in seen:
+def _play_recursive_round(p1, p2, seen):
+    if _to_str(p1, p2) in seen:
         while p2:
             p1.append(p2.pop())
         return p1, p2, seen
     else:
-        seen.add(to_str(p1, p2))
+        seen.add(_to_str(p1, p2))
     p1_card = p1.popleft()
     p2_card = p2.popleft()
     if len(p1) >= p1_card and len(p2) >= p2_card:
-        new_p1, new_p2 = get_new_deques(p1, p1_card, p2, p2_card)
-        score_1, score_2 = play_recursive_game(new_p1, new_p2)
+        new_p1, new_p2 = _get_new_deques(p1, p1_card, p2, p2_card)
+        score_1, score_2 = _play_recursive_game(new_p1, new_p2)
         if score_1 > score_2:
             p1.extend([p1_card, p2_card])
         else:
@@ -70,7 +70,7 @@ def play_recursive_round(p1, p2, seen):
     return p1, p2, seen
 
 
-def score(queue):
+def _score(queue):
     s, i = 0, 1
     while queue:
         s += i * queue.pop()
@@ -78,24 +78,24 @@ def score(queue):
     return s
 
 
-def play_game(p1, p2):
+def _play_game(p1, p2):
     while len(p1) > 0 and len(p2) > 0:
-        p1, p2 = play_round(p1, p2)
-    return score(p1), score(p2)
+        p1, p2 = _play_round(p1, p2)
+    return _score(p1), _score(p2)
 
 
-def play_recursive_game(p1, p2):
+def _play_recursive_game(p1, p2):
     seen = set()
     while len(p1) > 0 and len(p2) > 0:
-        p1, p2, seen = play_recursive_round(p1, p2, seen)
-    return score(p1), score(p2)
+        p1, p2, seen = _play_recursive_round(p1, p2, seen)
+    return _score(p1), _score(p2)
 
 
 def solve_part_1(puzzle_input: list[str]):
     p1, p2 = parse_input(puzzle_input)
-    return max(play_game(p1, p2))
+    return max(_play_game(p1, p2))
 
 
 def solve_part_2(puzzle_input: list[str]):
     p1, p2 = parse_input(puzzle_input)
-    return max(play_recursive_game(p1, p2))
+    return max(_play_recursive_game(p1, p2))

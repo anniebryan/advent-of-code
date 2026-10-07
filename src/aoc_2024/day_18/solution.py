@@ -19,7 +19,7 @@ def parse_input(puzzle_input: list[str]) -> tuple[set[tuple[int, int]], list[tup
     return coords, remaining
 
 
-def coords_to_grid(coords: set[tuple[int, int]]) -> Grid:
+def _coords_to_grid(coords: set[tuple[int, int]]) -> Grid:
     width = max(coords, key=lambda c: c[0])[0]
     height = max(coords, key=lambda c: c[1])[1]
     grid_input = []
@@ -34,14 +34,14 @@ def coords_to_grid(coords: set[tuple[int, int]]) -> Grid:
     return Grid.from_puzzle_input(grid_input)
 
 
-def path_exists(grid: Grid, start: tuple[int, int], end: tuple[int, int]) -> bool:
+def _path_exists(grid: Grid, start: tuple[int, int], end: tuple[int, int]) -> bool:
     dists = grid.dijkstra(start)
     return end in dists
 
 
 def solve_part_1(puzzle_input: list[str]):
     coords, _ = parse_input(puzzle_input)
-    grid = coords_to_grid(coords)
+    grid = _coords_to_grid(coords)
     start = (0, 0)
     end = (grid.width - 1, grid.height - 1)
     return grid.dijkstra(start)[end]
@@ -49,10 +49,10 @@ def solve_part_1(puzzle_input: list[str]):
 
 def solve_part_2(puzzle_input: list[str]):
     coords, remaining = parse_input(puzzle_input)
-    grid = coords_to_grid(coords)
+    grid = _coords_to_grid(coords)
     start = (0, 0)
     end = (grid.width - 1, grid.height - 1)
     for ri, rj in remaining:
         grid.set(rj, ri, "#")
-        if not path_exists(grid, start, end):
+        if not _path_exists(grid, start, end):
             return (ri, rj)

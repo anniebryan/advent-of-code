@@ -22,7 +22,7 @@ def parse_input(puzzle_input: list[str]) -> list[list[str]]:
     return instructions
 
 
-def flip_tile(instruction):
+def _flip_tile(instruction):
     i, j = 0, 0
     for step in instruction:
         if step == "e":
@@ -41,66 +41,66 @@ def flip_tile(instruction):
     return i, j
 
 
-def process_all_instructions(instructions):
+def _process_all_instructions(instructions):
     flipped_tiles = defaultdict(int)
     for instruction in instructions:
-        i, j = flip_tile(instruction)
+        i, j = _flip_tile(instruction)
         flipped_tiles[(i, j)] += 1
     return flipped_tiles
 
 
-def get_black_tiles(flipped_tiles):
+def _get_black_tiles(flipped_tiles):
     return {tile for tile in flipped_tiles if flipped_tiles[tile] % 2 == 1}
 
 
-def get_adjacent_tiles(tile):
+def _get_adjacent_tiles(tile):
     i, j = tile
     return {(i + 1, j), (i + 0.5, j + 1), (i + 0.5, j - 1), (i - 1, j), (i - 0.5, j + 1), (i - 0.5, j - 1)}
 
 
-def num_black_adjacent_tiles(tile, black_tiles):
-    adjacent_tiles = get_adjacent_tiles(tile)
+def _num_black_adjacent_tiles(tile, black_tiles):
+    adjacent_tiles = _get_adjacent_tiles(tile)
     return len([t for t in adjacent_tiles if t in black_tiles])
 
 
-def get_white_tiles(black_tiles):
+def _get_white_tiles(black_tiles):
     all_adjacent = set()
     for black_tile in black_tiles:
-        adjacent = get_adjacent_tiles(black_tile)
+        adjacent = _get_adjacent_tiles(black_tile)
         all_adjacent |= adjacent
     return all_adjacent.difference(black_tiles)
 
 
-def wait_day(black_tiles):
+def _wait_day(black_tiles):
     tiles_to_flip = set()
     for black_tile in black_tiles:
-        num = num_black_adjacent_tiles(black_tile, black_tiles)
+        num = _num_black_adjacent_tiles(black_tile, black_tiles)
         if num == 0 or num > 2:
             tiles_to_flip.add(black_tile)
-    for white_tile in get_white_tiles(black_tiles):
-        num = num_black_adjacent_tiles(white_tile, black_tiles)
+    for white_tile in _get_white_tiles(black_tiles):
+        num = _num_black_adjacent_tiles(white_tile, black_tiles)
         if num == 2:
             tiles_to_flip.add(white_tile)
     return tiles_to_flip
 
 
-def wait_n_days(flipped_tiles, n):
-    black_tiles = get_black_tiles(flipped_tiles)
+def _wait_n_days(flipped_tiles, n):
+    black_tiles = _get_black_tiles(flipped_tiles)
     for _ in range(n):
-        tiles_to_flip = wait_day(black_tiles)
+        tiles_to_flip = _wait_day(black_tiles)
         for tile in tiles_to_flip:
             flipped_tiles[tile] += 1
-        black_tiles = get_black_tiles(flipped_tiles)
+        black_tiles = _get_black_tiles(flipped_tiles)
     return len(black_tiles)
 
 
 def solve_part_1(puzzle_input: list[str]):
     instructions = parse_input(puzzle_input)
-    flipped_tiles = process_all_instructions(instructions)
-    return len(get_black_tiles(flipped_tiles))
+    flipped_tiles = _process_all_instructions(instructions)
+    return len(_get_black_tiles(flipped_tiles))
 
 
 def solve_part_2(puzzle_input: list[str]):
     instructions = parse_input(puzzle_input)
-    flipped_tiles = process_all_instructions(instructions)
-    return wait_n_days(flipped_tiles, 100)
+    flipped_tiles = _process_all_instructions(instructions)
+    return _wait_n_days(flipped_tiles, 100)

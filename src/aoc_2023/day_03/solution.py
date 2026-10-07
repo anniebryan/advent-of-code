@@ -45,20 +45,20 @@ def parse_input(
     return loc_to_num_id_map, num_id_map, all_symbol_locations
 
 
-def get_adjacent_locs(loc: tuple[int, int]) -> set[tuple[int, int]]:
+def _get_adjacent_locs(loc: tuple[int, int]) -> set[tuple[int, int]]:
     i, j = loc
     return {(i + di, j + dj) for di, dj in ADJACENT_OFFSETS}
 
 
-def get_adjacent_num_ids(loc_to_num_id_map: dict[tuple[int, int], int], loc: tuple[int, int]) -> set[int]:
+def _get_adjacent_num_ids(loc_to_num_id_map: dict[tuple[int, int], int], loc: tuple[int, int]) -> set[int]:
     adjacent_num_ids = set()
-    for adj_loc in get_adjacent_locs(loc):
+    for adj_loc in _get_adjacent_locs(loc):
         if adj_loc in loc_to_num_id_map:
             adjacent_num_ids.add(loc_to_num_id_map[adj_loc])
     return adjacent_num_ids
 
 
-def get_adjacent_numbers(adjacent_num_ids: set[int], num_id_map: dict[int, int]) -> list[int]:
+def _get_adjacent_numbers(adjacent_num_ids: set[int], num_id_map: dict[int, int]) -> list[int]:
     adjacent_numbers = []
     for num_id in adjacent_num_ids:
         adjacent_numbers.append(num_id_map[num_id])
@@ -70,9 +70,9 @@ def solve_part_1(puzzle_input: list[str]) -> int:
 
     all_adjacent_num_ids = set()
     for loc in symbol_locations:
-        all_adjacent_num_ids |= get_adjacent_num_ids(loc_to_num_id_map, loc)
+        all_adjacent_num_ids |= _get_adjacent_num_ids(loc_to_num_id_map, loc)
 
-    adjacent_numbers = get_adjacent_numbers(all_adjacent_num_ids, num_id_map)
+    adjacent_numbers = _get_adjacent_numbers(all_adjacent_num_ids, num_id_map)
     return sum(adjacent_numbers)
 
 
@@ -81,8 +81,8 @@ def solve_part_2(puzzle_input: list[str]) -> int:
 
     all_gear_ratios = []
     for gear_symbol_loc in symbol_locations:
-        adjacent_num_ids = get_adjacent_num_ids(loc_to_num_id_map, gear_symbol_loc)
+        adjacent_num_ids = _get_adjacent_num_ids(loc_to_num_id_map, gear_symbol_loc)
         if len(adjacent_num_ids) == 2:
-            adjacent_numbers = get_adjacent_numbers(adjacent_num_ids, num_id_map)
+            adjacent_numbers = _get_adjacent_numbers(adjacent_num_ids, num_id_map)
             all_gear_ratios.append(prod(adjacent_numbers))
     return sum(all_gear_ratios)

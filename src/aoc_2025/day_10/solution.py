@@ -20,7 +20,7 @@ def parse_input(puzzle_input: list[str]) -> list[tuple[str, list[tuple[int, ...]
     return machines
 
 
-def fewest_button_presses_part_1(indicator_lights: str, buttons: set[tuple[int, ...]], memo: dict = {}) -> float:
+def _fewest_button_presses_part_1(indicator_lights: str, buttons: set[tuple[int, ...]], memo: dict = {}) -> float:
     memo_key = (indicator_lights, tuple(sorted(buttons)))
     if memo_key not in memo:
         if all(ch == "." for ch in indicator_lights):
@@ -34,12 +34,12 @@ def fewest_button_presses_part_1(indicator_lights: str, buttons: set[tuple[int, 
                     ch if i not in b else {".": "#", "#": "."}[ch] for i, ch in enumerate(indicator_lights)
                 )
                 new_buttons = buttons - {b}  # will never need to press the same button twice
-                options.append(1 + fewest_button_presses_part_1(new_lights, new_buttons, memo))
+                options.append(1 + _fewest_button_presses_part_1(new_lights, new_buttons, memo))
             memo[memo_key] = min(options)
     return memo[memo_key]
 
 
-def fewest_button_presses_part_2(
+def _fewest_button_presses_part_2(
     joltage_reqs: tuple[int, ...], buttons: list[tuple[int, ...]], memo: dict = {}
 ) -> float:
     # solve Ax = b where A describes buttons and b describes joltage reqs
@@ -59,7 +59,7 @@ def solve_part_1(puzzle_input: list[str]):
     machines = parse_input(puzzle_input)
     total_presses = 0
     for indicator_lights, buttons, _ in machines:
-        total_presses += fewest_button_presses_part_1(indicator_lights, set(buttons))
+        total_presses += _fewest_button_presses_part_1(indicator_lights, set(buttons))
     return total_presses
 
 
@@ -67,5 +67,5 @@ def solve_part_2(puzzle_input: list[str]):
     machines = parse_input(puzzle_input)
     total_presses = 0
     for _, buttons, joltage_reqs in machines:
-        total_presses += fewest_button_presses_part_2(joltage_reqs, buttons)
+        total_presses += _fewest_button_presses_part_2(joltage_reqs, buttons)
     return total_presses

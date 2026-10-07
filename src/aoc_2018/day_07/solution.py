@@ -22,7 +22,7 @@ def parse_input(puzzle_input: list[str]) -> tuple[set[str], dict[str, set[str]],
     return all_steps, all_prerequisites, all_dependencies
 
 
-def get_available(steps, completed, prerequisites):
+def _get_available(steps, completed, prerequisites):
     """
     returns a set of steps that have not been completed and have all prerequisites fulfilled
     """
@@ -31,7 +31,7 @@ def get_available(steps, completed, prerequisites):
     return available
 
 
-def update_prerequisites(prerequisites, dependencies, step):
+def _update_prerequisites(prerequisites, dependencies, step):
     """
     prerequisites: dictionary mapping a step to a set of ts prerequisites
     dependencies: dictionary mapping step to a set of steps that depend on it
@@ -55,14 +55,14 @@ def solve_part_1(puzzle_input: list[str]):
     completed = set()
     order = []
     while len(completed) < len(steps):
-        available = get_available(steps, completed, prerequisites)
+        available = _get_available(steps, completed, prerequisites)
         order.append(min(available))
         completed.add(min(available))
-        prerequisites = update_prerequisites(prerequisites, all_dependencies, min(available))
+        prerequisites = _update_prerequisites(prerequisites, all_dependencies, min(available))
     return "".join(order)
 
 
-def get_required_duration(c, seconds_to_subtract):
+def _get_required_duration(c, seconds_to_subtract):
     """
     :return: integer duration of time
     >>> get_required_duration('A')
@@ -73,7 +73,7 @@ def get_required_duration(c, seconds_to_subtract):
     return ord(c) - 4 - seconds_to_subtract
 
 
-def timestep(workers, completed, prerequisites, all_steps, all_dependencies, seconds_to_subtract):
+def _timestep(workers, completed, prerequisites, all_steps, all_dependencies, seconds_to_subtract):
     """
     symbolizes the passage of one step of time
     """
@@ -83,17 +83,17 @@ def timestep(workers, completed, prerequisites, all_steps, all_dependencies, sec
             if workers[w][1] == 0:  # completed step
                 workers[w] = None
                 completed.add(s[0])
-                prerequisites = update_prerequisites(prerequisites, all_dependencies, s[0])
+                prerequisites = _update_prerequisites(prerequisites, all_dependencies, s[0])
     available_workers = {w for w in workers if not workers[w]}
     being_completed = {workers[w][0] for w in workers if workers[w] is not None}
-    available_steps = get_available(all_steps, completed.union(being_completed), prerequisites)
+    available_steps = _get_available(all_steps, completed.union(being_completed), prerequisites)
     while available_workers and available_steps:
         w = min(available_workers)
         s = min(available_steps)
-        workers[w] = (s, get_required_duration(s, seconds_to_subtract))
+        workers[w] = (s, _get_required_duration(s, seconds_to_subtract))
         available_workers = {w for w in workers if not workers[w]}
         being_completed = {workers[w][0] for w in workers if workers[w] is not None}
-        available_steps = get_available(all_steps, completed.union(being_completed), prerequisites)
+        available_steps = _get_available(all_steps, completed.union(being_completed), prerequisites)
     return workers, completed, prerequisites
 
 
@@ -113,7 +113,7 @@ def solve_part_2(puzzle_input: list[str]):
     time = 0
     _, prerequisites = copy.deepcopy(all_steps), copy.deepcopy(all_prerequisites)
     while len(completed) < len(all_steps):
-        workers, completed, prerequisites = timestep(
+        workers, completed, prerequisites = _timestep(
             workers,
             completed,
             prerequisites,

@@ -19,7 +19,7 @@ def parse_input(puzzle_input: list[str]) -> list[tuple[int, str]]:
     return codes
 
 
-def shortest_path(start_key: str, dest_key: str, keypad: Grid) -> str:
+def _shortest_path(start_key: str, dest_key: str, keypad: Grid) -> str:
     (start_i, start_j) = keypad.where(start_key)[0]
     (dest_i, dest_j) = keypad.where(dest_key)[0]
 
@@ -35,42 +35,42 @@ def shortest_path(start_key: str, dest_key: str, keypad: Grid) -> str:
     return f"{vertical}{horizontal}A"
 
 
-def get_adj_pair_counts(code: str) -> dict[tuple[str, str], int]:
+def _get_adj_pair_counts(code: str) -> dict[tuple[str, str], int]:
     pair_counts = defaultdict(int)
     for start_key, dest_key in zip("A" + code, code):
         pair_counts[(start_key, dest_key)] += 1
     return pair_counts
 
 
-def get_next_pairs(pairs: dict[tuple[str, str], int], keypad: Grid) -> dict[tuple[str, str], int]:
+def _get_next_pairs(pairs: dict[tuple[str, str], int], keypad: Grid) -> dict[tuple[str, str], int]:
     next_pairs = defaultdict(int)
     for (start_key, dest_key), num in pairs.items():
-        path = shortest_path(start_key, dest_key, keypad)
-        for k, v in get_adj_pair_counts(path).items():
+        path = _shortest_path(start_key, dest_key, keypad)
+        for k, v in _get_adj_pair_counts(path).items():
             next_pairs[k] += v * num
     return next_pairs
 
 
-def len_shortest_sequence(code: str, num_directional_keypads: int) -> int:
-    initial_pairs = get_adj_pair_counts(code)
-    next_pairs = get_next_pairs(initial_pairs, NUMERIC_KEYPAD)
+def _len_shortest_sequence(code: str, num_directional_keypads: int) -> int:
+    initial_pairs = _get_adj_pair_counts(code)
+    next_pairs = _get_next_pairs(initial_pairs, NUMERIC_KEYPAD)
     for _ in range(num_directional_keypads):
-        next_pairs = get_next_pairs(next_pairs, DIRECTIONAL_KEYPAD)
+        next_pairs = _get_next_pairs(next_pairs, DIRECTIONAL_KEYPAD)
     return sum(next_pairs.values())
 
 
-def get_total_complexity(codes: list[tuple[int, str]], num_directional_keypads: int):
+def _get_total_complexity(codes: list[tuple[int, str]], num_directional_keypads: int):
     res = 0
     for code_num, code_str in codes:
-        res += code_num * len_shortest_sequence(code_str, num_directional_keypads)
+        res += code_num * _len_shortest_sequence(code_str, num_directional_keypads)
     return res
 
 
 def solve_part_1(puzzle_input: list[str]):
     codes = parse_input(puzzle_input)
-    return get_total_complexity(codes, 2)
+    return _get_total_complexity(codes, 2)
 
 
 def solve_part_2(puzzle_input: list[str]):
     codes = parse_input(puzzle_input)
-    return get_total_complexity(codes, 25)
+    return _get_total_complexity(codes, 25)

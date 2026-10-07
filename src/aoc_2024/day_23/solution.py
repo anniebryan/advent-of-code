@@ -15,7 +15,7 @@ def parse_input(puzzle_input: list[str]) -> DirectedGraph:
     return g
 
 
-def get_cycles(g: DirectedGraph, n: int) -> set[tuple[str, ...]]:
+def _get_cycles(g: DirectedGraph, n: int) -> set[tuple[str, ...]]:
     def dfs(path: list[str], start_node: str, visited: set[str]):
         node = path[-1]
         if len(path) == n and start_node in g.neighbors(node):
@@ -36,7 +36,7 @@ def get_cycles(g: DirectedGraph, n: int) -> set[tuple[str, ...]]:
     return cycles
 
 
-def get_largest_fully_connected_component_helper(
+def _get_largest_fully_connected_component_helper(
     g: DirectedGraph, component: set[str], memo: dict[str, set[str]]
 ) -> set[str]:
     component_str = ",".join(sorted(component))
@@ -47,7 +47,7 @@ def get_largest_fully_connected_component_helper(
     for n in set(g.graph) - component:
         if component - g.neighbors(n) == set():
             # n is neighbors with all items already in component
-            new_component = get_largest_fully_connected_component_helper(g, component | {n}, memo)
+            new_component = _get_largest_fully_connected_component_helper(g, component | {n}, memo)
             if len(new_component) > len(largest_component):
                 largest_component = new_component
 
@@ -55,11 +55,11 @@ def get_largest_fully_connected_component_helper(
     return largest_component
 
 
-def get_largest_fully_connected_component(g: DirectedGraph) -> set[str]:
+def _get_largest_fully_connected_component(g: DirectedGraph) -> set[str]:
     largest_component = set()
     memo = {}
     for start_node in g.graph:
-        component = get_largest_fully_connected_component_helper(g, {start_node}, memo)
+        component = _get_largest_fully_connected_component_helper(g, {start_node}, memo)
         if len(component) > len(largest_component):
             largest_component = component
 
@@ -68,10 +68,10 @@ def get_largest_fully_connected_component(g: DirectedGraph) -> set[str]:
 
 def solve_part_1(puzzle_input: list[str]):
     g = parse_input(puzzle_input)
-    return len(get_cycles(g, 3))
+    return len(_get_cycles(g, 3))
 
 
 # TODO speedup
 def solve_part_2(puzzle_input: list[str]):
     g = parse_input(puzzle_input)
-    return ",".join(sorted(get_largest_fully_connected_component(g)))
+    return ",".join(sorted(_get_largest_fully_connected_component(g)))

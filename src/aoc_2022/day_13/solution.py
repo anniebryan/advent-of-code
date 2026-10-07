@@ -15,7 +15,7 @@ def parse_input(puzzle_input: list[str]) -> list[list[int | list]]:
     return parsed_lines
 
 
-def compare_pair(left, right):
+def _compare_pair(left, right):
     """
     puzzle_inputs:
         left = a list containing 0 or more integers or other lists
@@ -36,7 +36,7 @@ def compare_pair(left, right):
 
     if isinstance(left_val, int) and isinstance(right_val, int):
         if left_val == right_val:
-            return compare_pair(left[1:], right[1:])
+            return _compare_pair(left[1:], right[1:])
         return -1 if left_val < right_val else 1
 
     if isinstance(left_val, int):
@@ -45,10 +45,10 @@ def compare_pair(left, right):
     if isinstance(right_val, int):
         right_val = [right_val]
 
-    list_result = compare_pair(left_val, right_val)
+    list_result = _compare_pair(left_val, right_val)
     if list_result in {-1, 1}:
         return list_result
-    return compare_pair(left[1:], right[1:])
+    return _compare_pair(left[1:], right[1:])
 
 
 def solve_part_1(puzzle_input: list[str]):
@@ -57,7 +57,7 @@ def solve_part_1(puzzle_input: list[str]):
     in_order_idx_sum = 0
     for i, pair in enumerate(pairs):
         left, right = pair
-        if compare_pair(left, right) == -1:
+        if _compare_pair(left, right) == -1:
             in_order_idx_sum += i + 1
     return in_order_idx_sum
 
@@ -70,7 +70,7 @@ def solve_part_2(puzzle_input: list[str]):
         packets.append(packet)
 
     div_packet_idx_prod = 1
-    for i, packet in enumerate(sorted(packets, key=cmp_to_key(compare_pair))):
+    for i, packet in enumerate(sorted(packets, key=cmp_to_key(_compare_pair))):
         if packet in divider_packets:
             div_packet_idx_prod *= i + 1
     return div_packet_idx_prod

@@ -58,7 +58,7 @@ def parse_input(puzzle_input: list[str]) -> tuple[list[str], Graph]:
     return inst_ls, graph
 
 
-def solve(start_node: str, end_cond: Callable[[str], bool], graph: Graph, instr_cycle: cycle) -> int:
+def _solve(start_node: str, end_cond: Callable[[str], bool], graph: Graph, instr_cycle: cycle) -> int:
     num_steps = 0
     curr_node = start_node
     while not end_cond(curr_node):
@@ -72,12 +72,12 @@ def solve_part_1(puzzle_input: list[str]):
     start_node = "AAA"
     if start_node not in graph.nodes:
         return "N/A"
-    return solve(start_node, lambda node: node == "ZZZ", graph, cycle(inst_ls))
+    return _solve(start_node, lambda node: node == "ZZZ", graph, cycle(inst_ls))
 
 
 def solve_part_2(puzzle_input: list[str]):
     inst_ls, graph = parse_input(puzzle_input)
     cycle_lens = []
     for start_node in graph.all_nodes_ending_with("A"):
-        cycle_lens.append(solve(start_node, lambda node: node.endswith("Z"), graph, cycle(inst_ls)))
+        cycle_lens.append(_solve(start_node, lambda node: node.endswith("Z"), graph, cycle(inst_ls)))
     return lcm(*cycle_lens)

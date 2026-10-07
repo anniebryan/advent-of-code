@@ -30,7 +30,7 @@ def parse_input(
     return (map, map_size, start_loc, end_loc)
 
 
-def is_valid_neighbor(map, map_size, current_height, neighbor):
+def _is_valid_neighbor(map, map_size, current_height, neighbor):
     i, j = neighbor
     if 0 <= i <= map_size[0]:
         if 0 <= j <= map_size[1]:
@@ -39,7 +39,7 @@ def is_valid_neighbor(map, map_size, current_height, neighbor):
     return False
 
 
-def bfs(map, map_size, start_loc, end_loc):
+def _bfs(map, map_size, start_loc, end_loc):
     queue = [start_loc]
     visited = {start_loc}
     dist = {start_loc: 0}
@@ -50,7 +50,7 @@ def bfs(map, map_size, start_loc, end_loc):
         current_height = map[loc]
 
         for neighbor in [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]:
-            if is_valid_neighbor(map, map_size, current_height, neighbor):
+            if _is_valid_neighbor(map, map_size, current_height, neighbor):
                 if neighbor not in visited:
                     visited.add(neighbor)
                     dist[neighbor] = dist[loc] + 1
@@ -61,16 +61,9 @@ def bfs(map, map_size, start_loc, end_loc):
     return None
 
 
-def min_distances(map, map_size, start_locs, end_loc):
-    for start_loc in start_locs:
-        dist = bfs(map, map_size, start_loc, end_loc)
-        if dist is not None:
-            yield dist[end_loc]
-
-
 def solve_part_1(puzzle_input: list[str]):
     map, map_size, start_loc, end_loc = parse_input(puzzle_input)
-    dist = bfs(map, map_size, start_loc, end_loc)
+    dist = _bfs(map, map_size, start_loc, end_loc)
     if dist is not None:
         return dist[end_loc]
     return "Unable to get to E from S"
@@ -81,7 +74,7 @@ def solve_part_2(puzzle_input: list[str]):
     d = {}
     for start_loc in map:
         if map[start_loc] == 1:  # valid start location
-            dist = bfs(map, map_size, start_loc, end_loc)
+            dist = _bfs(map, map_size, start_loc, end_loc)
             if dist is not None:
                 d[start_loc] = dist[end_loc]
 

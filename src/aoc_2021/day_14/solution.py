@@ -15,7 +15,7 @@ def parse_input(puzzle_input: list[str]) -> tuple[str, list[tuple[str, str]]]:
     return template, rules
 
 
-def execute_rules(rules, text):
+def _execute_rules(rules, text):
     new_text = deque()
     for rule in rules:
         pair, char = rule
@@ -38,9 +38,9 @@ def execute_rules(rules, text):
     return text
 
 
-def n_steps(rules, text, n):
+def _n_steps(rules, text, n):
     for _ in range(n):
-        new_text = execute_rules(rules, text)
+        new_text = _execute_rules(rules, text)
         text = deque()
         while new_text:
             char, _ = new_text.popleft()
@@ -48,7 +48,7 @@ def n_steps(rules, text, n):
     return text
 
 
-def difference(text):
+def _difference(text):
     counts = defaultdict(int)
     for s in text:
         counts[s] += 1
@@ -64,8 +64,8 @@ def solve_part_1(puzzle_input: list[str]):
     text = deque()
     for s in template:
         text.append((s, True))
-    text = n_steps(rules, text, 10)
-    return difference(text)
+    text = _n_steps(rules, text, 10)
+    return _difference(text)
 
 
 # TODO speedup
@@ -74,5 +74,5 @@ def solve_part_2(puzzle_input: list[str]):
     text = deque()
     for s in template:
         text.append((s, True))
-    text = n_steps(rules, text, 40)
-    return difference(text)
+    text = _n_steps(rules, text, 40)
+    return _difference(text)

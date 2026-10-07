@@ -6,7 +6,7 @@ Day 25: Code Chronicle
 from collections import defaultdict
 
 
-def get_values(lines: list[str]) -> list[int]:
+def _get_values(lines: list[str]) -> list[int]:
     d = defaultdict(int)
     for line in lines:
         for i, val in enumerate(line):
@@ -21,9 +21,9 @@ def parse_input(puzzle_input: list[str]) -> tuple[list[list[int]], list[list[int
     for line in puzzle_input + [""]:
         if line == "":
             if is_key:
-                keys.append(get_values(curr_lines[::-1]))
+                keys.append(_get_values(curr_lines[::-1]))
             elif is_lock:
-                locks.append(get_values(curr_lines))
+                locks.append(_get_values(curr_lines))
             curr_lines = []
             is_first_line, is_key, is_lock = True, False, False
         else:
@@ -35,7 +35,7 @@ def parse_input(puzzle_input: list[str]) -> tuple[list[list[int]], list[list[int
     return keys, locks
 
 
-def fit(key: list[int], lock: list[int]) -> bool:
+def _fit(key: list[int], lock: list[int]) -> bool:
     sums = [k + l for (k, l) in zip(key, lock)]
     return max(sums) <= 5
 
@@ -45,7 +45,7 @@ def solve_part_1(puzzle_input: list[str]):
     num_fits = 0
     for key in keys:
         for lock in locks:
-            if fit(key, lock):
+            if _fit(key, lock):
                 num_fits += 1
     return num_fits
 

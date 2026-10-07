@@ -32,7 +32,7 @@ def parse_input(puzzle_input: list[str]) -> tuple[list[dict], list[dict]]:
     return all_rows, all_cols
 
 
-def lines_different(d: dict[int, str], indices_equal: dict[tuple[int, int], bool], mirror: int) -> set[tuple[int, int]]:
+def _lines_different(d: dict[int, str], indices_equal: dict[tuple[int, int], bool], mirror: int) -> set[tuple[int, int]]:
     lines = set()
     i = mirror
     j = mirror + 1
@@ -44,7 +44,7 @@ def lines_different(d: dict[int, str], indices_equal: dict[tuple[int, int], bool
     return lines
 
 
-def num_chars_different(a: str, b: str) -> int:
+def _num_chars_different(a: str, b: str) -> int:
     num = 0
     for sa, sb in zip(a, b):
         if sa != sb:
@@ -52,26 +52,26 @@ def num_chars_different(a: str, b: str) -> int:
     return num
 
 
-def get_mirror(d: dict[int, str]) -> int:
+def _get_mirror(d: dict[int, str]) -> int:
     indices_equal = {(i, j): d[i] == d[j] for i in d for j in d}
     for mirror in range(1, len(d)):
-        if len(lines_different(d, indices_equal, mirror)) == 0:
+        if len(_lines_different(d, indices_equal, mirror)) == 0:
             return mirror
     raise ValueError
 
 
-def get_new_mirror(d: dict[int, str]) -> int:
+def _get_new_mirror(d: dict[int, str]) -> int:
     indices_equal = {(i, j): d[i] == d[j] for i in d for j in d}
     for mirror in range(1, len(d)):
-        l = lines_different(d, indices_equal, mirror)
+        l = _lines_different(d, indices_equal, mirror)
         if len(l) == 1:
             a, b = min(l)
-            if num_chars_different(d[a], d[b]) == 1:
+            if _num_chars_different(d[a], d[b]) == 1:
                 return mirror
     raise ValueError
 
 
-def calc_total(mirrors: Iterable) -> int:
+def _calc_total(mirrors: Iterable) -> int:
     tot = 0
     for horiz_mirror, vert_mirror in mirrors:
         if horiz_mirror is not None:
@@ -82,10 +82,10 @@ def calc_total(mirrors: Iterable) -> int:
 
 
 def solve_part_1(puzzle_input: list[str]) -> int:
-    mirrors = ((get_mirror(rows), get_mirror(cols)) for rows, cols in parse_input(puzzle_input))
-    return calc_total(mirrors)
+    mirrors = ((_get_mirror(rows), _get_mirror(cols)) for rows, cols in parse_input(puzzle_input))
+    return _calc_total(mirrors)
 
 
 def solve_part_2(puzzle_input: list[str]) -> int:
-    mirrors = ((get_new_mirror(rows), get_new_mirror(cols)) for rows, cols in parse_input(puzzle_input))
-    return calc_total(mirrors)
+    mirrors = ((_get_new_mirror(rows), _get_new_mirror(cols)) for rows, cols in parse_input(puzzle_input))
+    return _calc_total(mirrors)

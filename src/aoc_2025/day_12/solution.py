@@ -85,7 +85,7 @@ def parse_input(puzzle_input: list[str]) -> tuple[dict[int, Present], list[tuple
     return presents, regions
 
 
-def all_presents_can_fit(available_spaces: np.ndarray, shapes_to_fit: list[Present]) -> bool:
+def _all_presents_can_fit(available_spaces: np.ndarray, shapes_to_fit: list[Present]) -> bool:
     if len(shapes_to_fit) == 0:
         return True
 
@@ -101,7 +101,7 @@ def all_presents_can_fit(available_spaces: np.ndarray, shapes_to_fit: list[Prese
                     new_available_spaces = available_spaces.copy()
                     for i, j in offset_s.locs:
                         new_available_spaces[i][j] = 0
-                    if all_presents_can_fit(new_available_spaces, shapes_to_fit[1:]):
+                    if _all_presents_can_fit(new_available_spaces, shapes_to_fit[1:]):
                         return True
 
     return False
@@ -118,9 +118,9 @@ def solve_part_1(puzzle_input: list[str]):
 
         # check if all shapes were solid (#) with no spaces, could they fit
         solid_shapes = [s.make_solid() for s in shapes_to_fit]
-        if all_presents_can_fit(available_spaces, solid_shapes):
+        if _all_presents_can_fit(available_spaces, solid_shapes):
             result += 1
-        elif all_presents_can_fit(available_spaces, shapes_to_fit):
+        elif _all_presents_can_fit(available_spaces, shapes_to_fit):
             result += 1
     return result
 

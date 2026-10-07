@@ -17,7 +17,7 @@ def parse_input(puzzle_input: list[str]) -> tuple[int, set[int], set[tuple[int, 
     return earliest_bus, bus_times, departure_requirements
 
 
-def next_bus_time(earliest_bus, bus_times):
+def _next_bus_time(earliest_bus, bus_times):
     time_to_wait = {x: x - earliest_bus % x for x in bus_times}
     min_time = min(time_to_wait.values())
     for k, v in time_to_wait.items():
@@ -26,7 +26,7 @@ def next_bus_time(earliest_bus, bus_times):
     raise AssertionError
 
 
-def get_earliest_timestamp(requirements):
+def _get_earliest_timestamp(requirements):
     offsets = {(b - a % b, b) for a, b in requirements}
     time, inc = 0, 1
     for t, bus in offsets:
@@ -38,9 +38,9 @@ def get_earliest_timestamp(requirements):
 
 def solve_part_1(puzzle_input: list[str]):
     earliest_bus, bus_times, _ = parse_input(puzzle_input)
-    return prod(next_bus_time(earliest_bus, bus_times))
+    return prod(_next_bus_time(earliest_bus, bus_times))
 
 
 def solve_part_2(puzzle_input: list[str]):
     _, _, requirements = parse_input(puzzle_input)
-    return get_earliest_timestamp(requirements)
+    return _get_earliest_timestamp(requirements)

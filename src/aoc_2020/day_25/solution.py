@@ -8,14 +8,14 @@ def parse_input(puzzle_input: list[str]) -> list[int]:
     return [int(key) for key in puzzle_input]
 
 
-def get_loop_size(keys, subject_number, upper_bound):
-    for i, val in transform(subject_number, upper_bound):
+def _get_loop_size(keys, subject_number, upper_bound):
+    for i, val in _transform(subject_number, upper_bound):
         if val in keys:
             return i, val
     raise ValueError(f"Could not find {val=}")
 
 
-def transform(subject_number, loop_size):
+def _transform(subject_number, loop_size):
     val = 1
     for i in range(loop_size):
         val *= subject_number
@@ -23,7 +23,7 @@ def transform(subject_number, loop_size):
         yield i + 1, val
 
 
-def other_key(keys, key):
+def _other_key(keys, key):
     if key == keys[0]:
         return keys[1]
     return keys[0]
@@ -31,8 +31,8 @@ def other_key(keys, key):
 
 def solve_part_1(puzzle_input: list[str]):
     keys = parse_input(puzzle_input)
-    loop_size, key = get_loop_size(keys, 7, 10000000)
-    return list(transform(other_key(keys, key), loop_size))[-1][1]
+    loop_size, key = _get_loop_size(keys, 7, 10000000)
+    return list(_transform(_other_key(keys, key), loop_size))[-1][1]
 
 
 def solve_part_2(puzzle_input: list[str]):

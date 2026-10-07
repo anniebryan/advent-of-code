@@ -11,7 +11,7 @@ def parse_input(puzzle_input: list[str]) -> list[int]:
     return [int(i) for i in puzzle_input]
 
 
-def find_two_that_sum(expense_report, n):
+def _find_two_that_sum(expense_report, n):
     seen = set()
     for i in expense_report:
         if n - i in seen:
@@ -21,7 +21,7 @@ def find_two_that_sum(expense_report, n):
     return (0, 0)  # no two entries sum to n
 
 
-def find_three_that_sum(expense_report, n):
+def _find_three_that_sum(expense_report, n):
     two_way_sums = set()
     two_way_map = defaultdict(set)  # maps sum to set of tuples of indices
     for i in range(len(expense_report)):
@@ -41,9 +41,9 @@ def find_three_that_sum(expense_report, n):
 
 def solve_part_1(puzzle_input: list[str]):
     expense_report = parse_input(puzzle_input)
-    return prod(find_two_that_sum(expense_report, 2020))
+    return prod(_find_two_that_sum(expense_report, 2020))
 
 
 def solve_part_2(puzzle_input: list[str]):
     expense_report = parse_input(puzzle_input)
-    return prod(find_three_that_sum(expense_report, 2020))
+    return prod(_find_three_that_sum(expense_report, 2020))

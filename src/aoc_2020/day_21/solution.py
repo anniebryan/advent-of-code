@@ -23,13 +23,13 @@ def parse_input(puzzle_input: list[str]) -> tuple[set[str], list[tuple[list[str]
     return all_ingredients, food_list, allergen_map
 
 
-def num_occurrences(all_ingredients, food_list, allergen_map):
+def _num_occurrences(all_ingredients, food_list, allergen_map):
     allergen_ingredients = set([a for s in allergen_map.values() for a in s])
     impossible_ingredients = all_ingredients.difference(allergen_ingredients)
     return len([i for ingredients, allergens in food_list for i in ingredients if i in impossible_ingredients])
 
 
-def get_assignments(allergen_map):
+def _get_assignments(allergen_map):
     assignments = {}
     while len(allergen_map) > 0:
         allergen = min(allergen_map, key=lambda x: len(allergen_map[x]))
@@ -43,10 +43,10 @@ def get_assignments(allergen_map):
 
 def solve_part_1(puzzle_input: list[str]):
     all_ingredients, food_list, allergen_map = parse_input(puzzle_input)
-    return num_occurrences(all_ingredients, food_list, allergen_map)
+    return _num_occurrences(all_ingredients, food_list, allergen_map)
 
 
 def solve_part_2(puzzle_input: list[str]):
     _, _, allergen_map = parse_input(puzzle_input)
-    assignments = get_assignments(allergen_map)
+    assignments = _get_assignments(allergen_map)
     return ",".join(assignments[a] for a in sorted(assignments))

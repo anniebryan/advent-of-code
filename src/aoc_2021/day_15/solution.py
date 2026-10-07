@@ -61,7 +61,7 @@ class Graph:
         return (self.height, self.width)
 
 
-def dijkstra(graph, start_node):
+def _dijkstra(graph, start_node):
     min_risk = {}  # maps (i, j) -> min risk so far
     max_value = sys.maxsize
     for node in graph.get_nodes():
@@ -81,18 +81,18 @@ def dijkstra(graph, start_node):
     return min_risk
 
 
-def min_risk(risk_levels):
+def _min_risk(risk_levels):
     graph = Graph(risk_levels)
     start_node = (0, 0)
     end_node = graph.end_node()
-    return dijkstra(graph, start_node)[end_node]
+    return _dijkstra(graph, start_node)[end_node]
 
 
 def solve_part_1(puzzle_input: list[str]):
     risk_levels = parse_input(puzzle_input, False)
-    return min_risk(risk_levels)
+    return _min_risk(risk_levels)
 
 
 def solve_part_2(puzzle_input: list[str]):
     risk_levels = parse_input(puzzle_input, True)
-    return min_risk(risk_levels)
+    return _min_risk(risk_levels)

@@ -12,7 +12,7 @@ def parse_input(puzzle_input: list[str]) -> str:
     return "".join(puzzle_input)
 
 
-def get_enabled_indices(mem: str) -> set[int]:
+def _get_enabled_indices(mem: str) -> set[int]:
     enabled_indices = set()
     is_enabled = True
     for i in range(len(mem)):
@@ -39,7 +39,7 @@ def solve_part_1(puzzle_input: list[str]):
 
 def solve_part_2(puzzle_input: list[str]):
     mem = parse_input(puzzle_input)
-    enabled_indices = get_enabled_indices(mem)
+    enabled_indices = _get_enabled_indices(mem)
 
     results = []
     nums = re.finditer(PATTERN, mem)

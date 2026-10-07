@@ -21,7 +21,7 @@ def parse_input(puzzle_input: list[str]) -> list[list[int]]:
     return claims
 
 
-def generate_fabric() -> dict[int, dict[int, Any]]:
+def _generate_fabric() -> dict[int, dict[int, Any]]:
     # keys are columns (left and right)
     # values are dicts that map row (up and down) to value
     return {key: dict.fromkeys(range(1000), None) for key in range(1000)}
@@ -29,7 +29,7 @@ def generate_fabric() -> dict[int, dict[int, Any]]:
 
 def solve_part_1(puzzle_input: list[str]):
     claims = parse_input(puzzle_input)
-    areas = generate_fabric()
+    areas = _generate_fabric()
     s = 0
     for c in claims:
         for h in range(c[1], c[1] + c[3]):
@@ -44,7 +44,7 @@ def solve_part_1(puzzle_input: list[str]):
 
 def solve_part_2(puzzle_input: list[str]):
     claims = parse_input(puzzle_input)
-    areas = generate_fabric()
+    areas = _generate_fabric()
     for c in claims:
         claim_id = c[0]
         for h in range(c[1], c[1] + c[3]):

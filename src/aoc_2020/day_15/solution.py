@@ -12,7 +12,7 @@ def parse_input(puzzle_input: list[str]) -> tuple[dict[int, int], int, int]:
     return history, last_turn, i
 
 
-def take_turn(history, last_turn, i):
+def _take_turn(history, last_turn, i):
     """
     history: dictionary mapping a number to the index of the most recent turn that number was spoken
             (if a number has never been spoken, it will not be a key of the dictionary)
@@ -24,17 +24,17 @@ def take_turn(history, last_turn, i):
     return history, spoken, i + 1
 
 
-def nth_number_spoken(history, last_turn, i, n):
+def _nth_number_spoken(history, last_turn, i, n):
     while i <= n:
-        history, last_turn, i = take_turn(history, last_turn, i)
+        history, last_turn, i = _take_turn(history, last_turn, i)
     return last_turn
 
 
 def solve_part_1(puzzle_input: list[str]):
     history, last_turn, i = parse_input(puzzle_input)
-    return nth_number_spoken(history, last_turn, i, 2020)
+    return _nth_number_spoken(history, last_turn, i, 2020)
 
 
 def solve_part_2(puzzle_input: list[str]):
     history, last_turn, i = parse_input(puzzle_input)
-    return nth_number_spoken(history, last_turn, i, 30000000)
+    return _nth_number_spoken(history, last_turn, i, 30000000)

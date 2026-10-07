@@ -9,7 +9,7 @@ def parse_input(puzzle_input: list[str]) -> list[int]:
     return masses
 
 
-def get_fuel(mass: int) -> int:
+def _get_fuel(mass: int) -> int:
     """
     :return:
     >>> get_fuel(1969)
@@ -20,7 +20,7 @@ def get_fuel(mass: int) -> int:
     return int(mass / 3) - 2
 
 
-def get_total_fuel(mass: int) -> int:
+def _get_total_fuel(mass: int) -> int:
     """
     :return:
     >>> get_total_fuel(1969)
@@ -31,14 +31,14 @@ def get_total_fuel(mass: int) -> int:
     initial_fuel = int(mass / 3) - 2
     if initial_fuel <= 0:
         return 0
-    return initial_fuel + get_total_fuel(initial_fuel)
+    return initial_fuel + _get_total_fuel(initial_fuel)
 
 
 def solve_part_1(puzzle_input: list[str]):
     masses = parse_input(puzzle_input)
-    return sum([get_fuel(m) for m in masses])
+    return sum([_get_fuel(m) for m in masses])
 
 
 def solve_part_2(puzzle_input: list[str]):
     masses = parse_input(puzzle_input)
-    return sum([get_total_fuel(m) for m in masses])
+    return sum([_get_total_fuel(m) for m in masses])

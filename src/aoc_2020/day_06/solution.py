@@ -21,11 +21,11 @@ def parse_input(puzzle_input: list[str]) -> list[list[str]]:
     return all_groups
 
 
-def get_questions_at_least_one_yes(group):
+def _get_questions_at_least_one_yes(group):
     return {char for person in group for char in person}
 
 
-def get_questions_all_yes(group):
+def _get_questions_all_yes(group):
     d = defaultdict(int)
     for person in group:
         for char in person:
@@ -35,9 +35,9 @@ def get_questions_all_yes(group):
 
 def solve_part_1(puzzle_input: list[str]):
     all_groups = parse_input(puzzle_input)
-    return sum(len(get_questions_at_least_one_yes(group)) for group in all_groups)
+    return sum(len(_get_questions_at_least_one_yes(group)) for group in all_groups)
 
 
 def solve_part_2(puzzle_input: list[str]):
     all_groups = parse_input(puzzle_input)
-    return sum(len(get_questions_all_yes(group)) for group in all_groups)
+    return sum(len(_get_questions_all_yes(group)) for group in all_groups)

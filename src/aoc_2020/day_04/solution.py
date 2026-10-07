@@ -19,7 +19,7 @@ def parse_input(puzzle_input: list[str]) -> list[list[str]]:
     return all_passports
 
 
-def get_fields(passport):
+def _get_fields(passport):
     fields = {}
     for field in passport:
         field_type, value = field.split(":")
@@ -27,14 +27,14 @@ def get_fields(passport):
     return fields
 
 
-def contains_all_required_fields(passport):
+def _contains_all_required_fields(passport):
     REQUIRED_FIELDS = {"byr", "iyr", "eyr", "hgt", "hcl", "ecl", "pid"}
-    fields = get_fields(passport)
+    fields = _get_fields(passport)
     field_types = fields.keys()
     return REQUIRED_FIELDS.issubset(field_types)
 
 
-def valid_hex(s):
+def _valid_hex(s):
     try:
         _ = int(s, 16)
         return True
@@ -42,8 +42,8 @@ def valid_hex(s):
         return False
 
 
-def valid_values(passport):
-    fields = get_fields(passport)
+def _valid_values(passport):
+    fields = _get_fields(passport)
 
     # birth year
     byr = int(fields["byr"])
@@ -75,7 +75,7 @@ def valid_values(passport):
     hcl = fields["hcl"]
     if hcl[0] != "#":
         return False
-    if not valid_hex(hcl[1:]):
+    if not _valid_hex(hcl[1:]):
         return False
 
     # eye color
@@ -91,20 +91,20 @@ def valid_values(passport):
     return True
 
 
-def count_valid_passports(passports, constraints):
+def _count_valid_passports(passports, constraints):
     valid_passports = 0
     for passport in passports:
-        if contains_all_required_fields(passport):
-            if (not constraints) or (constraints and valid_values(passport)):
+        if _contains_all_required_fields(passport):
+            if (not constraints) or (constraints and _valid_values(passport)):
                 valid_passports += 1
     return valid_passports
 
 
 def solve_part_1(puzzle_input: list[str]):
     passports = parse_input(puzzle_input)
-    return count_valid_passports(passports, False)
+    return _count_valid_passports(passports, False)
 
 
 def solve_part_2(puzzle_input: list[str]):
     passports = parse_input(puzzle_input)
-    return count_valid_passports(passports, True)
+    return _count_valid_passports(passports, True)

@@ -31,7 +31,7 @@ def parse_input(puzzle_input: list[str]) -> tuple[dict[str, set[str]], dict[str,
     return containers, containing
 
 
-def get_all_possible_containers(containers, color):
+def _get_all_possible_containers(containers, color):
     possible = set()
     seen = set()
     queue = deque()
@@ -46,18 +46,18 @@ def get_all_possible_containers(containers, color):
     return possible
 
 
-def get_total_num_containing(color, containing):
+def _get_total_num_containing(color, containing):
     num_containing = 0
     for t in containing[color]:
-        num_containing += t[0] * (1 + get_total_num_containing(t[1], containing))
+        num_containing += t[0] * (1 + _get_total_num_containing(t[1], containing))
     return num_containing
 
 
 def solve_part_1(puzzle_input: list[str]):
     containers, _ = parse_input(puzzle_input)
-    return len(get_all_possible_containers(containers, SHINY_GOLD))
+    return len(_get_all_possible_containers(containers, SHINY_GOLD))
 
 
 def solve_part_2(puzzle_input: list[str]):
     _, containing = parse_input(puzzle_input)
-    return get_total_num_containing(SHINY_GOLD, containing)
+    return _get_total_num_containing(SHINY_GOLD, containing)

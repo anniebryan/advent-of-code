@@ -16,7 +16,7 @@ def parse_input(puzzle_input: list[str]) -> list[str]:
     return puzzle_input
 
 
-def find_first_illegal_char(line):
+def _find_first_illegal_char(line):
     chars = deque()
     for s in line:
         if s in OPENING_CHARS:
@@ -27,7 +27,7 @@ def find_first_illegal_char(line):
                 return s
 
 
-def fill_incomplete(line):
+def _fill_incomplete(line):
     chars = deque()
     for s in line:
         if s in OPENING_CHARS:
@@ -42,7 +42,7 @@ def fill_incomplete(line):
     return completion_string
 
 
-def get_score(completion_string):
+def _get_score(completion_string):
     score = 0
     for s in completion_string:
         score *= 5
@@ -54,7 +54,7 @@ def solve_part_1(puzzle_input: list[str]):
     lines = parse_input(puzzle_input)
     total = 0
     for line in lines:
-        if (char := find_first_illegal_char(line)) is not None:
+        if (char := _find_first_illegal_char(line)) is not None:
             total += TABLE[char]
     return total
 
@@ -63,6 +63,6 @@ def solve_part_2(puzzle_input: list[str]):
     lines = parse_input(puzzle_input)
     scores = []
     for line in lines:
-        if (completion_string := fill_incomplete(line)) is not None:
-            scores.append(get_score(completion_string))
+        if (completion_string := _fill_incomplete(line)) is not None:
+            scores.append(_get_score(completion_string))
     return median(scores)

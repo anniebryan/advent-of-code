@@ -50,7 +50,7 @@ def parse_input(puzzle_input: list[str]) -> dict[int, Monkey]:
     return monkeys
 
 
-def n_rounds(monkeys, n, part_2):
+def _n_rounds(monkeys, n, part_2):
     product = reduce(lambda x, y: x * y, map(lambda i: monkeys[i].divisible_by, monkeys))
 
     for _ in range(n):
@@ -61,7 +61,7 @@ def n_rounds(monkeys, n, part_2):
     return monkeys
 
 
-def monkey_business(monkeys):
+def _monkey_business(monkeys):
     num_inspections = map(lambda i: monkeys[i].num_times_inspected, monkeys)
     most_active = sorted(num_inspections, reverse=True)
     return most_active[0] * most_active[1]
@@ -69,11 +69,11 @@ def monkey_business(monkeys):
 
 def solve_part_1(puzzle_input: list[str]):
     monkeys = parse_input(puzzle_input)
-    monkeys = n_rounds(monkeys, 20, False)
-    return monkey_business(monkeys)
+    monkeys = _n_rounds(monkeys, 20, False)
+    return _monkey_business(monkeys)
 
 
 def solve_part_2(puzzle_input: list[str]):
     monkeys = parse_input(puzzle_input)
-    monkeys = n_rounds(monkeys, 10000, True)
-    return monkey_business(monkeys)
+    monkeys = _n_rounds(monkeys, 10000, True)
+    return _monkey_business(monkeys)

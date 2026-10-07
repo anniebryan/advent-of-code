@@ -24,7 +24,7 @@ def parse_input(puzzle_input: list[str]) -> tuple[DirectedWeightedGraph, tuple[i
     return g, target
 
 
-def get_min_path_cost(
+def _get_min_path_cost(
     g: DirectedWeightedGraph,
     target: tuple[int, int],
     min_steps_before_turn: int | None,
@@ -72,9 +72,9 @@ def get_min_path_cost(
 
 def solve_part_1(puzzle_input: list[str]):
     g, target = parse_input(puzzle_input)
-    return get_min_path_cost(g, target, None, 3)
+    return _get_min_path_cost(g, target, None, 3)
 
 
 def solve_part_2(puzzle_input: list[str]):
     g, target = parse_input(puzzle_input)
-    return get_min_path_cost(g, target, 4, 10)
+    return _get_min_path_cost(g, target, 4, 10)

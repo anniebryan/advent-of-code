@@ -28,7 +28,7 @@ def parse_input(puzzle_input: list[str]) -> Generator[tuple[tuple[int, int], tup
         yield (a, b, prize)
 
 
-def get_num_tokens(a: tuple[int, int], b: tuple[int, int], prize: tuple[int, int], part_2: bool) -> int:
+def _get_num_tokens(a: tuple[int, int], b: tuple[int, int], prize: tuple[int, int], part_2: bool) -> int:
     """If it is not possible to win, returns 0."""
     a_x, a_y = a
     b_x, b_y = b
@@ -52,8 +52,8 @@ def get_num_tokens(a: tuple[int, int], b: tuple[int, int], prize: tuple[int, int
 
 
 def solve_part_1(puzzle_input: list[str]):
-    return sum(get_num_tokens(a, b, prize, False) for (a, b, prize) in parse_input(puzzle_input))
+    return sum(_get_num_tokens(a, b, prize, False) for (a, b, prize) in parse_input(puzzle_input))
 
 
 def solve_part_2(puzzle_input: list[str]):
-    return sum(get_num_tokens(a, b, prize, True) for (a, b, prize) in parse_input(puzzle_input))
+    return sum(_get_num_tokens(a, b, prize, True) for (a, b, prize) in parse_input(puzzle_input))
