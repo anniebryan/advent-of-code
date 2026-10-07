@@ -35,7 +35,10 @@ def get_cycles(g: DirectedGraph, n: int) -> set[tuple[str, ...]]:
                 cycles.add(cycle)
     return cycles
 
-def get_largest_fully_connected_component_helper(g: DirectedGraph, component: set[str], memo: dict[str, set[str]]) -> set[str]:
+
+def get_largest_fully_connected_component_helper(
+    g: DirectedGraph, component: set[str], memo: dict[str, set[str]]
+) -> set[str]:
     component_str = ",".join(sorted(component))
     if component_str in memo:
         return memo[component_str]

@@ -46,7 +46,6 @@ class Shape:
                 if neighbor not in self.interior_points:
                     q.append(neighbor)
 
-
     def get_num_interior_points(self, exclude_perimeter: bool = False) -> int:
         """Returns the number of interior points in the shape."""
         if exclude_perimeter:

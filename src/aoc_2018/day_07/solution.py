@@ -11,8 +11,7 @@ import regex as re
 
 def parse_input(puzzle_input: list[str]) -> tuple[set[str], dict[str, set[str]], dict[str, set[str]]]:
     requirements = {
-        re.findall(r'Step ([A-Z]) must be finished before step ([A-Z]) can begin', i)[0]
-        for i in puzzle_input
+        re.findall(r"Step ([A-Z]) must be finished before step ([A-Z]) can begin", i)[0] for i in puzzle_input
     }
     all_steps = {r[i] for r in requirements for i in [0, 1]}
     all_prerequisites = defaultdict(set)
@@ -80,7 +79,7 @@ def timestep(workers, completed, prerequisites, all_steps, all_dependencies, sec
     """
     for w, s in workers.items():
         if s is not None:
-            workers[w] = (s[0], s[1]-1)
+            workers[w] = (s[0], s[1] - 1)
             if workers[w][1] == 0:  # completed step
                 workers[w] = None
                 completed.add(s[0])

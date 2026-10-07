@@ -8,7 +8,7 @@ def parse_input(puzzle_input: list[str]) -> list[list[int]]:
     elves = []
     current_elf = []
     for cal in puzzle_input:
-        if cal == '':
+        if cal == "":
             elves.append(current_elf)
             current_elf = []
         else:

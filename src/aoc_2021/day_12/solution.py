@@ -14,7 +14,7 @@ def parse_input(puzzle_input: list[str]) -> set[tuple[str, str]]:
     return edges
 
 
-is_end = lambda s: s == 'end'
+is_end = lambda s: s == "end"
 is_small = lambda s: s.islower() and not is_end(s)
 
 
@@ -22,16 +22,16 @@ def get_neighbors(edges):
     neighbors = defaultdict(set)
     for edge in edges:
         x, y = edge
-        if x != 'start':
+        if x != "start":
             neighbors[y].add(x)
-        if y != 'start':
+        if y != "start":
             neighbors[x].add(y)
     return neighbors
 
 
 def cave_generator(neighbors, part_2):
     queue = deque()
-    start_path = (['start'], 'start', set(), None)
+    start_path = (["start"], "start", set(), None)
     queue.append(start_path)
 
     while queue:

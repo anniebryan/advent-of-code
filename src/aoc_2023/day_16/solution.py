@@ -58,17 +58,17 @@ def calc_num_energized(g, start_pos, start_dir) -> int:
 
 def all_possible_start_configs(g: Grid) -> Iterator[tuple[tuple[int, int], tuple[int, int]]]:
     # 4 corners
-    for (x, dx) in [(0, 1), (g.height - 1, -1)]:
-        for (y, dy) in [(0, 1), (g.width - 1, -1)]:
+    for x, dx in [(0, 1), (g.height - 1, -1)]:
+        for y, dy in [(0, 1), (g.width - 1, -1)]:
             yield ((x, y), (dx, 0))
             yield ((x, y), (0, dy))
 
     # non-corner edges
     for i in range(g.height):
-        for (j, dj) in [(0, 1), (g.width - 1, -1)]:
+        for j, dj in [(0, 1), (g.width - 1, -1)]:
             yield ((i, j), (0, dj))
     for j in range(g.width):
-        for (i, di) in [(0, 1), (g.height - 1, -1)]:
+        for i, di in [(0, 1), (g.height - 1, -1)]:
             yield ((i, j), (di, 0))
 
 

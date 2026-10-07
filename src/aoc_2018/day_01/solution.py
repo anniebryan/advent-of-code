@@ -3,6 +3,7 @@ Advent of Code 2018
 Day 1: Chronal Calibration
 """
 
+
 def parse_input(puzzle_input: list[str]) -> list[int]:
     return [int(x) for x in puzzle_input]
 

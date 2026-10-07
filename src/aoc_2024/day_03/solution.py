@@ -5,7 +5,7 @@ Day 3: Mull It Over
 
 import regex as re
 
-PATTERN = r'mul\((?P<n1>\d+),(?P<n2>\d+)\)'
+PATTERN = r"mul\((?P<n1>\d+),(?P<n2>\d+)\)"
 
 
 def parse_input(puzzle_input: list[str]) -> str:
@@ -20,7 +20,7 @@ def get_enabled_indices(mem: str) -> set[int]:
             is_enabled = True
         elif mem[i:].startswith("don't()"):
             is_enabled = False
-        
+
         if is_enabled:
             enabled_indices.add(i)
     return enabled_indices
@@ -31,7 +31,7 @@ def solve_part_1(puzzle_input: list[str]):
 
     results = []
     nums = re.findall(PATTERN, mem)
-    for (n1, n2) in nums:
+    for n1, n2 in nums:
         res = int(n1) * int(n2)
         results.append(res)
     return sum(results)

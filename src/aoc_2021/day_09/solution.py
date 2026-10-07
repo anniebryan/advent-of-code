@@ -75,7 +75,7 @@ def create_basin(heightmap_dict, num_rows, num_cols, i, j):
         basin |= expand_horizontally
 
         new_size = len(basin)
-        finished = (new_size == prev_size)
+        finished = new_size == prev_size
         prev_size = new_size
 
     return basin

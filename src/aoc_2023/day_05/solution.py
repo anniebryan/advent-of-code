@@ -22,9 +22,9 @@ def parse_input(puzzle_input: list[str], part_2: bool) -> tuple[IntRangeSet, dic
     all_maps = {}
     source_type, dest_type, curr_map = None, None, None
     for line in puzzle_input[2:]:
-        if (match := re.match(r'(?P<source>.*)\-to\-(?P<dest>.*) map:', line)) is not None:
-            source_type = match.group('source')
-            dest_type = match.group('dest')
+        if (match := re.match(r"(?P<source>.*)\-to\-(?P<dest>.*) map:", line)) is not None:
+            source_type = match.group("source")
+            dest_type = match.group("dest")
             curr_map = IntRangeMap(source_type, dest_type)
         elif line != "":
             curr_map.add_line_to_map(line)

@@ -13,7 +13,7 @@ class IntRangeSet:
         """
         Returns True if `val` is present in any of the integer ranges, False otherwise.
         """
-        for (a, b) in self.ranges:
+        for a, b in self.ranges:
             if a <= val <= a + b:
                 return True
         return False
@@ -67,7 +67,7 @@ class IntRangeSet:
         if self.num_values > 10000:
             raise Warning(f"{self.num_values} is large, repeated calls may degrade performance.")
         all_values = []
-        for (start, length) in sorted(self.ranges):
+        for start, length in sorted(self.ranges):
             for i in range(length + 1):
                 all_values.append(start + i)
         return all_values
@@ -76,7 +76,7 @@ class IntRangeSet:
         """
         Returns the minimum value `val` such that [val, val + length] is a subset of self.
         """
-        for (start, l) in sorted(self.ranges):
+        for start, l in sorted(self.ranges):
             if l >= length:
                 return start
         return None
@@ -86,10 +86,12 @@ class IntRangeSet:
         Returns a string representation of self.ranges, or a summary for large ranges.
         """
         if self.num_ranges > 10:
-            return (f"<IntRangeSet object with {self.num_ranges} ranges, "
-                    f"{self.num_values} values, min: {self.min_value}, max: {self.max_value}>")
+            return (
+                f"<IntRangeSet object with {self.num_ranges} ranges, "
+                f"{self.num_values} values, min: {self.min_value}, max: {self.max_value}>"
+            )
         repr_str = []
-        for (start, length) in sorted(self.ranges, key=lambda t: t[0]):
+        for start, length in sorted(self.ranges, key=lambda t: t[0]):
             repr_str.append(f"[{start}, {start + length}]")
         return f"[{', '.join(repr_str)}]"
 

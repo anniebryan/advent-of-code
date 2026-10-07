@@ -21,7 +21,7 @@ def get_score(opp, me, part_1):
     else:
         move_score = 1 + (opp_move + {"X": -1, "Y": 0, "Z": 1}[me]) % 3
         outcome_score = {"X": 0, "Y": 3, "Z": 6}[me]
-    
+
     return move_score + outcome_score
 
 

@@ -3,6 +3,7 @@ Advent of Code 2021
 Day 13: Transparent Origami
 """
 
+
 def parse_input(puzzle_input: list[str]) -> tuple[list[tuple[int, int]], list[tuple[str, int]]]:
     dots, instructions = [], []
     is_instruction = False
@@ -10,9 +11,9 @@ def parse_input(puzzle_input: list[str]) -> tuple[list[tuple[int, int]], list[tu
         if line == "":
             is_instruction = True
         elif is_instruction:
-            instructions.append(tuple([line.split('=')[0][-1], int(line.split('=')[1])]))
+            instructions.append(tuple([line.split("=")[0][-1], int(line.split("=")[1])]))
         else:
-            dots.append(tuple([int(val) for val in line.split(',')]))
+            dots.append(tuple([int(val) for val in line.split(",")]))
     return dots, instructions
 
 
@@ -20,7 +21,7 @@ def fold(dots, dir, val):
     new_dots = set()
     for dot in dots:
         x, y = dot
-        if dir == 'x':
+        if dir == "x":
             new_x = x if val > x else 2 * val - x
             new_dot = (new_x, y)
         else:

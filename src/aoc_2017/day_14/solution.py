@@ -39,9 +39,9 @@ def solve_part_2(puzzle_input: list[str]):
                 squares.add((i, j))
 
     g = UndirectedGraph()
-    for (i, j) in squares:
+    for i, j in squares:
         g.nodes.add((i, j))
-        for (i2, j2) in [(i, j + 1), (i + 1, j), (i, j - 1), (i - 1, j)]:
+        for i2, j2 in [(i, j + 1), (i + 1, j), (i, j - 1), (i - 1, j)]:
             if (i2, j2) in squares:
                 g.insert_edge((i, j), (i2, j2))
     return g.num_connected_components()

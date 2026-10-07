@@ -3,6 +3,7 @@ Advent of Code 2023
 Day 11: Cosmic Expansion
 """
 
+
 class Loc:
     def __init__(self, x: int, y: int):
         self.x = x

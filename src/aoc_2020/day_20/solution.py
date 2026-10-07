@@ -45,7 +45,7 @@ def get_edge(tiles, tile, edge):
             return values[0] if flipped else values[0][::-1]
     elif d == 1:
         i = 0 if flipped else -1
-        row = ''.join(r[i] for r in values)
+        row = "".join(r[i] for r in values)
         return row if edge in {0, 1} else row[::-1]
     elif d == 2:
         if edge in {0, 1}:
@@ -54,7 +54,7 @@ def get_edge(tiles, tile, edge):
             return values[-1][::-1] if flipped else values[-1]
     else:
         i = -1 if flipped else 0
-        row = ''.join(r[i] for r in values)
+        row = "".join(r[i] for r in values)
         return row if edge in {2, 3} else row[::-1]
 
 
@@ -80,13 +80,13 @@ def add_tile(tiles, ids_used, right_edge, bottom_edge):
             if right_edge and bottom_edge:
                 right_matches = {(r, f) for (r, f) in match_tile_horizontal(tiles, right_edge, tile_id)}
                 bottom_matches = {(r, f) for (r, f) in match_tile_vertical(tiles, bottom_edge, tile_id)}
-                for (r, f) in right_matches.intersection(bottom_matches):
+                for r, f in right_matches.intersection(bottom_matches):
                     yield (tile_id, r, f)
             elif right_edge:
-                for (r, f) in match_tile_horizontal(tiles, right_edge, tile_id):
+                for r, f in match_tile_horizontal(tiles, right_edge, tile_id):
                     yield (tile_id, r, f)
             elif bottom_edge:
-                for (r, f) in match_tile_vertical(tiles, bottom_edge, tile_id):
+                for r, f in match_tile_vertical(tiles, bottom_edge, tile_id):
                     yield (tile_id, r, f)
 
 
@@ -122,7 +122,7 @@ def find_top_left_tile(tiles):
 def get_corners(tiles):
     square = find_top_left_tile(tiles)
     width = int(len(tiles) ** 0.5)
-    return {square[0][0], square[width-1][0], square[len(square)-width][0], square[-1][0]}
+    return {square[0][0], square[width - 1][0], square[len(square) - width][0], square[-1][0]}
 
 
 def remove_border(tiles, tile):
@@ -142,11 +142,11 @@ def get_tile_image(tiles, tile, borderless):
     if rotation == 0:
         return tile_image
     elif rotation == 1:
-        return [''.join(tile_image[width - j - 1][i] for j in range(width)) for i in range(width)]
+        return ["".join(tile_image[width - j - 1][i] for j in range(width)) for i in range(width)]
     elif rotation == 2:
         return [row[::-1] for row in tile_image[::-1]]
     else:
-        return [''.join(tile_image[j][width - i - 1] for j in range(width)) for i in range(width)]
+        return ["".join(tile_image[j][width - i - 1] for j in range(width)) for i in range(width)]
 
 
 def get_image(tiles):
@@ -156,7 +156,7 @@ def get_image(tiles):
     for i in range(width):
         image_row = [get_tile_image(tiles, square[width * i + j], True) for j in range(width)]
         for k in range(len(image_row[0])):
-            image.append(''.join(col[k] for col in image_row))
+            image.append("".join(col[k] for col in image_row))
     return image
 
 
@@ -188,8 +188,8 @@ def fits_pattern(tiles, image, char, rotation, flipped, pattern):
     num_pattern_matches = 0
 
     width = len(image)
-    for x in range(width-dim[0]):
-        for y in range(width-dim[1]):
+    for x in range(width - dim[0]):
+        for y in range(width - dim[1]):
             if all([(x + i, y + j) in locs for (i, j) in pattern]):
                 num_pattern_matches += 1
     return num_pattern_matches
@@ -213,7 +213,20 @@ def solve_part_1(puzzle_input: list[str]):
 def solve_part_2(puzzle_input: list[str]):
     tiles = parse_input(puzzle_input)
     pattern = {
-        (0, 18), (1, 0), (1, 5), (1, 6), (1, 11), (1, 12), (1, 17), (1, 18), (1, 19),\
-        (2, 1), (2, 4), (2, 7), (2, 10), (2, 13), (2, 16),
+        (0, 18),
+        (1, 0),
+        (1, 5),
+        (1, 6),
+        (1, 11),
+        (1, 12),
+        (1, 17),
+        (1, 18),
+        (1, 19),
+        (2, 1),
+        (2, 4),
+        (2, 7),
+        (2, 10),
+        (2, 13),
+        (2, 16),
     }
-    return num_char_not_in_pattern(tiles, '#', pattern)
+    return num_char_not_in_pattern(tiles, "#", pattern)

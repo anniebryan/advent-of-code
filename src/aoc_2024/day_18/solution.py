@@ -9,11 +9,11 @@ from aoc_utils import Grid
 def parse_input(puzzle_input: list[str]) -> tuple[set[tuple[int, int]], list[tuple[int, int]]]:
     n_bytes = int(puzzle_input[0])
     coords = set()
-    for line in puzzle_input[1:n_bytes + 1]:
+    for line in puzzle_input[1 : n_bytes + 1]:
         a, b = line.split(",")
         coords.add((int(a), int(b)))
     remaining = []
-    for line in puzzle_input[n_bytes + 1:]:
+    for line in puzzle_input[n_bytes + 1 :]:
         a, b = line.split(",")
         remaining.append((int(a), int(b)))
     return coords, remaining
@@ -52,7 +52,7 @@ def solve_part_2(puzzle_input: list[str]):
     grid = coords_to_grid(coords)
     start = (0, 0)
     end = (grid.width - 1, grid.height - 1)
-    for (ri, rj) in remaining:
+    for ri, rj in remaining:
         grid.set(rj, ri, "#")
         if not path_exists(grid, start, end):
             return (ri, rj)

@@ -21,7 +21,7 @@ def parse_input(puzzle_input: list[str]) -> nx.DiGraph:
 
 def solve_part_1(puzzle_input: list[str]):
     graph = parse_input(puzzle_input)
-    for (node_1, node_2) in combinations(graph.nodes, 2):
+    for node_1, node_2 in combinations(graph.nodes, 2):
         try:
             cut_value, partition = nx.minimum_cut(graph, node_1, node_2)
             if cut_value == 3:

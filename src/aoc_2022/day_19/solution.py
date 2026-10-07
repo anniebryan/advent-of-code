@@ -9,7 +9,10 @@ from collections import deque
 
 class Blueprint:
     def __init__(self, row):
-        values = re.match(r"Blueprint (\d+): Each ore robot costs (\d+) ore. Each clay robot costs (\d+) ore. Each obsidian robot costs (\d+) ore and (\d+) clay. Each geode robot costs (\d+) ore and (\d+) obsidian.", row).groups()
+        values = re.match(
+            r"Blueprint (\d+): Each ore robot costs (\d+) ore. Each clay robot costs (\d+) ore. Each obsidian robot costs (\d+) ore and (\d+) clay. Each geode robot costs (\d+) ore and (\d+) obsidian.",
+            row,
+        ).groups()
         self.id = int(values[0])
         self.ore_robot_cost = int(values[1])
         self.clay_robot_cost = int(values[2])
@@ -32,10 +35,10 @@ def neighbors(blueprint: Blueprint, materials, robots, prev_skipped, time_remain
     new_values = tuple([i + j for (i, j) in zip(materials, robots)])
     new_ore, new_clay, new_obsidian, new_geode = new_values
 
-    can_afford_ore_robot = (ore >= blueprint.ore_robot_cost)
-    can_afford_clay_robot = (ore >= blueprint.clay_robot_cost)
-    can_afford_obsidian_robot = (ore >= blueprint.obsidian_robot_cost[0] and clay >= blueprint.obsidian_robot_cost[1])
-    can_afford_geode_robot = (ore >= blueprint.geode_robot_cost[0] and obsidian >= blueprint.geode_robot_cost[1])
+    can_afford_ore_robot = ore >= blueprint.ore_robot_cost
+    can_afford_clay_robot = ore >= blueprint.clay_robot_cost
+    can_afford_obsidian_robot = ore >= blueprint.obsidian_robot_cost[0] and clay >= blueprint.obsidian_robot_cost[1]
+    can_afford_geode_robot = ore >= blueprint.geode_robot_cost[0] and obsidian >= blueprint.geode_robot_cost[1]
 
     (skipped_obsidian, skipped_clay, skipped_ore) = prev_skipped
 
@@ -47,27 +50,58 @@ def neighbors(blueprint: Blueprint, materials, robots, prev_skipped, time_remain
 
     # option 2: buy geode robot
     if time_remaining > 1 and can_afford_geode_robot:
-        new_materials = tuple([i - j for (i, j) in zip(new_values, (blueprint.geode_robot_cost[0], 0, blueprint.geode_robot_cost[1], 0))])
+        new_materials = tuple([
+            i - j for (i, j) in zip(new_values, (blueprint.geode_robot_cost[0], 0, blueprint.geode_robot_cost[1], 0))
+        ])
         new_robots = tuple([i + j for (i, j) in zip(robots, (0, 0, 0, 1))])
         skipped = (False,) * 3
         yield (new_materials, new_robots, skipped)
 
     # option 3: buy obsidian robot
-    if time_remaining > 2 and can_afford_obsidian_robot and not skipped_obsidian and not can_afford_geode_robot and obsidian_robots < blueprint.geode_robot_cost[1]:
-        new_materials = tuple([i - j for (i, j) in zip(new_values, (blueprint.obsidian_robot_cost[0], blueprint.obsidian_robot_cost[1], 0, 0))])
+    if (
+        time_remaining > 2
+        and can_afford_obsidian_robot
+        and not skipped_obsidian
+        and not can_afford_geode_robot
+        and obsidian_robots < blueprint.geode_robot_cost[1]
+    ):
+        new_materials = tuple([
+            i - j
+            for (i, j) in zip(new_values, (blueprint.obsidian_robot_cost[0], blueprint.obsidian_robot_cost[1], 0, 0))
+        ])
         new_robots = tuple([i + j for (i, j) in zip(robots, (0, 0, 1, 0))])
         skipped = (False,) * 3
         yield (new_materials, new_robots, skipped)
 
     # option 4: buy clay robot
-    if time_remaining > 3 and can_afford_clay_robot and not skipped_clay and not can_afford_geode_robot and not can_afford_obsidian_robot and clay_robots < blueprint.obsidian_robot_cost[1]:
+    if (
+        time_remaining > 3
+        and can_afford_clay_robot
+        and not skipped_clay
+        and not can_afford_geode_robot
+        and not can_afford_obsidian_robot
+        and clay_robots < blueprint.obsidian_robot_cost[1]
+    ):
         new_materials = tuple([i - j for (i, j) in zip(new_values, (blueprint.clay_robot_cost, 0, 0, 0))])
         new_robots = tuple([i + j for (i, j) in zip(robots, (0, 1, 0, 0))])
         skipped = (False,) * 3
         yield (new_materials, new_robots, skipped)
 
     # option 5: buy ore robot
-    if time_remaining > 2 and can_afford_ore_robot and not skipped_ore and not can_afford_geode_robot and not can_afford_obsidian_robot and ore_robots < max(blueprint.ore_robot_cost, blueprint.clay_robot_cost, blueprint.obsidian_robot_cost[0], blueprint.geode_robot_cost[0]):
+    if (
+        time_remaining > 2
+        and can_afford_ore_robot
+        and not skipped_ore
+        and not can_afford_geode_robot
+        and not can_afford_obsidian_robot
+        and ore_robots
+        < max(
+            blueprint.ore_robot_cost,
+            blueprint.clay_robot_cost,
+            blueprint.obsidian_robot_cost[0],
+            blueprint.geode_robot_cost[0],
+        )
+    ):
         new_materials = tuple([i - j for (i, j) in zip(new_values, (blueprint.ore_robot_cost, 0, 0, 0))])
         new_robots = tuple([i + j for (i, j) in zip(robots, (1, 0, 0, 0))])
         skipped = (False,) * 3

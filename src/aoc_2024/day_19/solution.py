@@ -3,6 +3,7 @@ Advent of Code 2024
 Day 19: Linen Layout
 """
 
+
 def parse_input(puzzle_input: list[str]) -> tuple[list[str], list[str]]:
     available_patterns = puzzle_input[0].split(", ")
     desired_designs = puzzle_input[2:]

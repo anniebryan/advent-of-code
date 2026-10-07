@@ -10,7 +10,7 @@ from aoc_utils import Grid
 
 
 def parse_input(puzzle_input: list[str]) -> tuple[bool, Grid]:
-    verbose = (puzzle_input[0] == "T")
+    verbose = puzzle_input[0] == "T"
     g = Grid.from_puzzle_input(puzzle_input[1:])
     return verbose, g
 
@@ -29,7 +29,7 @@ def bfs(g: Grid, start: tuple[int, int], max_cheat_len: int) -> Iterable[tuple[i
     seen = set()
     while q:
         (curr, l) = q.popleft()
-        for (ni, nj) in neighbors(g, curr):
+        for ni, nj in neighbors(g, curr):
             if (ni, nj) not in seen:
                 seen.add((ni, nj))
                 if g.at(ni, nj) in ".E":

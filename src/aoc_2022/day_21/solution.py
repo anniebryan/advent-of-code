@@ -6,19 +6,9 @@ Day 21: Monkey Math
 import operator
 import re
 
-OPS = {
-    "+": operator.add,
-    "-": operator.sub,
-    "*": operator.mul,
-    "/": operator.truediv
-}
+OPS = {"+": operator.add, "-": operator.sub, "*": operator.mul, "/": operator.truediv}
 
-INVERSE_OPS = {
-    "+": operator.sub,
-    "-": operator.add,
-    "*": operator.truediv,
-    "/": operator.mul
-}
+INVERSE_OPS = {"+": operator.sub, "-": operator.add, "*": operator.truediv, "/": operator.mul}
 
 
 # TODO move to utils
@@ -41,7 +31,7 @@ class Monkey:
             self.number = int(number)
         else:
             match = re.match(f"(.*): (.*) (\+|\-|\*|\/) (.*)", row)
-            assert(match is not None)
+            assert match is not None
             (name, monkey_one, operation, monkey_two) = match.groups()
             self.name = name
             self.number = None
@@ -92,7 +82,7 @@ def solve_part_1(puzzle_input: list[str]):
     monkeys = parse_input(puzzle_input)
     return monkeys["root"].get_number(monkeys)
 
-    
+
 def solve_part_2(puzzle_input: list[str]):
     monkeys = parse_input(puzzle_input)
     return set_equal(monkeys)

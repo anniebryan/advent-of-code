@@ -19,7 +19,7 @@ class State(Enum):
 
 
 def parse_input(
-        puzzle_input: list[str],
+    puzzle_input: list[str],
 ) -> tuple[list[str], dict[str, list[str]], dict[str, list[str]], dict[str, set[str]]]:
     broadcast: list[str] = []
     flip_flop: dict[str, list[str]] = {}
@@ -44,10 +44,7 @@ def parse_input(
 
 
 def get_initial_low_pulses_received(conjunction, module_to_all_inputs):
-    return {
-        c: {inp: Pulse.LOW for inp in module_to_all_inputs[c]}
-        for c in conjunction
-    }
+    return {c: {inp: Pulse.LOW for inp in module_to_all_inputs[c]} for c in conjunction}
 
 
 def press_button(broadcast, flip_flop, conjunction, state, most_recent_pulse_recieved, penultimate):
@@ -95,8 +92,8 @@ def solve_part_1(puzzle_input: list[str]):
 
     total_low_pulses, total_high_pulses = 0, 0
     for _ in range(1000):
-        num_low_pulses, num_high_pulses, state, most_recent_pulse_recieved, _ = (
-            press_button(broadcast, flip_flop, conjunction, state, most_recent_pulse_recieved, set())
+        num_low_pulses, num_high_pulses, state, most_recent_pulse_recieved, _ = press_button(
+            broadcast, flip_flop, conjunction, state, most_recent_pulse_recieved, set()
         )
         total_low_pulses += num_low_pulses
         total_high_pulses += num_high_pulses
@@ -121,8 +118,8 @@ def solve_part_2(puzzle_input: list[str]):
     i = 0
     while True:
         i += 1
-        _, _, state, most_recent_pulse_recieved, wrote_to_penultimate = (
-            press_button(broadcast, flip_flop, conjunction, state, most_recent_pulse_recieved, penultimate_to_rx)
+        _, _, state, most_recent_pulse_recieved, wrote_to_penultimate = press_button(
+            broadcast, flip_flop, conjunction, state, most_recent_pulse_recieved, penultimate_to_rx
         )
         if wrote_to_penultimate:
             cycle_lengths.append(i)

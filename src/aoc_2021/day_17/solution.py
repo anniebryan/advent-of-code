@@ -3,8 +3,9 @@ Advent of Code 2021
 Day 17: Trick Shot
 """
 
+
 def parse_input(puzzle_input: list[str]) -> list[list[int]]:
-    return [[int(x) for x in puzzle_input[0].split(',')[i].split('=')[1].split('..')] for i in range(2)]
+    return [[int(x) for x in puzzle_input[0].split(",")[i].split("=")[1].split("..")] for i in range(2)]
 
 
 def x_in_range(x_pos, target_area):

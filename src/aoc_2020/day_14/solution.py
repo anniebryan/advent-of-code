@@ -9,7 +9,7 @@ def parse_input(puzzle_input: list[str]) -> tuple[dict[int, dict[int, str]], lis
     index_is_mask = []
     memory_allocations = {}
     for i, line in enumerate(puzzle_input):
-        if line[:4] == 'mask':
+        if line[:4] == "mask":
             masks[i] = get_mask(line)
             index_is_mask.append(True)
         else:
@@ -42,29 +42,29 @@ def get_memory_values(address, value, mask, part_one):
 
 
 def apply_mask(s, mask, part_one):
-    new_s = ''
+    new_s = ""
     for i in range(max(mask) + 1):
         if part_one:
-            if mask[i] in {'0', '1'}:
+            if mask[i] in {"0", "1"}:
                 new_s += mask[i]
             else:
-                new_s += ('0' if i >= len(s) else s[len(s) - 1 - i])
+                new_s += "0" if i >= len(s) else s[len(s) - 1 - i]
         else:
-            if mask[i] == '0':
-                new_s += ('0' if i >= len(s) else s[len(s) - 1 - i])
+            if mask[i] == "0":
+                new_s += "0" if i >= len(s) else s[len(s) - 1 - i]
             else:
-                new_s +=  mask[i]
+                new_s += mask[i]
     return new_s[::-1]
 
 
 def get_all_addresses(s):
     addresses = {s}
-    x_indices = [i for i, c in enumerate(s) if c == 'X']
+    x_indices = [i for i, c in enumerate(s) if c == "X"]
     for i in x_indices:
         new_addresses = set()
         for a in addresses:
-            for c in {'0', '1'}:
-                new_addresses.add(a[:i] + c + a[i + 1:])
+            for c in {"0", "1"}:
+                new_addresses.add(a[:i] + c + a[i + 1 :])
         addresses = new_addresses
     return {base_10(a) for a in addresses}
 

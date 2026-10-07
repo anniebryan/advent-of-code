@@ -28,7 +28,7 @@ def solve_part_1(puzzle_input: list[str]):
 
     num_intersections_in_test_area = 0
     for i, (px1, py1, _, vx1, vy1, _) in enumerate(stones):
-        for (px2, py2, _, vx2, vy2, _) in stones[i + 1:]:
+        for px2, py2, _, vx2, vy2, _ in stones[i + 1 :]:
             m1, m2 = (vy1 / vx1), (vy2 / vx2)
             if m1 == m2:
                 continue

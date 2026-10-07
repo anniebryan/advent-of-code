@@ -12,7 +12,7 @@ def parse_input(puzzle_input: list[str]) -> Grid:
 
 def _get_accessible_rolls(g: Grid) -> set[tuple[int, int]]:
     accessible_rolls = set()
-    for (x, y) in g:
+    for x, y in g:
         num_adj_rolls = 0
         if g.at(x, y) != "@":
             continue
@@ -39,7 +39,7 @@ def solve_part_2(puzzle_input: list[str]):
     accessible_rolls = _get_accessible_rolls(g)
     while accessible_rolls:
         total_num_accessible += len(accessible_rolls)
-        for (x, y) in accessible_rolls:
+        for x, y in accessible_rolls:
             g.set(x, y, ".")
         accessible_rolls = _get_accessible_rolls(g)
     return total_num_accessible

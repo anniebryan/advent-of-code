@@ -7,13 +7,13 @@ import regex as re
 
 
 def parse_input(puzzle_input: list[str]) -> dict[int, list[dict[str, int]]]:
-    pattern = r'Game (?P<game_id>\d+): (?P<sets>.*)'
+    pattern = r"Game (?P<game_id>\d+): (?P<sets>.*)"
     game_map = {}
     for line in puzzle_input:
         match = re.match(pattern, line)
-        game_id = match.group('game_id')
+        game_id = match.group("game_id")
         game_records = []
-        for game_set in match.group('sets').split("; "):
+        for game_set in match.group("sets").split("; "):
             game_record = {}
             for cubes in game_set.split(", "):
                 number, color = cubes.split(" ")
@@ -25,11 +25,11 @@ def parse_input(puzzle_input: list[str]) -> dict[int, list[dict[str, int]]]:
 
 def is_game_possible(game_records: list[dict[str, int]], red_cubes: int, green_cubes: int, blue_cubes: int) -> bool:
     for game_record in game_records:
-        if game_record.get('red', 0) > red_cubes:
+        if game_record.get("red", 0) > red_cubes:
             return False
-        if game_record.get('green', 0) > green_cubes:
+        if game_record.get("green", 0) > green_cubes:
             return False
-        if game_record.get('blue', 0) > blue_cubes:
+        if game_record.get("blue", 0) > blue_cubes:
             return False
     return True
 
@@ -37,9 +37,9 @@ def is_game_possible(game_records: list[dict[str, int]], red_cubes: int, green_c
 def determine_min_cubes_needed(game_records: list[dict[str, int]]) -> tuple[int, int, int]:
     max_red_seen, max_green_seen, max_blue_seen = 0, 0, 0
     for game_record in game_records:
-        max_red_seen = max(max_red_seen, game_record.get('red', 0))
-        max_green_seen = max(max_green_seen, game_record.get('green', 0))
-        max_blue_seen = max(max_blue_seen, game_record.get('blue', 0))
+        max_red_seen = max(max_red_seen, game_record.get("red", 0))
+        max_green_seen = max(max_green_seen, game_record.get("green", 0))
+        max_blue_seen = max(max_blue_seen, game_record.get("blue", 0))
     return max_red_seen, max_green_seen, max_blue_seen
 
 

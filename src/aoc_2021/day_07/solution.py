@@ -3,8 +3,9 @@ Advent of Code 2021
 Day 7: The Threachery of Whales
 """
 
+
 def parse_input(puzzle_input):
-    return [int(val) for val in puzzle_input[0].split(',')]
+    return [int(val) for val in puzzle_input[0].split(",")]
 
 
 def min_distance(positions, distance_fn):

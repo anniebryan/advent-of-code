@@ -46,7 +46,7 @@ def num_arrangements(line: str, criteria: tuple[int]) -> int:
                 return 0
         if len(line) > first_num and line[first_num] == "#":
             return 0
-        return num_arrangements(line[first_num + 1:], criteria[1:])
+        return num_arrangements(line[first_num + 1 :], criteria[1:])
 
     return num_arrangements(f"#{line[1:]}", criteria) + num_arrangements(line[1:], criteria)
 

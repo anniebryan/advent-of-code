@@ -3,12 +3,13 @@ Advent of Code 2022
 Day 4: Camp Cleanup
 """
 
+
 def parse_input(puzzle_input: list[str]) -> list[tuple[int, int, int, int]]:
     vals = []
     for r in puzzle_input:
-        elf_one, elf_two = r.split(',')
-        a, b = elf_one.split('-')
-        c, d = elf_two.split('-')
+        elf_one, elf_two = r.split(",")
+        a, b = elf_one.split("-")
+        c, d = elf_two.split("-")
         vals.append((int(a), int(b), int(c), int(d)))
     return vals
 

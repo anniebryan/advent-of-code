@@ -35,7 +35,7 @@ def is_invalid_id(num: int, part_2: bool) -> bool:
 def _solve(puzzle_input: list[str], part_2: bool) -> int:
     ranges = parse_input(puzzle_input)
     all_invalid_ids = []
-    for (a, b) in ranges:
+    for a, b in ranges:
         for x in range(a, b + 1):
             if is_invalid_id(x, part_2):
                 all_invalid_ids.append(x)

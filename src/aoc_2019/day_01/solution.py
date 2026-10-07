@@ -3,6 +3,7 @@ Advent of Code 2019
 Day 1: The Tyranny of the Rocket Equation
 """
 
+
 def parse_input(puzzle_input: list[str]) -> list[int]:
     masses = [int(m) for m in puzzle_input]
     return masses

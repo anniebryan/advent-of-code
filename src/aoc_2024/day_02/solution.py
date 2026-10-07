@@ -42,7 +42,7 @@ def solve_part_2(puzzle_input: list[str]):
             num_safe += 1
         else:
             for i in range(len(nums)):
-                nums_ex_i = nums[:i] + nums[i + 1:]
+                nums_ex_i = nums[:i] + nums[i + 1 :]
                 if is_safe(nums_ex_i):
                     num_safe += 1
                     break

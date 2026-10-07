@@ -46,6 +46,6 @@ def solve_part_2(puzzle_input: list[str]):
     rows = parse_input(puzzle_input)
     tot = 0
     for i in range(0, len(rows), 3):
-        ch = letter_in_common_3(*rows[i:i + 3])
+        ch = letter_in_common_3(*rows[i : i + 3])
         tot += priority(ch)
     return tot

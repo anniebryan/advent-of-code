@@ -9,8 +9,8 @@ ADJACENT_OFFSETS = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0)
 
 
 def parse_input(
-        puzzle_input: list[str],
-        part_2: bool,
+    puzzle_input: list[str],
+    part_2: bool,
 ) -> tuple[dict[tuple[int, int], int], dict[int, int], set[tuple[int, int]]]:
     num_id = 0
     loc_to_num_id_map = {}
@@ -23,7 +23,7 @@ def parse_input(
             if char.isdigit():
                 while j + k < len(row) and row[j + k].isdigit():
                     k += 1
-                num = int(row[j:j + k])
+                num = int(row[j : j + k])
                 num_id_map[num_id] = num
                 for l in range(j, j + k):
                     loc_to_num_id_map[(i, l)] = num_id
@@ -74,7 +74,7 @@ def solve_part_1(puzzle_input: list[str]) -> int:
 
     adjacent_numbers = get_adjacent_numbers(all_adjacent_num_ids, num_id_map)
     return sum(adjacent_numbers)
-            
+
 
 def solve_part_2(puzzle_input: list[str]) -> int:
     loc_to_num_id_map, num_id_map, symbol_locations = parse_input(puzzle_input, True)

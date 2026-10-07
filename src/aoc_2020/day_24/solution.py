@@ -12,8 +12,8 @@ def parse_input(puzzle_input: list[str]) -> list[list[str]]:
         instruction = []
         i = 0
         while i < len(line):
-            if line[i] in {'n', 's'}:
-                instruction.append(line[i:i + 2])
+            if line[i] in {"n", "s"}:
+                instruction.append(line[i : i + 2])
                 i += 2
             else:
                 instruction.append(line[i])
@@ -25,18 +25,18 @@ def parse_input(puzzle_input: list[str]) -> list[list[str]]:
 def flip_tile(instruction):
     i, j = 0, 0
     for step in instruction:
-        if step == 'e':
+        if step == "e":
             i += 1
-        elif step == 'w':
+        elif step == "w":
             i -= 1
-        elif step in {'ne', 'se'}:
+        elif step in {"ne", "se"}:
             i += 0.5
-        elif step in {'nw', 'sw'}:
+        elif step in {"nw", "sw"}:
             i -= 0.5
 
-        if step in {'nw', 'ne'}:
+        if step in {"nw", "ne"}:
             j += 1
-        elif step in {'sw', 'se'}:
+        elif step in {"sw", "se"}:
             j -= 1
     return i, j
 

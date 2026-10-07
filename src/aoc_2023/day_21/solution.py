@@ -47,4 +47,4 @@ def solve_part_2(puzzle_input: list[str]):
     b = n1 - n0 - a
     c = n0
 
-    return a * num_plots ** 2 + b * num_plots + c
+    return a * num_plots**2 + b * num_plots + c

@@ -20,8 +20,8 @@ def binary_search(s, low_c, high_val):
 
 
 def get_seat_id(boarding_pass):
-    row = binary_search(boarding_pass[:7], 'F', 127)
-    col = binary_search(boarding_pass[7:10], 'L', 7)
+    row = binary_search(boarding_pass[:7], "F", 127)
+    col = binary_search(boarding_pass[7:10], "L", 7)
     return 8 * row + col
 
 

@@ -59,7 +59,7 @@ def timestep(num_rows, num_cols, d):
                     queue.append(neighbor)
             else:
                 new_d[loc] = new_d[loc] + 1
-    
+
     for loc in flashed:
         new_d[loc] = 0
 

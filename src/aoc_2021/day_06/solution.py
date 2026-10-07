@@ -8,7 +8,7 @@ from collections import defaultdict
 
 def parse_input(puzzle_input: list[str]) -> dict[int, int]:
     timers = defaultdict(int)
-    for val in puzzle_input[0].split(','):
+    for val in puzzle_input[0].split(","):
         timers[int(val)] += 1
     return timers
 

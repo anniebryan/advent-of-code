@@ -28,7 +28,7 @@ class Graph:
         self.width = max(risk_levels, key=lambda x: x[0])[0]
         self.height = max(risk_levels, key=lambda x: x[1])[1]
         self.graph = self.generate_graph(risk_levels)
-    
+
     def generate_graph(self, risk_levels):
         graph = {}
         for node in risk_levels.keys():
@@ -56,7 +56,7 @@ class Graph:
 
     def get_outgoing_edges(self, node):
         return self.graph[node].items()
-    
+
     def end_node(self):
         return (self.height, self.width)
 
@@ -83,7 +83,7 @@ def dijkstra(graph, start_node):
 
 def min_risk(risk_levels):
     graph = Graph(risk_levels)
-    start_node = (0,0)
+    start_node = (0, 0)
     end_node = graph.end_node()
     return dijkstra(graph, start_node)[end_node]
 

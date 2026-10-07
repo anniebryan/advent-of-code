@@ -16,10 +16,10 @@ def parse_input(puzzle_input: list[str]) -> tuple[int, list[tuple[int, int]]]:
 
 
 def get_min_max_bounds(points):
-    x_min = min(points, key = lambda a: a[0])[0]
-    x_max = max(points, key = lambda a: a[0])[0]
-    y_min = min(points, key = lambda a: a[1])[1]
-    y_max = max(points, key = lambda a: a[1])[1]
+    x_min = min(points, key=lambda a: a[0])[0]
+    x_max = max(points, key=lambda a: a[0])[0]
+    y_min = min(points, key=lambda a: a[1])[1]
+    y_max = max(points, key=lambda a: a[1])[1]
     return x_min, x_max, y_min, y_max
 
 

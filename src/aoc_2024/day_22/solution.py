@@ -51,7 +51,7 @@ def solve_part_2(puzzle_input: list[str]):
 
         last_4_changes = tuple()
         seen_changes = set()
-        for (prev_price, price) in zip(prices, prices[1:]):
+        for prev_price, price in zip(prices, prices[1:]):
             change = price - prev_price
             if len(last_4_changes) == 4:
                 last_4_changes = (*last_4_changes[1:], change)

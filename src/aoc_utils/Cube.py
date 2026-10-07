@@ -21,6 +21,7 @@ class CubeFace:
     ...
 
     """
+
     def __init__(self, face_id: int, values: dict[tuple[int, int], str]):
         self.id = face_id
         self.values = values
@@ -66,7 +67,6 @@ class Cube:
         self.orientations = orientations
         self.face_at_position = {position: face_id for face_id, position in face_positions.items()}
         self.face_at_normal = {normal: face_id for face_id, (normal, _, _) in orientations.items()}
-
 
     @classmethod
     def from_grid(cls, grid: Grid) -> "Cube":
@@ -131,7 +131,9 @@ class Cube:
         destination = self.face_at_normal[outgoing]
         _, destination_right, destination_down = self.orientations[destination]
         new_heading = _neg(normal)
-        new_direction = (destination_right, destination_down, _neg(destination_right), _neg(destination_down)).index(new_heading)
+        new_direction = (destination_right, destination_down, _neg(destination_right), _neg(destination_down)).index(
+            new_heading
+        )
         offset = row if direction in (0, 2) else col
         source_axis = down if direction in (0, 2) else right
         destination_axis = destination_right if new_direction in (1, 3) else destination_down

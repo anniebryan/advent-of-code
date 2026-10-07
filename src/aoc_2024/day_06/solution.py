@@ -3,6 +3,7 @@ Advent of Code 2024
 Day 6: Guard Gallivant
 """
 
+
 def parse_input(puzzle_input: list[str]) -> tuple[set[tuple[int, int]], tuple[int, int], tuple[int, int]]:
     obstacle_locations = set()
     guard_loc = None

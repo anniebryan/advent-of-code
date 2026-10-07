@@ -5,13 +5,13 @@ Day 8: Seven Segment Search
 
 from collections import defaultdict
 
-TOP = 'top'
-TOP_LEFT = 'top left'
-TOP_RIGHT = 'top right'
-MIDDLE = 'middle'
-BOTTOM_LEFT = 'bottom left'
-BOTTOM_RIGHT = 'bottom right'
-BOTTOM = 'bottom'
+TOP = "top"
+TOP_LEFT = "top left"
+TOP_RIGHT = "top right"
+MIDDLE = "middle"
+BOTTOM_LEFT = "bottom left"
+BOTTOM_RIGHT = "bottom right"
+BOTTOM = "bottom"
 
 SEGMENTS = {TOP, TOP_LEFT, TOP_RIGHT, MIDDLE, BOTTOM_LEFT, BOTTOM_RIGHT, BOTTOM}
 
@@ -25,12 +25,12 @@ NUMS = {
     6: {TOP, TOP_LEFT, MIDDLE, BOTTOM_LEFT, BOTTOM_RIGHT, BOTTOM},
     7: {TOP, TOP_RIGHT, BOTTOM_RIGHT},
     8: {TOP, TOP_LEFT, TOP_RIGHT, MIDDLE, BOTTOM_LEFT, BOTTOM_RIGHT, BOTTOM},
-    9: {TOP, TOP_LEFT, TOP_RIGHT, MIDDLE, BOTTOM_RIGHT, BOTTOM}
+    9: {TOP, TOP_LEFT, TOP_RIGHT, MIDDLE, BOTTOM_RIGHT, BOTTOM},
 }
 
 
 def parse_input(puzzle_input: list[str]) -> list[list[list[str]]]:
-    return [[[val.strip() for val in x.split(' ')] for x in line.split(' | ')] for line in puzzle_input]
+    return [[[val.strip() for val in x.split(" ")] for x in line.split(" | ")] for line in puzzle_input]
 
 
 def get_count(letter_counts, loc):
@@ -48,15 +48,19 @@ def get_output_number(line):
     for signal in signals:
         for letter in signal:
             letter_counts[letter] += 1
-    
+
     top_left = get_count(letter_counts, TOP_LEFT)
     bottom_left = get_count(letter_counts, BOTTOM_LEFT)
     bottom_right = get_count(letter_counts, BOTTOM_RIGHT)
     top_right = filter(lambda l: l != bottom_right, get_signal(signals, len(NUMS[1]))).__next__()
     top = filter(lambda l: l not in {top_right, bottom_right}, get_signal(signals, len(NUMS[7]))).__next__()
-    middle = filter(lambda l: l not in {top_left, top_right, bottom_right}, get_signal(signals, len(NUMS[4]))).__next__()
-    bottom = filter(lambda l: l not in {top_left, bottom_left, bottom_right, top_right, top, middle}, letter_counts).__next__()
-    
+    middle = filter(
+        lambda l: l not in {top_left, top_right, bottom_right}, get_signal(signals, len(NUMS[4]))
+    ).__next__()
+    bottom = filter(
+        lambda l: l not in {top_left, bottom_left, bottom_right, top_right, top, middle}, letter_counts
+    ).__next__()
+
     mapping = {
         top: TOP,
         top_left: TOP_LEFT,
@@ -64,10 +68,14 @@ def get_output_number(line):
         middle: MIDDLE,
         bottom_left: BOTTOM_LEFT,
         bottom_right: BOTTOM_RIGHT,
-        bottom: BOTTOM
+        bottom: BOTTOM,
     }
-    
-    return int(''.join([str(filter(lambda n: NUMS[n] == {mapping[letter] for letter in val}, NUMS).__next__()) for val in output]))
+
+    return int(
+        "".join([
+            str(filter(lambda n: NUMS[n] == {mapping[letter] for letter in val}, NUMS).__next__()) for val in output
+        ])
+    )
 
 
 def solve_part_1(puzzle_input: list[str]):

@@ -26,7 +26,7 @@ def solve_part_1(puzzle_input: list[str]):
         g.set(curr_x, curr_y, curr_num)
 
         if g.width > prev_width or g.height > prev_height:
-            dx, dy = -dy, dx # turn left
+            dx, dy = -dy, dx  # turn left
 
         prev_width, prev_height = g.width, g.height
 
@@ -50,7 +50,7 @@ def solve_part_2(puzzle_input: list[str]):
         g.set(curr_x, curr_y, curr_num)
 
         if g.width > prev_width or g.height > prev_height:
-            dx, dy = -dy, dx # turn left
+            dx, dy = -dy, dx  # turn left
 
         prev_width, prev_height = g.width, g.height
 

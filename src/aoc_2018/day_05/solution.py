@@ -37,7 +37,7 @@ def solve_part_2(puzzle_input: list[str]):
     lengths = {}
     for letter in string.ascii_lowercase:
         s_ = s[:]  # copies to avoid mutating
-        s_ = s.replace(letter, '').replace(letter.upper(), '')
+        s_ = s.replace(letter, "").replace(letter.upper(), "")
         s_ = reduce(destroy, s_)
         lengths[len(s_)] = letter
     num = min(lengths.keys())

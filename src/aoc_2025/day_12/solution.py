@@ -9,7 +9,6 @@ import numpy as np
 
 
 class Present:
-
     def __init__(self, locs: set[tuple[int, int]]):
         self.locs = locs
         if locs:
@@ -63,7 +62,7 @@ def parse_input(puzzle_input: list[str]) -> tuple[dict[int, Present], list[tuple
             assert isinstance(current_ix, int)
             assert isinstance(current_present, list)
             presents[current_ix] = Present.from_puzzle_input(current_present)
-        elif (match := re.match(r"^(?P<num>\d+):$", line)):
+        elif match := re.match(r"^(?P<num>\d+):$", line):
             current_ix = int(match.group("num"))
             current_present = []
         elif re.match(r"^\d+x\d+:.*$", line):
@@ -100,7 +99,7 @@ def all_presents_can_fit(available_spaces: np.ndarray, shapes_to_fit: list[Prese
                 offset_s = rotated_s.apply_offset(i_offset, j_offset)
                 if all(available_spaces[i][j] == 1 for (i, j) in offset_s.locs):
                     new_available_spaces = available_spaces.copy()
-                    for (i, j) in offset_s.locs:
+                    for i, j in offset_s.locs:
                         new_available_spaces[i][j] = 0
                     if all_presents_can_fit(new_available_spaces, shapes_to_fit[1:]):
                         return True
@@ -111,7 +110,7 @@ def all_presents_can_fit(available_spaces: np.ndarray, shapes_to_fit: list[Prese
 def solve_part_1(puzzle_input: list[str]):
     presents, regions = parse_input(puzzle_input)
     result = 0
-    for (width, length, shapes) in regions:
+    for width, length, shapes in regions:
         shapes_to_fit: list[Present] = []
         for i, num in enumerate(shapes):
             shapes_to_fit.extend([presents[i]] * num)

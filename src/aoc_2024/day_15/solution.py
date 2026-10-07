@@ -17,9 +17,11 @@ def parse_input(puzzle_input: list[str], part_2: bool) -> tuple[Grid, str]:
     empty_line_ix = [ix for ix, row in enumerate(puzzle_input) if row == ""][0]
     grid_rows = puzzle_input[:empty_line_ix]
     if part_2:
-        grid_rows = [row.replace("#", "##").replace(".", "..").replace("O", "[]").replace("@", "@.") for row in grid_rows]
+        grid_rows = [
+            row.replace("#", "##").replace(".", "..").replace("O", "[]").replace("@", "@.") for row in grid_rows
+        ]
     grid = Grid.from_puzzle_input(grid_rows)
-    moves = "".join(puzzle_input[empty_line_ix + 1:])
+    moves = "".join(puzzle_input[empty_line_ix + 1 :])
     return grid, moves
 
 
@@ -47,14 +49,14 @@ def move_robot(grid: Grid, robot: tuple[int, int], move: str, part_2: bool) -> t
                     return (robot_i, robot_j)
                 if all(grid.at(n_i, n_j) == "." for (n_i, n_j) in new_locs):
                     current_grid_values = {(i, j): grid.at(i, j) for (i, j) in square_locs_to_shift}
-                    for (c_i, c_j) in square_locs_to_shift:
+                    for c_i, c_j in square_locs_to_shift:
                         grid.set(c_i, c_j, ".")
-                    for (c_i, c_j) in square_locs_to_shift:
+                    for c_i, c_j in square_locs_to_shift:
                         grid.set(c_i + move_i, c_j + move_j, current_grid_values[(c_i, c_j)])
                     grid.set(new_i, new_j, "@")
                     grid.set(robot_i, robot_j, ".")
                     return (new_i, new_j)
-                for (n_i, n_j) in new_locs:
+                for n_i, n_j in new_locs:
                     if grid.at(n_i, n_j) == "[":
                         square_locs_to_shift.add((n_i, n_j))
                         square_locs_to_shift.add((n_i, n_j + 1))
@@ -76,7 +78,7 @@ def move_robot(grid: Grid, robot: tuple[int, int], move: str, part_2: bool) -> t
                 grid.set(new_i, new_j, "@")
                 grid.set(robot_i, robot_j, ".")
                 return (new_i, new_j)
-        
+
 
 def tot_gps_coords(grid: Grid, part_2: bool) -> int:
     tot = 0

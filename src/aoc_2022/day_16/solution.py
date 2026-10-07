@@ -32,16 +32,16 @@ def parse_input(puzzle_input: list[str]) -> dict[str, Valve]:
 
 def get_dist_graph(valves):
 
-    def init_dist(v1, v2): 
+    def init_dist(v1, v2):
         if v1 == v2:
             return 0
         if v2 in valves[v1].tunnels:
             return 1
-        return float('inf')
+        return float("inf")
 
     # set initial values
     d = {v1: {v2: init_dist(v1, v2) for v2 in valves} for v1 in valves}
-    
+
     # floyd warshall
     for k in valves:
         for i in valves:
@@ -69,7 +69,7 @@ def get_max_pressure(valves, dist, unvisited, start_valve, time_remaining, memo)
 
     memo[key] = (best_path, best_pressure)
     return memo[key]
-    
+
 
 def solve_part_1(puzzle_input: list[str]):
     valves = parse_input(puzzle_input)

@@ -3,9 +3,10 @@ Advent of Code 2018
 Day 12: Subterranean Sustainability
 """
 
+
 def parse_input(puzzle_input: list[str]) -> set[int]:
     initial_state = puzzle_input[0].split()[-1]
-    indices = {i for i in range(len(initial_state)) if initial_state[i] == '#'}
+    indices = {i for i in range(len(initial_state)) if initial_state[i] == "#"}
     return indices
 
 

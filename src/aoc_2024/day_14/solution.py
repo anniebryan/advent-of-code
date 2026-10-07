@@ -10,8 +10,8 @@ import regex as re
 
 
 def parse_input(puzzle_input: list[str]) -> tuple[set[tuple[tuple[int, int], tuple[int, int]]], int, int, bool]:
-    width = int(re.match(r"width=(?P<width>\d+)", puzzle_input[0]).group('width'))
-    height = int(re.match(r"height=(?P<height>\d+)", puzzle_input[1]).group('height'))
+    width = int(re.match(r"width=(?P<width>\d+)", puzzle_input[0]).group("width"))
+    height = int(re.match(r"height=(?P<height>\d+)", puzzle_input[1]).group("height"))
     run_part_2 = puzzle_input[2] == "True"
     robots = set()
     for line in puzzle_input[3:]:
@@ -41,11 +41,9 @@ def print_robots(robots, width, height):
     print("\n".join(output))
 
 
-def timestamp(robots: set[tuple[tuple[int, int], tuple[int, int]]],
-              width: int,
-              height: int) -> set:
+def timestamp(robots: set[tuple[tuple[int, int], tuple[int, int]]], width: int, height: int) -> set:
     new_robots = set()
-    for (pos, vel) in robots:
+    for pos, vel in robots:
         px, py = pos
         vx, vy = vel
         new_x = (px + vx) % width
@@ -62,9 +60,7 @@ def in_left_half(i: int, width: int) -> bool:
     return i < width // 2
 
 
-def calc_safety_score(robots: set[tuple[tuple[int, int], tuple[int, int]]],
-                      width: int,
-                      height: int) -> set:
+def calc_safety_score(robots: set[tuple[tuple[int, int], tuple[int, int]]], width: int, height: int) -> set:
     quadrants = defaultdict(int)
     for robot in robots:
         (i, j), _ = robot

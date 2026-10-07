@@ -9,10 +9,10 @@ from math import prod
 def parse_input(puzzle_input: list[str]) -> tuple[int, set[int], set[tuple[int, int]]]:
     earliest_bus = int(puzzle_input[0])
 
-    times = puzzle_input[1].split(',')
-    bus_times = {int(x) for x in times if x != 'x'}
+    times = puzzle_input[1].split(",")
+    bus_times = {int(x) for x in times if x != "x"}
 
-    departure_requirements = {(i, int(times[i])) for i in range(len(times)) if times[i] != 'x'}
+    departure_requirements = {(i, int(times[i])) for i in range(len(times)) if times[i] != "x"}
 
     return earliest_bus, bus_times, departure_requirements
 
@@ -27,7 +27,7 @@ def next_bus_time(earliest_bus, bus_times):
 
 
 def get_earliest_timestamp(requirements):
-    offsets = {(b - a % b, b) for a,b in requirements}
+    offsets = {(b - a % b, b) for a, b in requirements}
     time, inc = 0, 1
     for t, bus in offsets:
         while time % bus != t % bus:

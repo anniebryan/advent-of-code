@@ -9,10 +9,10 @@ from math import prod
 def parse_input(puzzle_input: list[str]) -> tuple[dict[str, set[int]], list[int], list[list[int]]]:
     i = puzzle_input.index("")
     fields = process_fields(puzzle_input[:i])
-    tickets = puzzle_input[i + 1:]
+    tickets = puzzle_input[i + 1 :]
     i = tickets.index("")
     my_ticket = process_tickets(tickets[1:i])[0]
-    nearby_tickets = process_tickets(tickets[i + 2:])
+    nearby_tickets = process_tickets(tickets[i + 2 :])
     return fields, my_ticket, nearby_tickets
 
 
@@ -29,7 +29,7 @@ def process_fields(ls):
 
 
 def process_tickets(ls):
-    return [[int(i) for i in ticket.split(',')] for ticket in ls]
+    return [[int(i) for i in ticket.split(",")] for ticket in ls]
 
 
 def all_valid(ticket, all_values):
@@ -99,4 +99,4 @@ def solve_part_1(puzzle_input: list[str]):
 
 def solve_part_2(puzzle_input: list[str]):
     fields, my_ticket, nearby_tickets = parse_input(puzzle_input)
-    return prod(get_values_starting_with(fields, my_ticket, nearby_tickets, 'departure'))
+    return prod(get_values_starting_with(fields, my_ticket, nearby_tickets, "departure"))

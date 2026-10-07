@@ -5,7 +5,7 @@ Day 2: 1202 Program Alarm
 
 
 def parse_input(puzzle_input: list[str]) -> tuple[bool, list[int]]:
-    replace = (puzzle_input[0] == "T")
+    replace = puzzle_input[0] == "T"
     ints = [int(i) for i in puzzle_input[1].split(",")]
     return replace, ints
 
@@ -23,14 +23,14 @@ def handle_opcode(i: int, ints: list):
     new_ints = ints[:]
     opcode = ints[i]
     if opcode == 99:
-        return 'halt'
+        return "halt"
     else:
         if opcode == 1:
             new_ints[ints[i + 3]] = ints[ints[i + 1]] + ints[ints[i + 2]]
         elif opcode == 2:
             new_ints[ints[i + 3]] = ints[ints[i + 1]] * ints[ints[i + 2]]
         else:
-            return 'something went wrong'
+            return "something went wrong"
         return new_ints
 
 
@@ -41,10 +41,10 @@ def run_until_halt(ints: list):
         prev_ints = new_ints
         i += 4
         new_ints = handle_opcode(i, prev_ints)
-    if new_ints == 'halt':
+    if new_ints == "halt":
         return prev_ints
     else:
-        return 'something went wrong'
+        return "something went wrong"
 
 
 def solve_part_1(puzzle_input: list[str]):

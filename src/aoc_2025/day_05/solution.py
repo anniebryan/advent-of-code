@@ -16,7 +16,7 @@ def parse_input(puzzle_input: list[str]) -> tuple[IntRangeSet, list[int]]:
         a, b = map(int, line.split("-"))
         fresh_ingredients.add_range(a, b - a)
 
-    for j, line in enumerate(puzzle_input[i + 1:]):
+    for j, line in enumerate(puzzle_input[i + 1 :]):
         ingredient_ids.append(int(line))
         line = puzzle_input[j]
 

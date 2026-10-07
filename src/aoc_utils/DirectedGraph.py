@@ -29,7 +29,7 @@ class DirectedGraph:
             if v2 not in self.graph[v1]:
                 return False
         return True
-    
+
     def reorder(self, line: list[str]) -> list[str]:
         q = deque()
         for val in line:

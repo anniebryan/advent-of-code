@@ -12,7 +12,7 @@ def get_initial_cups(vals, num_cups):
     if num_cups is None:
         num_cups = len(vals)
     cups = {}
-    for i in range(len(vals)-1):
+    for i in range(len(vals) - 1):
         cups[vals[i]] = vals[i + 1]
 
     cups[vals[-1]] = len(vals) + 1 if num_cups > len(vals) else vals[0]
@@ -22,7 +22,7 @@ def get_initial_cups(vals, num_cups):
 
     if num_cups > len(vals):
         cups[num_cups] = vals[0]
-        
+
     return cups, vals[0]
 
 

@@ -7,7 +7,7 @@ from collections import defaultdict, deque
 
 import regex as re
 
-SHINY_GOLD = 'shiny gold'
+SHINY_GOLD = "shiny gold"
 
 
 def parse_input(puzzle_input: list[str]) -> tuple[dict[str, set[str]], dict[str, set[tuple[int, str]]]]:
@@ -23,8 +23,8 @@ def parse_input(puzzle_input: list[str]) -> tuple[dict[str, set[str]], dict[str,
         match = re.match(r"([A-Za-z ]+) bags", rule)
         assert match is not None
         outer_bag = match[1]
-        inner_bags = re.findall(r'(\d+) ([A-Za-z ]+?) bags?', rule)
-        for (num, inner_bag) in inner_bags:
+        inner_bags = re.findall(r"(\d+) ([A-Za-z ]+?) bags?", rule)
+        for num, inner_bag in inner_bags:
             containers[inner_bag].add(outer_bag)
             containing[outer_bag].add((int(num), inner_bag))
 

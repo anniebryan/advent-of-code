@@ -10,8 +10,8 @@ def parse_input(puzzle_input: list[str]) -> list[tuple[tuple[int, int], tuple[in
     point_pairs = []
     for line in puzzle_input:
         points = []
-        for point in line.split(' -> '):
-            points.append(tuple([int(val) for val in point.split(',')]))
+        for point in line.split(" -> "):
+            points.append(tuple([int(val) for val in point.split(",")]))
         point_pairs.append(tuple(points))
     return point_pairs
 

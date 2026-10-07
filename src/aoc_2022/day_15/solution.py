@@ -47,7 +47,7 @@ def get_impossible_beacon_ranges(sensor_beacon_coordinates, verbose=False):
 def find_impossible_positions(impossible_ranges, beacons, row):
     impossible_positions = set()
 
-    for (a, b) in impossible_ranges[row]:
+    for a, b in impossible_ranges[row]:
         for i in range(a, b):
             if i not in beacons[row]:
                 impossible_positions.add(i)

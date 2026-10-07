@@ -19,7 +19,7 @@ def get_seat_locations(grid):
     seats = set()
     for i in range(width):
         for j in range(height):
-            if grid[i][j] == 'L':
+            if grid[i][j] == "L":
                 seats.add((i, j))
     return seats
 

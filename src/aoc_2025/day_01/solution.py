@@ -21,7 +21,7 @@ def solve_part_1(puzzle_input: list[str]):
     directions = parse_input(puzzle_input)
     points_at_zero = 0
     curr = 50
-    for (d, n) in directions:
+    for d, n in directions:
         curr += n * {"L": -1, "R": 1}[d]
         curr %= 100
         if curr == 0:
@@ -33,7 +33,7 @@ def solve_part_2(puzzle_input: list[str]):
     directions = parse_input(puzzle_input)
     points_at_zero = 0
     curr = 50
-    for (d, n) in directions:
+    for d, n in directions:
         start = curr
         curr += n * {"L": -1, "R": 1}[d]
         points_at_zero += abs(curr) // 100

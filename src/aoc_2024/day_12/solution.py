@@ -15,7 +15,7 @@ def fill_region(g: Grid, i: int, j: int) -> set[tuple[int, int]]:
     q = deque([(i, j)])
     while q:
         (ci, cj) = q.popleft()
-        for (di, dj) in [(-1, 0), (0, 1), (1, 0), (0, -1)]:
+        for di, dj in [(-1, 0), (0, 1), (1, 0), (0, -1)]:
             x, y = ci + di, cj + dj
             if (x, y) not in region and g.in_bounds(x, y) and g.at(x, y) == g.at(ci, cj):
                 region.add((x, y))
@@ -26,7 +26,7 @@ def fill_region(g: Grid, i: int, j: int) -> set[tuple[int, int]]:
 def get_all_regions(puzzle_input: list[str]) -> Iterator[set[tuple[int, int]]]:
     g = Grid.from_puzzle_input(puzzle_input)
     all_seen = set()
-    for (i, j) in g:
+    for i, j in g:
         if (i, j) in all_seen:
             continue
         region = fill_region(g, i, j)
@@ -36,9 +36,10 @@ def get_all_regions(puzzle_input: list[str]) -> Iterator[set[tuple[int, int]]]:
 
 UndirectedEdge = tuple[tuple[int, int], tuple[int, int]]
 
+
 def get_all_perimeter_edges(region: set[tuple[int, int]]) -> Iterator[UndirectedEdge]:
-    for (i, j) in region:
-        for (di, dj) in [(-1, 0), (0, 1), (1, 0), (0, -1)]:
+    for i, j in region:
+        for di, dj in [(-1, 0), (0, 1), (1, 0), (0, -1)]:
             if (i + di, j + dj) not in region:
                 # exposed edge
                 si, sj = i + max(di, 0), j + max(dj, 0)
@@ -70,7 +71,7 @@ def calc_num_sides(region: set[tuple[int, int]]) -> int:
     # equivalent to counting the number of corners
     num_corners = 0
     vertex_to_edges = defaultdict(set)
-    for (start, end) in get_all_perimeter_edges(region):
+    for start, end in get_all_perimeter_edges(region):
         vertex_to_edges[start].add(end)
         vertex_to_edges[end].add(start)
     for s in vertex_to_edges.values():

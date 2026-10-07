@@ -50,10 +50,7 @@ def solve_part_1(puzzle_input: list[str]):
 
 
 def build_graph(grid: Grid) -> dict[tuple[int, int], dict[tuple[int, int], int]]:
-    nodes = {
-        (i, j) for (i, j) in grid
-        if grid.at(i, j) != "#" and len(list(grid.neighbors((i, j)))) != 2
-    }
+    nodes = {(i, j) for (i, j) in grid if grid.at(i, j) != "#" and len(list(grid.neighbors((i, j)))) != 2}
 
     graph = {n: {} for n in nodes}
 
@@ -79,10 +76,10 @@ def build_graph(grid: Grid) -> dict[tuple[int, int], dict[tuple[int, int], int]]
 
 
 def max_path_length_dfs(
-        graph: dict[tuple[int, int], dict[tuple[int, int], int]],
-        node: tuple[int, int],
-        end: tuple[int, int],
-        visited: set[tuple[int, int]],
+    graph: dict[tuple[int, int], dict[tuple[int, int], int]],
+    node: tuple[int, int],
+    end: tuple[int, int],
+    visited: set[tuple[int, int]],
 ) -> float:
     if node == end:
         return 0

@@ -25,7 +25,7 @@ def num_trees(grid, right, down):
 
 def solve_part_1(puzzle_input: list[str]):
     grid = parse_input(puzzle_input)
-    return num_trees(grid, 3,1)
+    return num_trees(grid, 3, 1)
 
 
 def solve_part_2(puzzle_input: list[str]):

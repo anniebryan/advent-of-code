@@ -37,7 +37,7 @@ def generator_b(prev_b: int, part_2: bool) -> int:
 
 
 def same_lower_16_bits(a: int, b: int) -> bool:
-    return (a % (2 ** 16)) == (b % (2 ** 16))
+    return (a % (2**16)) == (b % (2**16))
 
 
 def solve_part_1(puzzle_input: list[str]):

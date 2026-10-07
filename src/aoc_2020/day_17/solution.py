@@ -3,12 +3,13 @@ Advent of Code 2020
 Day 17: Conway Cubes
 """
 
+
 def parse_input(puzzle_input: list[str], num_dim: int) -> set[tuple[int, int, int]] | set[tuple[int, int, int, int]]:
     active = set()
     for i in range(len(puzzle_input)):
         row = puzzle_input[i]
         for j in range(len(row)):
-            if row[j] == '#':
+            if row[j] == "#":
                 if num_dim == 3:
                     active.add((i, j, 0))
                 else:
@@ -46,11 +47,11 @@ def add_cube(cube, active, num_dim):
 
 
 def run_cycle(active, num_dim):
-    min_x, max_x = min(active, key=lambda x:x[0])[0], max(active, key=lambda x:x[0])[0]
-    min_y, max_y = min(active, key=lambda x:x[1])[1], max(active, key=lambda x:x[1])[1]
-    min_z, max_z = min(active, key=lambda x:x[2])[2], max(active, key=lambda x:x[2])[2]
+    min_x, max_x = min(active, key=lambda x: x[0])[0], max(active, key=lambda x: x[0])[0]
+    min_y, max_y = min(active, key=lambda x: x[1])[1], max(active, key=lambda x: x[1])[1]
+    min_z, max_z = min(active, key=lambda x: x[2])[2], max(active, key=lambda x: x[2])[2]
     if num_dim == 4:
-        min_w, max_w = min(active, key=lambda x:x[3])[3], max(active, key=lambda x:x[3])[3]
+        min_w, max_w = min(active, key=lambda x: x[3])[3], max(active, key=lambda x: x[3])[3]
     new_active = set()
     for x in range(min_x - 1, max_x + 2):
         for y in range(min_y - 1, max_y + 2):
@@ -58,13 +59,13 @@ def run_cycle(active, num_dim):
                 if num_dim == 3:
                     cube = (x, y, z)
                     if add_cube(cube, active, num_dim):
-                            new_active.add(cube)
+                        new_active.add(cube)
                 else:
                     for w in range(min_w - 1, max_w + 2):
                         cube = (x, y, z, w)
                         if add_cube(cube, active, num_dim):
                             new_active.add(cube)
-                    
+
     return new_active
 
 

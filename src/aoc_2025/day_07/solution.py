@@ -9,7 +9,7 @@ from collections import defaultdict
 def parse_input(puzzle_input: list[str]) -> tuple[int, dict[int, set[int]]]:
     assert "S" in puzzle_input[0]
     start_x = puzzle_input[0].index("S")
-    
+
     # row # -> index of splitter
     all_splitters = defaultdict(set)
     for i, row in enumerate(puzzle_input):
@@ -25,7 +25,7 @@ def solve_part_1(puzzle_input: list[str]):
     beams = set([start_x])
     num_splits = 0
     for depth in range(1, max(all_splitters) + 2):
-        if (splitters := all_splitters.get(depth)):
+        if splitters := all_splitters.get(depth):
             new_beams = set()
             for b in beams:
                 if b in splitters:
@@ -44,7 +44,7 @@ def solve_part_2(puzzle_input: list[str]):
     num_paths = defaultdict(int)
     num_paths[start_x] = 1
     for depth in range(1, max(all_splitters) + 2):
-        if (splitters := all_splitters.get(depth)):
+        if splitters := all_splitters.get(depth):
             new_beams = set()
             new_num_paths = defaultdict(int)
             for b in beams:

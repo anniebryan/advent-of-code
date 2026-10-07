@@ -21,9 +21,9 @@ def parse_input(puzzle_input: list[str]) -> Generator[tuple[tuple[int, int], tup
         prize_match = re.match(r"X=(?P<x>\d+), Y=(?P<y>\d+)", puzzle_input[i + 2].split(": ")[1])
         assert prize_match is not None
 
-        a = (int(a_match.group('x')), int(a_match.group('y')))
-        b = (int(b_match.group('x')), int(b_match.group('y')))
-        prize = (int(prize_match.group('x')), int(prize_match.group('y')))
+        a = (int(a_match.group("x")), int(a_match.group("y")))
+        b = (int(b_match.group("x")), int(b_match.group("y")))
+        prize = (int(prize_match.group("x")), int(prize_match.group("y")))
 
         yield (a, b, prize)
 
@@ -40,8 +40,8 @@ def get_num_tokens(a: tuple[int, int], b: tuple[int, int], prize: tuple[int, int
 
     # solve 2x2 system of equations
     matrix_det = a_x * b_y - a_y * b_x
-    n_a = (b_y * p_x - b_x * p_y)
-    n_b = (a_x * p_y - a_y * p_x)
+    n_a = b_y * p_x - b_x * p_y
+    n_b = a_x * p_y - a_y * p_x
 
     # only return if solution is an integer
     if n_a % matrix_det == 0 and n_b % matrix_det == 0:

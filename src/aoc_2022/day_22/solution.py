@@ -68,9 +68,7 @@ def solve_part_2(puzzle_input: list[str]):
 
     cube = Cube.from_grid(grid)
 
-    start_col = min(
-        col for (row, col), tile in grid.values.items() if row == 0 and tile == "."
-    )
+    start_col = min(col for (row, col), tile in grid.values.items() if row == 0 and tile == ".")
     face_id, row, col = cube.map_point(0, start_col)
     facing = 0  # facing right
 
@@ -87,9 +85,7 @@ def solve_part_2(puzzle_input: list[str]):
                 next_col = col + d_col
                 next_facing = facing
                 if not (0 <= next_row < cube.face_size and 0 <= next_col < cube.face_size):
-                    next_face, next_row, next_col, next_facing = cube.cross_edge(
-                        face_id, row, col, facing
-                    )
+                    next_face, next_row, next_col, next_facing = cube.cross_edge(face_id, row, col, facing)
                 if cube.faces[next_face].at(next_row, next_col) == "#":
                     break
                 face_id, row, col, facing = next_face, next_row, next_col, next_facing

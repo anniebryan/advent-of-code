@@ -31,7 +31,7 @@ def count_valid_passwords(puzzle_input, policy_one):
     """
     policy one: a password is valid if the number of times the given
     character appears is between low and high inclusive
-    
+
     policy two: a password is valid if the given character appears
     exactly once out of the two indices provided (one-indexed)
     """

@@ -3,6 +3,7 @@ Advent of Code 2024
 Day 7: Bridge Repair
 """
 
+
 def parse_input(puzzle_input: list[str]) -> list[tuple[int, tuple[int, ...]]]:
     equations = []
     for line in puzzle_input:
@@ -34,7 +35,7 @@ def can_be_true(value: int, nums: tuple[int], memo: dict, part_2: bool) -> bool:
 
     if part_2:
         if str(value).endswith(str(nums[-1])):
-            if can_be_true(int(str(value)[:-len(str(nums[-1]))]), nums[:-1], memo, part_2):
+            if can_be_true(int(str(value)[: -len(str(nums[-1]))]), nums[:-1], memo, part_2):
                 memo[(value, nums)] = True
                 return True
 
@@ -45,7 +46,7 @@ def can_be_true(value: int, nums: tuple[int], memo: dict, part_2: bool) -> bool:
 def solve_part_1(puzzle_input: list[str]):
     equations = parse_input(puzzle_input)
     tot = 0
-    for (value, nums) in equations:
+    for value, nums in equations:
         if can_be_true(value, nums, {}, False):
             tot += value
     return tot
@@ -54,7 +55,7 @@ def solve_part_1(puzzle_input: list[str]):
 def solve_part_2(puzzle_input: list[str]):
     equations = parse_input(puzzle_input)
     tot = 0
-    for (value, nums) in equations:
+    for value, nums in equations:
         if can_be_true(value, nums, {}, True):
             tot += value
     return tot

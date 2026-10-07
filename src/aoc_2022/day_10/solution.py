@@ -35,7 +35,7 @@ def parse_input(puzzle_input: list[str]) -> Generator[tuple[int, int]]:
             prev_cycle_instr = None
         else:
             print(f"Cannot parse instruction: {row}")
-        
+
 
 def solve_part_1(puzzle_input: list[str]):
     cycles_of_interest = {20, 60, 100, 140, 180, 220}

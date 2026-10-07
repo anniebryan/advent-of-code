@@ -30,8 +30,8 @@ def parse_input(puzzle_input: list[str]) -> tuple[list[list[int]], list[list[int
             curr_lines.append(line)
             if is_first_line:
                 is_first_line = False
-                is_lock = (set(line) == {"#"})
-                is_key = (set(line) == {"."})
+                is_lock = set(line) == {"#"}
+                is_key = set(line) == {"."}
     return keys, locks
 
 

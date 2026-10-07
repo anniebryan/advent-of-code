@@ -14,7 +14,7 @@ def map_index_to_digit(line: str, part_2: bool) -> dict[int, int]:
     if part_2:
         for k, v in DIGIT_WORDS.items():
             for i in range(len(line) - len(k) + 1):
-                if line[i:i + len(k)] == k:
+                if line[i : i + len(k)] == k:
                     digit_map[i] = v
     return digit_map
 

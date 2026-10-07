@@ -21,11 +21,11 @@ def solve_part_1(puzzle_input: list[str]):
 
 
 def _solve_part_2_helper(
-        device_graph: DirectedWeightedGraph,
-        node: str,
-        dac: bool = False,
-        fft: bool = False,
-        memo: dict = {},
+    device_graph: DirectedWeightedGraph,
+    node: str,
+    dac: bool = False,
+    fft: bool = False,
+    memo: dict = {},
 ) -> int:
     memo_key = (node, dac, fft)
     if memo_key not in memo:

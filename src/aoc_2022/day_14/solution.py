@@ -3,10 +3,11 @@ Advent of Code 2022
 Day 14: Regolith Reservoir
 """
 
+
 def points(line):
     path = []
-    for point in line.split(' -> '):
-        x, y = point.split(',')
+    for point in line.split(" -> "):
+        x, y = point.split(",")
         path.append((int(x), int(y)))
 
     start_point = path[0]
@@ -45,7 +46,7 @@ def move(sand_loc, rock, sand):
     diag_right = (x + 1, y + 1)
     if diag_right not in filled:
         return diag_right
-    
+
     # can't move
     return sand_loc
 
@@ -90,7 +91,7 @@ def pour_sand(rock, y_max, sand_start, verbose=False):
 
         sand.add(sand_loc)
     return num_sand_dropped
-        
+
 
 def solve_part_1(puzzle_input: list[str]):
     rock, y_max = parse_input(puzzle_input)

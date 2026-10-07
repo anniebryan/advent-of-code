@@ -10,7 +10,7 @@ def parse_input(puzzle_input: list[str]) -> tuple[str, list[tuple[str, str]]]:
     template = puzzle_input[0].strip()
     rules = []
     for line in puzzle_input[2:]:
-        pair, char = line.strip().split(' -> ')
+        pair, char = line.strip().split(" -> ")
         rules.append((pair, char))
     return template, rules
 
@@ -29,13 +29,14 @@ def execute_rules(rules, text):
             while not b_valid:
                 new_text.append((b, b_valid))
                 (b, b_valid) = text.popleft()
-            if f'{a}{b}' == pair:
+            if f"{a}{b}" == pair:
                 new_text.append((char, False))
             new_text.append((b, b_valid))
             (a, a_valid) = (b, b_valid)
         while new_text:
             text.append(new_text.popleft())
     return text
+
 
 def n_steps(rules, text, n):
     for _ in range(n):
@@ -51,7 +52,7 @@ def difference(text):
     counts = defaultdict(int)
     for s in text:
         counts[s] += 1
-    
+
     most_common = max(counts, key=counts.get)
     least_common = min(counts, key=counts.get)
 

@@ -3,6 +3,7 @@ Advent of Code 2020
 Day 15: Rambunctious Recitation
 """
 
+
 def parse_input(puzzle_input: list[str]) -> tuple[dict[int, int], int, int]:
     numbers = puzzle_input[0].split(",")
     history = {int(n): i + 1 for i, n in enumerate(numbers)}

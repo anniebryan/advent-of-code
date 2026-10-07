@@ -61,7 +61,7 @@ def total_load(g: Grid) -> int:
     for j in range(g.width):
         for i in range(g.height):
             if g.at(i, j) == "O":
-                tot += (g.height - i)
+                tot += g.height - i
     return tot
 
 

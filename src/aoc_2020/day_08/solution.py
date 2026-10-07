@@ -3,6 +3,7 @@ Advent of Code 2020
 Day 8: Handheld Halting
 """
 
+
 def parse_input(puzzle_input: list[str]) -> dict[int, tuple[str, int]]:
     instructions = {}
     for i in range(len(puzzle_input)):
@@ -11,17 +12,17 @@ def parse_input(puzzle_input: list[str]) -> dict[int, tuple[str, int]]:
     return instructions
 
 
-def process_instruction(instructions, i, acc, override = None):
+def process_instruction(instructions, i, acc, override=None):
     if override is not None and override[0] == i:
         instruction = (override[1], instructions[i][1])
     else:
         instruction = instructions[i]
-    next_i = i + instruction[1] if instruction[0] == 'jmp' else i + 1
-    new_acc = acc + instruction[1] if instruction[0] == 'acc' else acc
+    next_i = i + instruction[1] if instruction[0] == "jmp" else i + 1
+    new_acc = acc + instruction[1] if instruction[0] == "acc" else acc
     return next_i, new_acc
 
 
-def run_sequence(instructions, override = None):
+def run_sequence(instructions, override=None):
     seen = {0}
     i, acc = 0, 0
     while True:
@@ -36,13 +37,13 @@ def run_sequence(instructions, override = None):
 
 def try_all_sequences(instructions):
     for i in instructions:
-        if instructions[i][0] == 'nop':  # change to 'jmp'
-            override = (i, 'jmp')
+        if instructions[i][0] == "nop":  # change to 'jmp'
+            override = (i, "jmp")
             result = run_sequence(instructions, override)
             if result[0]:
                 return result[1]
-        elif instructions[i][0] == 'jmp':  # change to 'nop'
-            override = (i, 'nop')
+        elif instructions[i][0] == "jmp":  # change to 'nop'
+            override = (i, "nop")
             result = run_sequence(instructions, override)
             if result[0]:
                 return result[1]

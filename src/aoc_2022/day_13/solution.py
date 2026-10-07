@@ -72,5 +72,5 @@ def solve_part_2(puzzle_input: list[str]):
     div_packet_idx_prod = 1
     for i, packet in enumerate(sorted(packets, key=cmp_to_key(compare_pair))):
         if packet in divider_packets:
-            div_packet_idx_prod *= (i + 1)
+            div_packet_idx_prod *= i + 1
     return div_packet_idx_prod

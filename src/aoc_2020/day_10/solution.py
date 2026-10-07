@@ -27,7 +27,7 @@ def num_arrangements(numbers, last, memo={}):
         ways = 0
         i = 0
         while i < len(numbers) and numbers[i] <= last + 3:
-            ways += num_arrangements(numbers[i + 1:], numbers[i])
+            ways += num_arrangements(numbers[i + 1 :], numbers[i])
             i += 1
         memo[(n, last)] = ways
     return memo[(n, last)]

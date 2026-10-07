@@ -3,6 +3,7 @@ Advent of Code 2022
 Day 9: Rope Bridge
 """
 
+
 def parse_input(puzzle_input: list[str]) -> list[str]:
     moves = []
     for row in puzzle_input:

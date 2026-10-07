@@ -3,6 +3,7 @@ Advent of Code 2022
 Day 7: No Space Left On Device
 """
 
+
 # TODO move to utils
 class File:
     def __init__(self, name, size):
@@ -68,14 +69,14 @@ def parse_input(puzzle_input: list[str]) -> Directory:
                 if directory_name == "..":  # move to parent
                     current_directory = current_directory.parent
                 else:
-                    assert(current_directory.has_child_directory(directory_name))
+                    assert current_directory.has_child_directory(directory_name)
                     current_directory = current_directory.get_child_directory(directory_name)
             elif command == "ls":  # list contents
                 listing_files = True
             else:
                 print(f"unknown command: {command} not in cd, ls")
         else:
-            assert(listing_files)
+            assert listing_files
             if args[0] == "dir":
                 directory_name = args[1]
                 current_directory.add_directory(directory_name)

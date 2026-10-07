@@ -16,10 +16,14 @@ def parse_input(puzzle_input: list[str]) -> tuple[DirectedGraph, dict[tuple[int,
     for i, row in enumerate(puzzle_input):
         for j, val in enumerate(row):
             if val != ".":
-                for (di, dj) in [(-1, 0), (0, 1), (1, 0), (0, -1)]:
+                for di, dj in [(-1, 0), (0, 1), (1, 0), (0, -1)]:
                     neighbor = (i + di, j + dj)
-                    if neighbor in loc_to_val and loc_to_val[neighbor] != "." and int(loc_to_val[neighbor]) == int(val) + 1:
-                        g.insert_edge((i, j), neighbor)                    
+                    if (
+                        neighbor in loc_to_val
+                        and loc_to_val[neighbor] != "."
+                        and int(loc_to_val[neighbor]) == int(val) + 1
+                    ):
+                        g.insert_edge((i, j), neighbor)
     return g, loc_to_val
 
 

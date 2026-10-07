@@ -61,7 +61,7 @@ def len_shortest_sequence(code: str, num_directional_keypads: int) -> int:
 
 def get_total_complexity(codes: list[tuple[int, str]], num_directional_keypads: int):
     res = 0
-    for (code_num, code_str) in codes:
+    for code_num, code_str in codes:
         res += code_num * len_shortest_sequence(code_str, num_directional_keypads)
     return res
 

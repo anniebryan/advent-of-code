@@ -3,8 +3,9 @@ Advent of Code 2021
 Day 1: Sonar Sweep
 """
 
+
 def parse_input(puzzle_input: list[str]) -> list[int]:
-	return [int(n) for n in puzzle_input]
+    return [int(n) for n in puzzle_input]
 
 
 def solve_part_1(puzzle_input: list[str]):

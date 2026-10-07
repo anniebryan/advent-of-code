@@ -11,7 +11,6 @@ import regex as re
 
 
 class Graph:
-
     def __init__(self):
         self.nodes = set()
         self.left_edges = {}
@@ -50,11 +49,11 @@ def parse_input(puzzle_input: list[str]) -> tuple[list[str], Graph]:
     inst_ls = list(puzzle_input[0])
     graph = Graph()
     for line in puzzle_input[2:]:
-        match = re.match(r'(?P<node>.*) = \((?P<left>.*), (?P<right>.*)\)', line)
+        match = re.match(r"(?P<node>.*) = \((?P<left>.*), (?P<right>.*)\)", line)
         assert match is not None
-        node = match.group('node')
-        left = match.group('left')
-        right = match.group('right')
+        node = match.group("node")
+        left = match.group("left")
+        right = match.group("right")
         graph.add_node(node, left, right)
     return inst_ls, graph
 

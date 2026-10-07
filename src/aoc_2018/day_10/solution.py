@@ -7,7 +7,7 @@ import regex as re
 
 
 def parse_input(puzzle_input: list[str]) -> list[list[int]]:
-    return [[int(x) for x in re.findall(r'-?\d+', i)] for i in puzzle_input]
+    return [[int(x) for x in re.findall(r"-?\d+", i)] for i in puzzle_input]
 
 
 def get_boxes(data):
@@ -18,7 +18,7 @@ def get_boxes(data):
             x, y, vx, vy = row
             newx = x + i * vx
             newy = y + i * vy
-            
+
             minx = min(minx, newx)
             maxx = max(maxx, newx)
             miny = min(miny, newy)
@@ -47,9 +47,9 @@ def solve_part_1(puzzle_input: list[str]):
     i, box = get_smallest_box(boxes)
     maxx, minx, maxy, miny = box
 
-    grid = [[' '] * (maxx - minx + 1) for j in range(miny, maxy + 1)]
-    for (x, y, vx, vy) in data:
-        grid[y - miny + i * vy][x - minx + i * vx] = '#'
+    grid = [[" "] * (maxx - minx + 1) for j in range(miny, maxy + 1)]
+    for x, y, vx, vy in data:
+        grid[y - miny + i * vy][x - minx + i * vx] = "#"
 
     output = ["\n"]
     for row in grid:

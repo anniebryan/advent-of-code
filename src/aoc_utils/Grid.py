@@ -41,7 +41,7 @@ class Grid:
         return (i, j) in self.values
 
     def __iter__(self):
-        for (i, j) in sorted(self.values.keys()):
+        for i, j in sorted(self.values.keys()):
             yield (i, j)
 
     def __repr__(self):
@@ -65,18 +65,17 @@ class Grid:
     def __eq__(self, other) -> bool:
         if not isinstance(other, Grid):
             return False
-        return ((self.width == other.width) and (self.height == other.height) and
-                (self.values == other.values))
+        return (self.width == other.width) and (self.height == other.height) and (self.values == other.values)
 
     def where(self, val: str) -> list[tuple[int, int]]:
         return [(i, j) for (i, j), v in self.values.items() if v == val]
 
     def neighbors(
-            self,
-            point: tuple[int, int],
-            *,
-            allow_wrap_around: bool = False,
-            include_diagonals: bool = False,
+        self,
+        point: tuple[int, int],
+        *,
+        allow_wrap_around: bool = False,
+        include_diagonals: bool = False,
     ) -> Iterable[tuple[int, int]]:
         """
         allow_wrap_around: If True, wraps the point's coordinates around as if the grid extends to infinity.
@@ -86,7 +85,7 @@ class Grid:
         directions = [(1, 0), (-1, 0), (0, 1), (0, -1)]
         if include_diagonals:
             directions += [(1, 1), (-1, 1), (-1, -1), (1, -1)]
-        for (di, dj) in directions:
+        for di, dj in directions:
             (ni, nj) = (i + di, j + dj)
 
             if allow_wrap_around:
@@ -99,11 +98,11 @@ class Grid:
                     yield (ni, nj)
 
     def dijkstra(
-            self,
-            start: tuple[int, int],
-            *,
-            max_path_length: int | None = None,
-            allow_wrap_around: bool = False,
+        self,
+        start: tuple[int, int],
+        *,
+        max_path_length: int | None = None,
+        allow_wrap_around: bool = False,
     ) -> dict[tuple[int, int], int]:
 
         q = [(0, start)]

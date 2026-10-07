@@ -46,7 +46,7 @@ class Monkey:
 def parse_input(puzzle_input: list[str]) -> dict[int, Monkey]:
     monkeys = {i: Monkey(puzzle_input[i * 7 : (i * 7) + 6]) for i in range(len(puzzle_input) // 7)}
     for i in range(0, len(puzzle_input), 7):
-        monkeys[i // 7] = Monkey(puzzle_input[i:i + 6])
+        monkeys[i // 7] = Monkey(puzzle_input[i : i + 6])
     return monkeys
 
 
@@ -56,7 +56,7 @@ def n_rounds(monkeys, n, part_2):
     for _ in range(n):
         for i in sorted(monkeys.keys()):
             monkey = monkeys[i]
-            for (thrown_to, worry_level) in monkey.inspect_all_items(part_2, product):
+            for thrown_to, worry_level in monkey.inspect_all_items(part_2, product):
                 monkeys[thrown_to].append_item(worry_level)
     return monkeys
 

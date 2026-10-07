@@ -8,7 +8,7 @@ from typing import Literal
 
 
 def parse_input(puzzle_input: list[str]) -> tuple[dict[str, int], dict[str, tuple[str, str, str]], bool]:
-    run_part_2 = (puzzle_input[0] == "T")
+    run_part_2 = puzzle_input[0] == "T"
 
     wire_values: dict[str, int] = {}
     gates: dict[str, tuple[str, str, str]] = {}
@@ -42,7 +42,7 @@ def calc_binary(wire_values: dict[str, int], first_ch: str) -> int:
     for wire, val in wire_values.items():
         if wire[0] == first_ch:
             wire_bit = int(wire[1:])
-            res += val * (2 ** wire_bit)
+            res += val * (2**wire_bit)
     return res
 
 
@@ -69,11 +69,11 @@ def get_wires_to_swap(gates: dict[set, tuple[str, str, str]]) -> set[str]:
         if op == "XOR":
             if output[0] not in "xyz" and input_1[0] not in "xyz" and input_2[0] not in "xyz":
                 wires_to_swap.add(output)
-            for (inner_input_1, inner_op, inner_input_2) in gates.values():
+            for inner_input_1, inner_op, inner_input_2 in gates.values():
                 if inner_op == "OR" and (output in {inner_input_1, inner_input_2}):
                     wires_to_swap.add(output)
-        if op == "AND" and  input_1 != "x00" and input_2 != "x00":
-            for (inner_input_1, inner_op, inner_input_2) in gates.values():
+        if op == "AND" and input_1 != "x00" and input_2 != "x00":
+            for inner_input_1, inner_op, inner_input_2 in gates.values():
                 if inner_op != "OR" and (output in {inner_input_1, inner_input_2}):
                     wires_to_swap.add(output)
     return wires_to_swap

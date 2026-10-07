@@ -13,12 +13,12 @@ def hex_to_bin(hex_char):
 
 
 def bit_str(hex_str):
-    return ''.join([hex_to_bin(char) for char in hex_str])
+    return "".join([hex_to_bin(char) for char in hex_str])
 
 
 def get_op(type_id):
     if type_id == 0:  # sum
-        op = lambda x, y : x + y
+        op = lambda x, y: x + y
     elif type_id == 1:  # product
         op = lambda x, y: x * y
     elif type_id == 2:  # minimum
@@ -35,25 +35,25 @@ def get_op(type_id):
 
 
 def decode_literal(version, s):
-    literal_val = ''
+    literal_val = ""
     i = 6
-    while s[i] != '0':  # last bit
-        literal_val += s[i + 1:i + 5]
+    while s[i] != "0":  # last bit
+        literal_val += s[i + 1 : i + 5]
         i += 5
-    literal_val += s[i + 1:i + 5]
-    return version, int(literal_val, 2), s[i + 5:]
+    literal_val += s[i + 1 : i + 5]
+    return version, int(literal_val, 2), s[i + 5 :]
 
 
 def decode_total_length_type(version, s, op):
     total_length = int(s[7:22], 2)
-    remaining = s[22:22 + total_length]
+    remaining = s[22 : 22 + total_length]
     version_sum = version
     accum_val = None
     while remaining:
         version, val, remaining = decode_packet(remaining)
         accum_val = val if accum_val is None else op(accum_val, val)
         version_sum += version
-    return version_sum, accum_val, s[22 + total_length:]
+    return version_sum, accum_val, s[22 + total_length :]
 
 
 def decode_num_subpackets_type(version, s, op):

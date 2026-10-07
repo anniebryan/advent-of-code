@@ -28,7 +28,7 @@ def solve_part_1(puzzle_input: list[str]):
 def solve_part_2(puzzle_input: list[str]):
     boxes = parse_input(puzzle_input)
     for i, box_1 in enumerate(boxes):
-        remaining = puzzle_input[i + 1:]
+        remaining = puzzle_input[i + 1 :]
         for j, box_2 in enumerate(remaining):
             different = 0
             for k in range(len(box_1) - 1):  # all 27 letters
@@ -36,4 +36,4 @@ def solve_part_2(puzzle_input: list[str]):
                     different += 1
                     letter = k
             if different == 1:
-                return box_1[0:letter] + box_1[letter + 1:]
+                return box_1[0:letter] + box_1[letter + 1 :]

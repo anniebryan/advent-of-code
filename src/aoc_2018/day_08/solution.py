@@ -9,7 +9,7 @@ import regex as re
 
 
 def parse_input(puzzle_input: list[str]) -> Generator[int]:
-    return (int(d) for d in re.findall(r'\d+', puzzle_input[0]))
+    return (int(d) for d in re.findall(r"\d+", puzzle_input[0]))
 
 
 def process_data(data):

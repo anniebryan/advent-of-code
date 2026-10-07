@@ -17,12 +17,12 @@ def parse_input(puzzle_input: list[str]) -> list[tuple[int, int, int]]:
 def get_sides(cube):
     x, y, z = cube
     return {
-        ('xy', x - 1, y - 1, z - 1),
-        ('xz', x - 1, y - 1, z - 1),
-        ('yz', x - 1, y - 1, z - 1),
-        ('xy', x - 1, y - 1, z),
-        ('xz', x - 1, y, z - 1),
-        ('yz', x, y - 1, z - 1)
+        ("xy", x - 1, y - 1, z - 1),
+        ("xz", x - 1, y - 1, z - 1),
+        ("yz", x - 1, y - 1, z - 1),
+        ("xy", x - 1, y - 1, z),
+        ("xz", x - 1, y, z - 1),
+        ("yz", x, y - 1, z - 1),
     }
 
 
@@ -74,7 +74,7 @@ def unreachable_air_space(cubes):
             if neighbor in air_space and neighbor not in seen:
                 queue.append(neighbor)
                 seen.add(neighbor)
-    
+
     return [cube for cube in air_space if not air_space[cube]]
 
 

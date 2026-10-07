@@ -9,7 +9,7 @@ import regex as re
 
 
 def parse_input(puzzle_input: list[str]) -> tuple[int, int]:
-    pattern = r'([\d]+) players; last marble is worth ([\d]+) points'
+    pattern = r"([\d]+) players; last marble is worth ([\d]+) points"
     num_players, last_marble = map(lambda x: int(x), re.findall(pattern, puzzle_input[0])[0])
     return num_players, last_marble
 
@@ -19,7 +19,7 @@ def take_turn(current_marble_index, marble_to_place, player, circle, scores):
         scores[player] += marble_to_place
         index_to_remove = (current_marble_index - 7) % len(circle)
         scores[player] += circle[index_to_remove]
-        new_circle = circle[:index_to_remove] + circle[index_to_remove + 1:]
+        new_circle = circle[:index_to_remove] + circle[index_to_remove + 1 :]
         new_current_marble_index = index_to_remove
     else:
         index_to_add = (current_marble_index + 2) % len(circle)

@@ -11,7 +11,7 @@ wins = lambda marked: row(marked) or col(marked)
 
 
 def parse_input(puzzle_input: list[str]) -> list[int]:
-    return [int(n) for n in puzzle_input[0].split(',')]
+    return [int(n) for n in puzzle_input[0].split(",")]
 
 
 def get_input_boards(puzzle_input):
@@ -49,7 +49,7 @@ def solve_part_1(puzzle_input: list[str]):
         if any(has_won):
             winning_board_num = list(filter(lambda tup: tup[1], [(i, board) for i, board in enumerate(has_won)]))[0][0]
             winning_board = {input_boards[winning_board_num][n]: n for n in input_boards[winning_board_num]}
-            all_spaces = {(i,j) for i in range(SIZE) for j in range(SIZE)}
+            all_spaces = {(i, j) for i in range(SIZE) for j in range(SIZE)}
             unmarked = [winning_board[s] for s in all_spaces if s not in marked_spaces[winning_board_num]]
             return sum(unmarked) * num
 
@@ -58,7 +58,7 @@ def solve_part_2(puzzle_input: list[str]):
     input_numbers = parse_input(puzzle_input)
     input_boards = get_input_boards(puzzle_input)
     num_boards = len(input_boards)
-    
+
     marked_spaces = {i: set() for i in range(num_boards)}
     prev_has_won = [wins(marked_spaces[i]) for i in range(num_boards)]
     for num in input_numbers:
@@ -67,9 +67,11 @@ def solve_part_2(puzzle_input: list[str]):
                 marked_spaces[j].add(input_boards[j][num])
         has_won = [wins(marked_spaces[i]) for i in range(num_boards)]
         if all(has_won) and not all(prev_has_won):
-            winning_board_num = list(filter(lambda tup: not tup[1], [(i, board) for i, board in enumerate(prev_has_won)]))[0][0]
+            winning_board_num = list(
+                filter(lambda tup: not tup[1], [(i, board) for i, board in enumerate(prev_has_won)])
+            )[0][0]
             winning_board = {input_boards[winning_board_num][n]: n for n in input_boards[winning_board_num]}
-            all_spaces = {(i,j) for i in range(SIZE) for j in range(SIZE)}
+            all_spaces = {(i, j) for i in range(SIZE) for j in range(SIZE)}
             unmarked = [winning_board[s] for s in all_spaces if s not in marked_spaces[winning_board_num]]
             return sum(unmarked) * num
         else:

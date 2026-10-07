@@ -6,10 +6,10 @@ Day 10: Syntax Scoring
 from collections import deque
 from statistics import median
 
-TABLE = {')': 3, ']': 57, '}': 1197, '>': 25137}
-POINTS = {')': 1, ']': 2, '}': 3, '>': 4}
-OPENING_CHARS = {'(', '[', '{', '<'}
-CLOSING_CHARS = {'(': ')', '[': ']', '{': '}', '<': '>'}
+TABLE = {")": 3, "]": 57, "}": 1197, ">": 25137}
+POINTS = {")": 1, "]": 2, "}": 3, ">": 4}
+OPENING_CHARS = {"(", "[", "{", "<"}
+CLOSING_CHARS = {"(": ")", "[": "]", "{": "}", "<": ">"}
 
 
 def parse_input(puzzle_input: list[str]) -> list[str]:
@@ -36,7 +36,7 @@ def fill_incomplete(line):
             expected = chars.pop()
             if s != expected:
                 return None  # corrupted line
-    completion_string = ''
+    completion_string = ""
     while chars:
         completion_string += chars.pop()
     return completion_string
@@ -60,7 +60,7 @@ def solve_part_1(puzzle_input: list[str]):
 
 
 def solve_part_2(puzzle_input: list[str]):
-    lines = parse_input(puzzle_input)   
+    lines = parse_input(puzzle_input)
     scores = []
     for line in lines:
         if (completion_string := fill_incomplete(line)) is not None:

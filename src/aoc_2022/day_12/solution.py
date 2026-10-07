@@ -3,7 +3,10 @@ Advent of Code 2022
 Day 12: Hill Climbing Algorithm
 """
 
-def parse_input(puzzle_input: list[str]) -> tuple[dict[tuple[int, int], int], tuple[int, int], tuple[int, int], tuple[int, int]]:
+
+def parse_input(
+    puzzle_input: list[str],
+) -> tuple[dict[tuple[int, int], int], tuple[int, int], tuple[int, int], tuple[int, int]]:
     map: dict[tuple[int, int], int] = {}
     map_size: tuple[int, int] = (0, 0)
     start_loc: tuple[int, int] | None = None
@@ -14,10 +17,10 @@ def parse_input(puzzle_input: list[str]) -> tuple[dict[tuple[int, int], int], tu
             map_size = (max(map_size[0], i), max(map_size[1], j))
             if val == "S":
                 start_loc = (i, j)
-                map[(i, j)] = ord('a') - 96
+                map[(i, j)] = ord("a") - 96
             elif val == "E":
                 end_loc = (i, j)
-                map[(i, j)] = ord('z') - 96
+                map[(i, j)] = ord("z") - 96
             else:
                 map[(i, j)] = ord(val) - 96
 

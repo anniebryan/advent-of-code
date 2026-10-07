@@ -45,7 +45,7 @@ def consider_all_sizes(serial_number):
     powers = np.fromfunction(lambda i, j: get_power_level(i, j, serial_number), (300, 300))
     best_size, max_power, best_x, best_y = 0, 0, 0, 0
     for size in range(1, 300):
-        boxes = sum([powers[x:x - size, y:y - size] for x in range(size) for y in range(size)])
+        boxes = sum([powers[x : x - size, y : y - size] for x in range(size) for y in range(size)])
         power = int(boxes.max())
         if power > max_power:
             max_power = power

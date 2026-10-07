@@ -3,6 +3,7 @@ Advent of Code 2020
 Day 25: Combo Breaker
 """
 
+
 def parse_input(puzzle_input: list[str]) -> list[int]:
     return [int(key) for key in puzzle_input]
 

@@ -10,10 +10,10 @@ def parse_input(puzzle_input: list[str]) -> tuple[set[str], list[tuple[list[str]
     food_list = []
 
     for food in puzzle_input:
-        ingredients, allergens = food.split(' (contains ')
+        ingredients, allergens = food.split(" (contains ")
         all_ingredients |= set(ingredients.split())
-        all_allergens |= set(allergens[:-1].split(', '))
-        food_list.append((ingredients.split(), allergens[:-1].split(', ')))
+        all_allergens |= set(allergens[:-1].split(", "))
+        food_list.append((ingredients.split(), allergens[:-1].split(", ")))
 
     allergen_map = {a: all_ingredients for a in all_allergens}
     for ingredients, allergens in food_list:
@@ -32,7 +32,7 @@ def num_occurrences(all_ingredients, food_list, allergen_map):
 def get_assignments(allergen_map):
     assignments = {}
     while len(allergen_map) > 0:
-        allergen = min(allergen_map, key=lambda x:len(allergen_map[x]))
+        allergen = min(allergen_map, key=lambda x: len(allergen_map[x]))
         ingredient = next(iter(allergen_map[allergen]))
         assignments[allergen] = ingredient
         del allergen_map[allergen]
@@ -49,4 +49,4 @@ def solve_part_1(puzzle_input: list[str]):
 def solve_part_2(puzzle_input: list[str]):
     _, _, allergen_map = parse_input(puzzle_input)
     assignments = get_assignments(allergen_map)
-    return ','.join(assignments[a] for a in sorted(assignments))
+    return ",".join(assignments[a] for a in sorted(assignments))

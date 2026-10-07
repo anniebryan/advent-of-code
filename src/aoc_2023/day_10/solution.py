@@ -47,7 +47,7 @@ class PipeGrid:
         else:
             raise ValueError(f"Unexpected value {ch}")
 
-        for (x, y) in neighbors:
+        for x, y in neighbors:
             if self.in_bounds(x, y):
                 self.edges[(i, j)].add((x, y))
 
