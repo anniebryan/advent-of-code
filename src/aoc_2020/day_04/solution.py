@@ -3,7 +3,7 @@ Advent of Code 2020
 Day 4: Passport Processing
 """
 
-def get_all_passports(puzzle_input):
+def parse_input(puzzle_input: list[str]) -> list[list[str]]:
     all_passports = []
     passport = []
     for line in puzzle_input:
@@ -90,9 +90,8 @@ def valid_values(passport):
     return True
 
 
-def count_valid_passports(puzzle_input, constraints):
+def count_valid_passports(passports, constraints):
     valid_passports = 0
-    passports = get_all_passports(puzzle_input)
     for passport in passports:
         if contains_all_required_fields(passport):
             if (not constraints) or (constraints and valid_values(passport)):
@@ -101,8 +100,10 @@ def count_valid_passports(puzzle_input, constraints):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    return count_valid_passports(puzzle_input, False)
+    passports = parse_input(puzzle_input)
+    return count_valid_passports(passports, False)
 
 
 def solve_part_2(puzzle_input: list[str]):
-    return count_valid_passports(puzzle_input, True)
+    passports = parse_input(puzzle_input)
+    return count_valid_passports(passports, True)

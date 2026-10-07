@@ -8,7 +8,7 @@ import re
 from aoc_utils import Cube, Grid
 
 
-def parse_input(puzzle_input: list[str]):
+def parse_input(puzzle_input: list[str]) -> tuple[Grid, list[int | str]]:
     grid = Grid()
     for i, line in enumerate(puzzle_input):
         if line == "":

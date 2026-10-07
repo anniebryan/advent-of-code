@@ -13,7 +13,7 @@ MOVE_TO_DIR = {
 }
 
 
-def parse_input(puzzle_input: list[str], part_2: bool):
+def parse_input(puzzle_input: list[str], part_2: bool) -> tuple[Grid, str]:
     empty_line_ix = [ix for ix, row in enumerate(puzzle_input) if row == ""][0]
     grid_rows = puzzle_input[:empty_line_ix]
     if part_2:

@@ -3,7 +3,7 @@ Advent of Code 2024
 Day 6: Guard Gallivant
 """
 
-def parse_input(puzzle_input: list[str]):
+def parse_input(puzzle_input: list[str]) -> tuple[set[tuple[int, int]], tuple[int, int], tuple[int, int]]:
     obstacle_locations = set()
     guard_loc = None
     for i, row in enumerate(puzzle_input):
@@ -12,6 +12,7 @@ def parse_input(puzzle_input: list[str]):
                 obstacle_locations.add((i, j))
             elif val == "^":
                 guard_loc = (i, j)
+    assert guard_loc is not None
     puzzle_size = (len(puzzle_input), len(puzzle_input[0]))
     return obstacle_locations, guard_loc, puzzle_size
 

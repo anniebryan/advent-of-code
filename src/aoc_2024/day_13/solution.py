@@ -3,6 +3,8 @@ Advent of Code 2024
 Day 13: Claw Contraption
 """
 
+from typing import Generator
+
 import regex as re
 
 COST = {"A": 3, "B": 1}
@@ -10,11 +12,14 @@ MAX_PRESSES = 100
 PRIZE_OFFSET = 10000000000000
 
 
-def parse_input(puzzle_input: list[str]):
+def parse_input(puzzle_input: list[str]) -> Generator[tuple[tuple[int, int], tuple[int, int], tuple[int, int]]]:
     for i in range(0, len(puzzle_input), 4):
         a_match = re.match(r"X\+(?P<x>\d+), Y\+(?P<y>\d+)", puzzle_input[i].split(": ")[1])
+        assert a_match is not None
         b_match = re.match(r"X\+(?P<x>\d+), Y\+(?P<y>\d+)", puzzle_input[i + 1].split(": ")[1])
+        assert b_match is not None
         prize_match = re.match(r"X=(?P<x>\d+), Y=(?P<y>\d+)", puzzle_input[i + 2].split(": ")[1])
+        assert prize_match is not None
 
         a = (int(a_match.group('x')), int(a_match.group('y')))
         b = (int(b_match.group('x')), int(b_match.group('y')))

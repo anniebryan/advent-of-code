@@ -6,7 +6,7 @@ Day 21: Step Counter
 from aoc_utils import Grid
 
 
-def parse_input(puzzle_input: list[str]):
+def parse_input(puzzle_input: list[str]) -> Grid:
     return Grid.from_puzzle_input(puzzle_input)
 
 

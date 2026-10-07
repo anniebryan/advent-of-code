@@ -3,6 +3,10 @@ Advent of Code 2020
 Day 18: Operation Order
 """
 
+def parse_input(puzzle_input: list[str]) -> list[str]:
+    return puzzle_input
+
+
 def process_parens(exp, i, add_first):
     num_parens, j = 1, i
 
@@ -42,15 +46,14 @@ def evaluate_expression(exp, add_first):
         return evaluate_expression(' '.join([str(first_val + second_val), rest]), add_first)
     if op == '*':
         return evaluate_expression(' '.join([str(first_val * second_val), rest]), add_first)
-
-
-def sum_all(puzzle_input, add_first):
-    return sum([int(evaluate_expression(line, add_first)) for line in puzzle_input])
+    raise ValueError(f"Invalid operator: {op}")
 
 
 def solve_part_1(puzzle_input: list[str]):
-    return sum_all(puzzle_input, False)
+    exps = parse_input(puzzle_input)
+    return sum(int(evaluate_expression(exp, False)) for exp in exps)
 
 
 def solve_part_2(puzzle_input: list[str]):
-    return sum_all(puzzle_input, True)
+    exps = parse_input(puzzle_input)
+    return sum(int(evaluate_expression(exp, True)) for exp in exps)

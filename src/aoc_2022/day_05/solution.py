@@ -8,7 +8,7 @@ from collections import defaultdict
 import regex as re
 
 
-def get_crates_and_instructions(puzzle_input):
+def parse_input(puzzle_input: list[str]) -> tuple[dict[int, list[str]], list[tuple[int, int, int]]]:
     crates = defaultdict(list)
     instructions = []
     is_instruction = False
@@ -36,8 +36,7 @@ def execute_instruction(instruction, crates, part_2):
     return crates
 
 
-def execute_instructions(puzzle_input, part_2):
-    crates, instructions = get_crates_and_instructions(puzzle_input)
+def execute_instructions(crates, instructions, part_2):
     for instruction in instructions:
         crates = execute_instruction(instruction, crates, part_2)
     return crates
@@ -49,10 +48,12 @@ def topmost_crates(crates):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    crates = execute_instructions(puzzle_input, False)
+    crates, instructions = parse_input(puzzle_input)
+    crates = execute_instructions(crates, instructions, False)
     return topmost_crates(crates)
 
 
 def solve_part_2(puzzle_input: list[str]):
-    crates = execute_instructions(puzzle_input, True)
+    crates, instructions = parse_input(puzzle_input)
+    crates = execute_instructions(crates, instructions, True)
     return topmost_crates(crates)

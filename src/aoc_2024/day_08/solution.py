@@ -6,7 +6,7 @@ Day 8: Resonant Collinearity
 from collections import defaultdict
 
 
-def parse_input(puzzle_input: list[str]):
+def parse_input(puzzle_input: list[str]) -> tuple[dict[str, set[tuple[int, int]]], tuple[int, int]]:
     antenna_locs = defaultdict(set)
     for i, row in enumerate(puzzle_input):
         for j, val in enumerate(row):

@@ -9,6 +9,12 @@ from typing import Iterable
 from aoc_utils import Grid
 
 
+def parse_input(puzzle_input: list[str]) -> tuple[bool, Grid]:
+    verbose = (puzzle_input[0] == "T")
+    g = Grid.from_puzzle_input(puzzle_input[1:])
+    return verbose, g
+
+
 def neighbors(g: Grid, loc: tuple[int, int]) -> Iterable[tuple[int, int]]:
     i, j = loc
     for ni, nj in [(i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)]:
@@ -64,9 +70,7 @@ def display_res(time_saved_dict: dict[int, int]) -> None:
                 print(f"There is one cheat that saves {t} picoseconds.")
 
 
-def num_cheats(puzzle_input: list[str], max_cheat_len: int, picoseconds_saved: int) -> int:
-    verbose = (puzzle_input[0] == "T")
-    g = Grid.from_puzzle_input(puzzle_input[1:])
+def num_cheats(verbose: bool, g: Grid, max_cheat_len: int, picoseconds_saved: int) -> int:
     time_saved_dict = get_times_saved(g, max_cheat_len)
 
     if verbose:
@@ -76,8 +80,10 @@ def num_cheats(puzzle_input: list[str], max_cheat_len: int, picoseconds_saved: i
 
 
 def solve_part_1(puzzle_input: list[str]):
-    return num_cheats(puzzle_input, 2, 100)
+    verbose, g = parse_input(puzzle_input)
+    return num_cheats(verbose, g, 2, 100)
 
 
 def solve_part_2(puzzle_input: list[str]):
-    return num_cheats(puzzle_input, 20, 100)
+    verbose, g = parse_input(puzzle_input)
+    return num_cheats(verbose, g, 20, 100)

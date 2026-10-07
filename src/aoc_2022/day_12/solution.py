@@ -3,11 +3,12 @@ Advent of Code 2022
 Day 12: Hill Climbing Algorithm
 """
 
-def create_map(puzzle_input):
-    map = {}
-    map_size = (0, 0)
-    start_loc = None
-    end_loc = None
+def parse_input(puzzle_input: list[str]) -> tuple[dict[tuple[int, int], int], tuple[int, int], tuple[int, int], tuple[int, int]]:
+    map: dict[tuple[int, int], int] = {}
+    map_size: tuple[int, int] = (0, 0)
+    start_loc: tuple[int, int] | None = None
+    end_loc: tuple[int, int] | None = None
+
     for i, row in enumerate(puzzle_input):
         for j, val in enumerate(row):
             map_size = (max(map_size[0], i), max(map_size[1], j))
@@ -19,6 +20,10 @@ def create_map(puzzle_input):
                 map[(i, j)] = ord('z') - 96
             else:
                 map[(i, j)] = ord(val) - 96
+
+    assert start_loc is not None
+    assert end_loc is not None
+
     return (map, map_size, start_loc, end_loc)
 
 
@@ -61,7 +66,7 @@ def min_distances(map, map_size, start_locs, end_loc):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    map, map_size, start_loc, end_loc = create_map(puzzle_input)
+    map, map_size, start_loc, end_loc = parse_input(puzzle_input)
     dist = bfs(map, map_size, start_loc, end_loc)
     if dist is not None:
         return dist[end_loc]
@@ -69,7 +74,7 @@ def solve_part_1(puzzle_input: list[str]):
 
 
 def solve_part_2(puzzle_input: list[str]):
-    map, map_size, _, end_loc = create_map(puzzle_input)
+    map, map_size, _, end_loc = parse_input(puzzle_input)
     d = {}
     for start_loc in map:
         if map[start_loc] == 1:  # valid start location

@@ -26,7 +26,7 @@ def get_calibration_value(line: str, part_2: bool) -> int:
     return int(f"{first_digit}{last_digit}")
 
 
-def get_all_calibration_values(puzzle_input: list[str], part_2: bool) -> list[int]:
+def parse_input(puzzle_input: list[str], part_2: bool) -> list[int]:
     calibration_values = []
     for line in puzzle_input:
         calibration_values.append(get_calibration_value(line, part_2))
@@ -34,12 +34,10 @@ def get_all_calibration_values(puzzle_input: list[str], part_2: bool) -> list[in
 
 
 def solve_part_1(puzzle_input: list[str]) -> int:
-    if puzzle_input[0] == "part 2 only":
-        return "Not supported"
-    return sum(get_all_calibration_values(puzzle_input[1:], False))
+    calibration_values = parse_input(puzzle_input, False)
+    return sum(calibration_values)
 
 
 def solve_part_2(puzzle_input: list[str]) -> int:
-    if puzzle_input[0] == "part 1 only":
-        return "Not supported"
-    return sum(get_all_calibration_values(puzzle_input[1:], True))
+    calibration_values = parse_input(puzzle_input, True)
+    return sum(calibration_values)

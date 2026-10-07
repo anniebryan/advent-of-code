@@ -3,6 +3,11 @@ Advent of Code 2022
 Day 3: Rucksack Reorganization
 """
 
+
+def parse_input(puzzle_input: list[str]) -> list[str]:
+    return puzzle_input
+
+
 def letter_in_common(row):
     n = len(row) // 2
     left = set()
@@ -29,16 +34,18 @@ def priority(ch):
 
 
 def solve_part_1(puzzle_input: list[str]):
+    rows = parse_input(puzzle_input)
     tot = 0
-    for row in puzzle_input:
+    for row in rows:
         ch = letter_in_common(row)
         tot += priority(ch)
     return tot
 
 
 def solve_part_2(puzzle_input: list[str]):
+    rows = parse_input(puzzle_input)
     tot = 0
-    for i in range(0, len(puzzle_input), 3):
-        ch = letter_in_common_3(*puzzle_input[i:i + 3])
+    for i in range(0, len(rows), 3):
+        ch = letter_in_common_3(*rows[i:i + 3])
         tot += priority(ch)
     return tot

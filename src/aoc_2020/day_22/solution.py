@@ -6,7 +6,7 @@ Day 22: Crab Combat
 from collections import deque
 
 
-def get_initial_decks(puzzle_input):
+def parse_input(puzzle_input: list[str]) -> tuple[deque[int], deque[int]]:
     p1, p2 = deque(), deque()
     current_player = None
     for row in puzzle_input:
@@ -92,10 +92,10 @@ def play_recursive_game(p1, p2):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    p1, p2 = get_initial_decks(puzzle_input)
+    p1, p2 = parse_input(puzzle_input)
     return max(play_game(p1, p2))
 
 
 def solve_part_2(puzzle_input: list[str]):
-    p1, p2 = get_initial_decks(puzzle_input)
+    p1, p2 = parse_input(puzzle_input)
     return max(play_recursive_game(p1, p2))

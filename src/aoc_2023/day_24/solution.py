@@ -8,7 +8,7 @@ import re
 import numpy as np
 
 
-def parse_input(puzzle_input: list[str]):
+def parse_input(puzzle_input: list[str]) -> tuple[int, int, list[tuple[int, int, int, int, int, int]]]:
     match = re.match(r"test area: (?P<min_area>\d+)\-(?P<max_area>\d+)", puzzle_input[0])
     assert match is not None
     min_bounds = int(match.group("min_area"))

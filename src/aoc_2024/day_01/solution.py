@@ -8,7 +8,7 @@ from collections import Counter
 import regex as re
 
 
-def parse_input(puzzle_input):
+def parse_input(puzzle_input: list[str]) -> tuple[list[int], list[int]]:
     left_list, right_list = [], []
     for line in puzzle_input:
         nums = re.findall(r'\d+', line)

@@ -7,14 +7,16 @@ from collections import defaultdict
 from typing import Iterable
 
 
-def parse_input(puzzle_input: list[str]):
+def parse_input(puzzle_input: list[str]) -> tuple[list[dict], list[dict]]:
     i = 1
+    all_rows, all_cols = [], []
     rows = {}
     cols = defaultdict(list)
     for row in puzzle_input:
         if row == "":
             cols = {i: "".join(col) for i, col in cols.items()}
-            yield rows, cols
+            all_rows.append(rows)
+            all_cols.append(cols)
             i = 1
             rows = {}
             cols = defaultdict(list)
@@ -24,10 +26,13 @@ def parse_input(puzzle_input: list[str]):
             cols[j + 1].append(val)
         i += 1
     cols = {i: "".join(col) for i, col in cols.items()}
-    yield rows, cols
+    all_rows.append(rows)
+    all_cols.append(cols)
+
+    return all_rows, all_cols
 
 
-def lines_different(d: dict[int, str], indices_equal: dict[tuple[int, int]: bool], mirror: int) -> int:
+def lines_different(d: dict[int, str], indices_equal: dict[tuple[int, int], bool], mirror: int) -> set[tuple[int, int]]:
     lines = set()
     i = mirror
     j = mirror + 1
@@ -52,7 +57,7 @@ def get_mirror(d: dict[int, str]) -> int:
     for mirror in range(1, len(d)):
         if len(lines_different(d, indices_equal, mirror)) == 0:
             return mirror
-    return None
+    raise ValueError
 
 
 def get_new_mirror(d: dict[int, str]) -> int:
@@ -63,7 +68,7 @@ def get_new_mirror(d: dict[int, str]) -> int:
             a, b = min(l)
             if num_chars_different(d[a], d[b]) == 1:
                 return mirror
-    return None
+    raise ValueError
 
 
 def calc_total(mirrors: Iterable) -> int:

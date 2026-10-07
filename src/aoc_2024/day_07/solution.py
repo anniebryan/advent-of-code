@@ -3,7 +3,7 @@ Advent of Code 2024
 Day 7: Bridge Repair
 """
 
-def parse_input(puzzle_input: list[str]):
+def parse_input(puzzle_input: list[str]) -> list[tuple[int, tuple[int, ...]]]:
     equations = []
     for line in puzzle_input:
         value, nums = line.split(": ")

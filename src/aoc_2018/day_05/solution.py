@@ -7,6 +7,10 @@ import string
 from functools import reduce
 
 
+def parse_input(puzzle_input: list[str]) -> str:
+    return puzzle_input[0]
+
+
 def destroy(p, c):
     # p: previous
     # c: current
@@ -23,13 +27,13 @@ def destroy(p, c):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    s = puzzle_input[0]
+    s = parse_input(puzzle_input)
     s2 = reduce(destroy, s)
     return len(s2)
 
 
 def solve_part_2(puzzle_input: list[str]):
-    s = puzzle_input[0]
+    s = parse_input(puzzle_input)
     lengths = {}
     for letter in string.ascii_lowercase:
         s_ = s[:]  # copies to avoid mutating

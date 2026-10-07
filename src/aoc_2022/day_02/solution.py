@@ -3,8 +3,16 @@ Advent of Code 2022
 Day 2: Rock Paper Scissors
 """
 
-def get_score(row, part_1):
-    opp, me = row.split(" ")
+
+def parse_input(puzzle_input: list[str]) -> list[tuple[str, str]]:
+    rows = []
+    for row in puzzle_input:
+        opp, me = row.split(" ")
+        rows.append((opp, me))
+    return rows
+
+
+def get_score(opp, me, part_1):
     opp_move = {"A": 0, "B": 1, "C": 2}[opp]
 
     if part_1:
@@ -18,8 +26,10 @@ def get_score(row, part_1):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    return sum([get_score(row, True) for row in puzzle_input])
+    rows = parse_input(puzzle_input)
+    return sum([get_score(opp, me, True) for opp, me in rows])
 
 
 def solve_part_2(puzzle_input: list[str]):
-    return sum([get_score(row, False) for row in puzzle_input])
+    rows = parse_input(puzzle_input)
+    return sum([get_score(opp, me, False) for opp, me in rows])

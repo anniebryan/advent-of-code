@@ -6,7 +6,7 @@ Day 5: Cafeteria
 from aoc_utils import IntRangeSet
 
 
-def parse_input(puzzle_input: list[str]):
+def parse_input(puzzle_input: list[str]) -> tuple[IntRangeSet, list[int]]:
     fresh_ingredients = IntRangeSet()
     ingredient_ids = []
 

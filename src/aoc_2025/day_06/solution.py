@@ -7,7 +7,7 @@ from collections import defaultdict
 from math import prod
 
 
-def parse_input(puzzle_input: list[str], part_2: bool):
+def parse_input(puzzle_input: list[str], part_2: bool) -> dict[int, list[int | str]]:
     problems = defaultdict(list)
     if part_2:
         problem_num = 0

@@ -29,7 +29,7 @@ NUMS = {
 }
 
 
-def get_lines(puzzle_input):
+def parse_input(puzzle_input: list[str]) -> list[list[list[str]]]:
     return [[[val.strip() for val in x.split(' ')] for x in line.split(' | ')] for line in puzzle_input]
 
 
@@ -71,10 +71,10 @@ def get_output_number(line):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    lines = get_lines(puzzle_input)
+    lines = parse_input(puzzle_input)
     return sum([sum([1 * (len(item) in {2, 3, 4, 7}) for item in line[1]]) for line in lines])
 
 
 def solve_part_2(puzzle_input: list[str]):
-    lines = get_lines(puzzle_input)
+    lines = parse_input(puzzle_input)
     return sum(list(map(get_output_number, lines)))

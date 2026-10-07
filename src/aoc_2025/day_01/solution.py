@@ -6,7 +6,7 @@ Day 1: Secret Entrance
 import re
 
 
-def parse_input(puzzle_input: list[str]):
+def parse_input(puzzle_input: list[str]) -> list[tuple[str, int]]:
     directions = []
     for line in puzzle_input:
         match = re.match(r"(?P<dir>[LR])(?P<num>\d+)", line)

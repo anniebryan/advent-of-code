@@ -11,6 +11,14 @@ NUMERIC_KEYPAD = Grid.from_puzzle_input(["789", "456", "123", ".0A"])
 DIRECTIONAL_KEYPAD = Grid.from_puzzle_input([".^A", "<v>"])
 
 
+def parse_input(puzzle_input: list[str]) -> list[tuple[int, str]]:
+    codes = []
+    for code_str in puzzle_input:
+        code_num = int("".join([ch for ch in code_str if ch != "A"]))
+        codes.append((code_num, code_str))
+    return codes
+
+
 def shortest_path(start_key: str, dest_key: str, keypad: Grid) -> str:
     (start_i, start_j) = keypad.where(start_key)[0]
     (dest_i, dest_j) = keypad.where(dest_key)[0]
@@ -51,17 +59,18 @@ def len_shortest_sequence(code: str, num_directional_keypads: int) -> int:
     return sum(next_pairs.values())
 
 
-def get_total_complexity(puzzle_input: list[str], num_directional_keypads: int):
+def get_total_complexity(codes: list[tuple[int, str]], num_directional_keypads: int):
     res = 0
-    for code in puzzle_input:
-        numeric_value = int("".join([ch for ch in code if ch != "A"]))
-        res += numeric_value * len_shortest_sequence(code, num_directional_keypads)
+    for (code_num, code_str) in codes:
+        res += code_num * len_shortest_sequence(code_str, num_directional_keypads)
     return res
 
 
 def solve_part_1(puzzle_input: list[str]):
-    return get_total_complexity(puzzle_input, 2)
+    codes = parse_input(puzzle_input)
+    return get_total_complexity(codes, 2)
 
 
 def solve_part_2(puzzle_input: list[str]):
-    return get_total_complexity(puzzle_input, 25)
+    codes = parse_input(puzzle_input)
+    return get_total_complexity(codes, 25)

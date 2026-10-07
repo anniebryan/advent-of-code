@@ -4,7 +4,7 @@ Day 2: Gift Shop
 """
 
 
-def parse_input(puzzle_input: list[str]):
+def parse_input(puzzle_input: list[str]) -> list[list[int]]:
     line = puzzle_input[0]
     ranges = [[int(x) for x in r.split("-")] for r in line.split(",")]
     return ranges

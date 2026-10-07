@@ -6,14 +6,13 @@ Day 14: Extended Polymerization
 from collections import defaultdict, deque
 
 
-def get_template(puzzle_input):
+def parse_input(puzzle_input: list[str]) -> tuple[str, list[tuple[str, str]]]:
     template = puzzle_input[0].strip()
-    return template
-
-
-def get_rules(puzzle_input):
-    rules = [tuple(rule.strip().split(' -> ')) for rule in puzzle_input[2:]]
-    return rules
+    rules = []
+    for line in puzzle_input[2:]:
+        pair, char = line.strip().split(' -> ')
+        rules.append((pair, char))
+    return template, rules
 
 
 def execute_rules(rules, text):
@@ -60,8 +59,7 @@ def difference(text):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    template = get_template(puzzle_input)
-    rules = get_rules(puzzle_input)
+    template, rules = parse_input(puzzle_input)
     text = deque()
     for s in template:
         text.append((s, True))
@@ -71,8 +69,7 @@ def solve_part_1(puzzle_input: list[str]):
 
 # TODO speedup
 def solve_part_2(puzzle_input: list[str]):
-    template = get_template(puzzle_input)
-    rules = get_rules(puzzle_input)
+    template, rules = parse_input(puzzle_input)
     text = deque()
     for s in template:
         text.append((s, True))

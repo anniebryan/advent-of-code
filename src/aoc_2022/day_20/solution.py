@@ -61,15 +61,15 @@ class LinkedList:
         return node.val
 
 
-def parse(puzzle_input, decryption_key):
+def parse_input(puzzle_input: list[str], part_2: bool) -> LinkedList:
+    decryption_key = 811589153 if part_2 else 1
     ls = LinkedList(decryption_key)
     for row in puzzle_input:
         ls.add_node(int(row))
     return ls
 
 
-def solve(puzzle_input, decryption_key, num_times):
-    ls = parse(puzzle_input, decryption_key)
+def solve(ls, num_times):
     nodes = ls.nodes
     for _ in range(num_times):
         for node in nodes:
@@ -78,8 +78,10 @@ def solve(puzzle_input, decryption_key, num_times):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    return solve(puzzle_input, 1, 1)
+    ls = parse_input(puzzle_input, False)
+    return solve(ls, 1)
 
 
 def solve_part_2(puzzle_input: list[str]):
-    return solve(puzzle_input, 811589153, 10)
+    ls = parse_input(puzzle_input, True)
+    return solve(ls, 10)

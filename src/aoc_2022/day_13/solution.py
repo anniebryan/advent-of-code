@@ -7,6 +7,14 @@ import ast
 from functools import cmp_to_key
 
 
+def parse_input(puzzle_input: list[str]) -> list[list[int | list]]:
+    parsed_lines = []
+    for line in puzzle_input:
+        if len(line) > 0:
+            parsed_lines.append(ast.literal_eval(line))
+    return parsed_lines
+
+
 def compare_pair(left, right):
     """
     puzzle_inputs:
@@ -44,7 +52,8 @@ def compare_pair(left, right):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    pairs = [(ast.literal_eval(puzzle_input[i]), ast.literal_eval(puzzle_input[i + 1])) for i in range(0, len(puzzle_input), 3)]
+    parsed_lines = parse_input(puzzle_input)
+    pairs = [(parsed_lines[i], parsed_lines[i + 1]) for i in range(0, len(parsed_lines), 2)]
     in_order_idx_sum = 0
     for i, pair in enumerate(pairs):
         left, right = pair
@@ -54,7 +63,8 @@ def solve_part_1(puzzle_input: list[str]):
 
 
 def solve_part_2(puzzle_input: list[str]):
-    packets = [ast.literal_eval(line) for line in puzzle_input if len(line) > 0]
+    parsed_lines = parse_input(puzzle_input)
+    packets = parsed_lines
     divider_packets = ([[2]], [[6]])
     for packet in divider_packets:
         packets.append(packet)

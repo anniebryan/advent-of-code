@@ -9,13 +9,14 @@ from math import prod
 import regex as re
 
 
-def parse_input(puzzle_input: list[str]):
+def parse_input(puzzle_input: list[str]) -> tuple[set[tuple[tuple[int, int], tuple[int, int]]], int, int, bool]:
     width = int(re.match(r"width=(?P<width>\d+)", puzzle_input[0]).group('width'))
     height = int(re.match(r"height=(?P<height>\d+)", puzzle_input[1]).group('height'))
     run_part_2 = puzzle_input[2] == "True"
     robots = set()
     for line in puzzle_input[3:]:
         match = re.match(r"p=(?P<px>-?\d+),(?P<py>-?\d+) v=(?P<vx>-?\d+),(?P<vy>-?\d+)", line)
+        assert match is not None
         pos = (int(match.group("px")), int(match.group("py")))
         vel = (int(match.group("vx")), int(match.group("vy")))
         robots.add((pos, vel))

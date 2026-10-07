@@ -6,7 +6,7 @@ Day 17: Chronospatial Computer
 import regex as re
 
 
-def parse_input(puzzle_input: list[str]):
+def parse_input(puzzle_input: list[str]) -> tuple[bool, int, int, int, list[int]]:
     run_part_2 = puzzle_input[0] == "T"
     reg_a = int(re.match(r"Register A: (?P<a>\d+)", puzzle_input[1]).group('a'))
     reg_b = int(re.match(r"Register B: (?P<b>\d+)", puzzle_input[2]).group('b'))

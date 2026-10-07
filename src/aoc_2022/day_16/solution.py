@@ -18,8 +18,8 @@ class Valve:
         return f"Valve({self.name}, {self.flow_rate}, {self.tunnels})"
 
 
-def parse_puzzle_input(puzzle_input):
-    valves = {}
+def parse_input(puzzle_input: list[str]) -> dict[str, Valve]:
+    valves: dict[str, Valve] = {}
     for row in puzzle_input:
         values = re.match(r"Valve (.*) has flow rate=(\d+); tunnels? leads? to valves? (.*)", row).groups()
         name = values[0]
@@ -72,7 +72,7 @@ def get_max_pressure(valves, dist, unvisited, start_valve, time_remaining, memo)
     
 
 def solve_part_1(puzzle_input: list[str]):
-    valves = parse_puzzle_input(puzzle_input)
+    valves = parse_input(puzzle_input)
     dist = get_dist_graph(valves)
     unvisited = {v for v in valves if valves[v].flow_rate != 0}
     best_path, max_pressure = get_max_pressure(valves, dist, unvisited, "AA", 30, {})
@@ -81,7 +81,7 @@ def solve_part_1(puzzle_input: list[str]):
 
 # TODO speedup
 def solve_part_2(puzzle_input: list[str]):
-    valves = parse_puzzle_input(puzzle_input)
+    valves = parse_input(puzzle_input)
     dist = get_dist_graph(valves)
     unvisited = {v for v in valves if valves[v].flow_rate != 0}
 

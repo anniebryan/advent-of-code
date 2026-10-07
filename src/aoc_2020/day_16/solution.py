@@ -6,7 +6,7 @@ Day 16: Ticket Translation
 from math import prod
 
 
-def process_input(puzzle_input):
+def parse_input(puzzle_input: list[str]) -> tuple[dict[str, set[int]], list[int], list[list[int]]]:
     i = puzzle_input.index("")
     fields = process_fields(puzzle_input[:i])
     tickets = puzzle_input[i + 1:]
@@ -39,8 +39,7 @@ def all_valid(ticket, all_values):
     return True
 
 
-def get_invalid_values(puzzle_input):
-    fields, _, nearby_tickets = process_input(puzzle_input)
+def get_invalid_values(fields, nearby_tickets):
     all_values = {n for s in fields.values() for n in s}
     for ticket in nearby_tickets:
         for val in ticket:
@@ -48,14 +47,13 @@ def get_invalid_values(puzzle_input):
                 yield val
 
 
-def get_valid_tickets(puzzle_input):
-    fields, _, nearby_tickets = process_input(puzzle_input)
+def get_valid_tickets(fields, nearby_tickets):
     all_values = {n for s in fields.values() for n in s}
     return fields, [ticket for ticket in nearby_tickets if all_valid(ticket, all_values)]
 
 
-def get_potential_order(puzzle_input):
-    fields, valid_tickets = get_valid_tickets(puzzle_input)
+def get_potential_order(fields, nearby_tickets):
+    fields, valid_tickets = get_valid_tickets(fields, nearby_tickets)
     field_names = set(fields.keys())
     potential_orders = {i: field_names for i in range(len(valid_tickets[0]))}
     for ticket in valid_tickets:
@@ -64,9 +62,9 @@ def get_potential_order(puzzle_input):
     return potential_orders
 
 
-def get_field_order(puzzle_input):
+def get_field_order(fields, nearby_tickets):
     final_order = {}
-    potential_orders = get_potential_order(puzzle_input)
+    potential_orders = get_potential_order(fields, nearby_tickets)
     while potential_orders:
         removed_i = set()
         fields_to_remove = set()
@@ -84,9 +82,8 @@ def get_field_order(puzzle_input):
     return final_order
 
 
-def get_values_starting_with(puzzle_input, word):
-    final_order = get_field_order(puzzle_input)
-    fields, my_ticket, _ = process_input(puzzle_input)
+def get_values_starting_with(fields, my_ticket, nearby_tickets, word):
+    final_order = get_field_order(fields, nearby_tickets)
     field_names = fields.keys()
     n = len(word)
     field_names_starting = {name for name in field_names if name[:n] == word}
@@ -96,8 +93,10 @@ def get_values_starting_with(puzzle_input, word):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    return sum(get_invalid_values(puzzle_input))
+    fields, _, nearby_tickets = parse_input(puzzle_input)
+    return sum(get_invalid_values(fields, nearby_tickets))
 
 
 def solve_part_2(puzzle_input: list[str]):
-    return prod(get_values_starting_with(puzzle_input, 'departure'))
+    fields, my_ticket, nearby_tickets = parse_input(puzzle_input)
+    return prod(get_values_starting_with(fields, my_ticket, nearby_tickets, 'departure'))

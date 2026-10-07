@@ -23,7 +23,7 @@ def fill_region(g: Grid, i: int, j: int) -> set[tuple[int, int]]:
     return region
 
 
-def get_all_regions(puzzle_input: list[str]) -> Iterator[tuple[int, int]]:
+def get_all_regions(puzzle_input: list[str]) -> Iterator[set[tuple[int, int]]]:
     g = Grid.from_puzzle_input(puzzle_input)
     all_seen = set()
     for (i, j) in g:

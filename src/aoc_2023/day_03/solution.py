@@ -8,22 +8,10 @@ from math import prod
 ADJACENT_OFFSETS = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]
 
 
-def get_symbol_locations(puzzle_input: list[str], gear_symbol: str = None) -> set[tuple[int, int]]:
-    def include(char: str) -> bool:
-        if gear_symbol is None:
-            return char != "." and not char.isdigit()
-        else:
-            return char == gear_symbol
-
-    all_symbol_locations = set()
-    for i, row in enumerate(puzzle_input):
-        for j, char in enumerate(row):
-            if include(char):
-                all_symbol_locations.add((i, j))
-    return all_symbol_locations
-
-
-def get_number_map(puzzle_input: list[str]) -> tuple[dict[tuple[int, int], int], dict[int, int]]:
+def parse_input(
+        puzzle_input: list[str],
+        part_2: bool,
+) -> tuple[dict[tuple[int, int], int], dict[int, int], set[tuple[int, int]]]:
     num_id = 0
     loc_to_num_id_map = {}
     num_id_map = {}
@@ -41,7 +29,20 @@ def get_number_map(puzzle_input: list[str]) -> tuple[dict[tuple[int, int], int],
                     loc_to_num_id_map[(i, l)] = num_id
                 num_id += 1
             j += k
-    return loc_to_num_id_map, num_id_map
+
+    def include(char: str) -> bool:
+        if part_2:
+            return char == "*"
+        else:
+            return char != "." and not char.isdigit()
+
+    all_symbol_locations = set()
+    for i, row in enumerate(puzzle_input):
+        for j, char in enumerate(row):
+            if include(char):
+                all_symbol_locations.add((i, j))
+
+    return loc_to_num_id_map, num_id_map, all_symbol_locations
 
 
 def get_adjacent_locs(loc: tuple[int, int]) -> set[tuple[int, int]]:
@@ -65,10 +66,10 @@ def get_adjacent_numbers(adjacent_num_ids: set[int], num_id_map: dict[int, int])
 
 
 def solve_part_1(puzzle_input: list[str]) -> int:
-    loc_to_num_id_map, num_id_map = get_number_map(puzzle_input)
+    loc_to_num_id_map, num_id_map, symbol_locations = parse_input(puzzle_input, False)
 
     all_adjacent_num_ids = set()
-    for loc in get_symbol_locations(puzzle_input):
+    for loc in symbol_locations:
         all_adjacent_num_ids |= get_adjacent_num_ids(loc_to_num_id_map, loc)
 
     adjacent_numbers = get_adjacent_numbers(all_adjacent_num_ids, num_id_map)
@@ -76,10 +77,10 @@ def solve_part_1(puzzle_input: list[str]) -> int:
             
 
 def solve_part_2(puzzle_input: list[str]) -> int:
-    loc_to_num_id_map, num_id_map = get_number_map(puzzle_input)
+    loc_to_num_id_map, num_id_map, symbol_locations = parse_input(puzzle_input, True)
 
     all_gear_ratios = []
-    for gear_symbol_loc in get_symbol_locations(puzzle_input, "*"):
+    for gear_symbol_loc in symbol_locations:
         adjacent_num_ids = get_adjacent_num_ids(loc_to_num_id_map, gear_symbol_loc)
         if len(adjacent_num_ids) == 2:
             adjacent_numbers = get_adjacent_numbers(adjacent_num_ids, num_id_map)

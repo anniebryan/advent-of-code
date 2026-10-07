@@ -55,7 +55,7 @@ def stringify(directory, level=0):
             stringify(child, level + 1)
 
 
-def get_filesystem(puzzle_input):
+def parse_input(puzzle_input: list[str]) -> Directory:
     root_directory = Directory("/", None)
     current_directory = root_directory
     listing_files = False
@@ -98,13 +98,13 @@ def remaining_space_needed(directory, disk_space, total_needed):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    filesystem = get_filesystem(puzzle_input)
+    filesystem = parse_input(puzzle_input)
     max_size = 100000
     return sum([s for s in all_directory_sizes(filesystem) if s <= max_size])
 
 
 def solve_part_2(puzzle_input: list[str]):
-    filesystem = get_filesystem(puzzle_input)
+    filesystem = parse_input(puzzle_input)
     disk_space = 70000000
     space_needed = 30000000
     total_space_occupied = filesystem.total_size()

@@ -3,9 +3,14 @@ Advent of Code 2020
 Day 23: Crab Cups
 """
 
-def get_initial_cups(puzzle_input, num_cups):
-    if num_cups is None: num_cups = len(puzzle_input[0])
-    vals = [int(n) for n in puzzle_input[0]]
+
+def parse_input(puzzle_input: list[str]) -> list[int]:
+    return [int(n) for n in puzzle_input[0]]
+
+
+def get_initial_cups(vals, num_cups):
+    if num_cups is None:
+        num_cups = len(vals)
     cups = {}
     for i in range(len(vals)-1):
         cups[vals[i]] = vals[i + 1]
@@ -39,8 +44,8 @@ def make_move(cups, current_cup):
     return cups, current_cup
 
 
-def make_n_moves(puzzle_input, num_rounds, num_cups=None):
-    cups, current_cup = get_initial_cups(puzzle_input, num_cups)
+def make_n_moves(vals, num_rounds, num_cups=None):
+    cups, current_cup = get_initial_cups(vals, num_cups)
     for _ in range(num_rounds):
         cups, current_cup = make_move(cups, current_cup)
     return cups
@@ -62,11 +67,13 @@ def get_clockwise(cups, start):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    cups = make_n_moves(puzzle_input, 100)
+    vals = parse_input(puzzle_input)
+    cups = make_n_moves(vals, 100)
     return list_starting_at(cups, 1)
 
 
 def solve_part_2(puzzle_input: list[str]):
-    cups = make_n_moves(puzzle_input, 10000000, 1000000)
+    vals = parse_input(puzzle_input)
+    cups = make_n_moves(vals, 10000000, 1000000)
     a, b = get_clockwise(cups, 1)
     return f"{a} * {b} = {a * b}"

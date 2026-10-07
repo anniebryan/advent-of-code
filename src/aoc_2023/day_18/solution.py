@@ -44,8 +44,7 @@ def parse_input(
     return horizontal_edges, vertical_edges
 
 
-def _solve(puzzle_input: list[str], part_2: bool) -> int:
-    horizontal_edges, vertical_edges = parse_input(puzzle_input, part_2)
+def _solve(horizontal_edges, vertical_edges) -> int:
 
     ys = sorted(horizontal_edges.keys())
     xs = sorted(vertical_edges.keys())
@@ -88,8 +87,10 @@ def _solve(puzzle_input: list[str], part_2: bool) -> int:
 
 
 def solve_part_1(puzzle_input: list[str]):
-    return _solve(puzzle_input, part_2=False)
+    horizontal_edges, vertical_edges = parse_input(puzzle_input, False)
+    return _solve(horizontal_edges, vertical_edges)
 
 
 def solve_part_2(puzzle_input: list[str]):
-    return _solve(puzzle_input, part_2=True)
+    horizontal_edges, vertical_edges = parse_input(puzzle_input, True)
+    return _solve(horizontal_edges, vertical_edges)

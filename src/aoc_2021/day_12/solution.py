@@ -6,17 +6,21 @@ Day 12: Passage Pathing
 from collections import defaultdict, deque
 
 
-def get_edges(puzzle_input):
-    return {tuple([s.strip() for s in line.split('-')]) for line in puzzle_input}
+def parse_input(puzzle_input: list[str]) -> set[tuple[str, str]]:
+    edges = set()
+    for line in puzzle_input:
+        x, y = line.split("-")
+        edges.add((x.strip(), y.strip()))
+    return edges
 
 
 is_end = lambda s: s == 'end'
 is_small = lambda s: s.islower() and not is_end(s)
 
 
-def get_neighbors(puzzle_input):
+def get_neighbors(edges):
     neighbors = defaultdict(set)
-    for edge in get_edges(puzzle_input):
+    for edge in edges:
         x, y = edge
         if x != 'start':
             neighbors[y].add(x)
@@ -25,11 +29,10 @@ def get_neighbors(puzzle_input):
     return neighbors
 
 
-def cave_generator(puzzle_input, part_2):
+def cave_generator(neighbors, part_2):
     queue = deque()
     start_path = (['start'], 'start', set(), None)
     queue.append(start_path)
-    neighbors = get_neighbors(puzzle_input)
 
     while queue:
         path, most_recent, small_caves_visited, small_cave_visited_twice = queue.popleft()
@@ -53,8 +56,12 @@ def cave_generator(puzzle_input, part_2):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    return len(list(cave_generator(puzzle_input, False)))
+    edges = parse_input(puzzle_input)
+    neighbors = get_neighbors(edges)
+    return len(list(cave_generator(neighbors, False)))
 
 
 def solve_part_2(puzzle_input: list[str]):
-    return len(list(cave_generator(puzzle_input, True)))
+    edges = parse_input(puzzle_input)
+    neighbors = get_neighbors(edges)
+    return len(list(cave_generator(neighbors, True)))

@@ -6,9 +6,8 @@ Day 15: Lens Library
 from collections import defaultdict, deque
 
 
-def parse_input(puzzle_input: list[str]):
-    for s in puzzle_input[0].split(","):
-        yield s
+def parse_input(puzzle_input: list[str]) -> list[str]:
+    return puzzle_input[0].split(",")
 
 
 def run_hash_algorithm(s: str) -> int:
@@ -20,11 +19,11 @@ def run_hash_algorithm(s: str) -> int:
     return tot
 
 
-def get_all_boxes(puzzle_input: list[str]) -> tuple[dict[int, deque], dict[str, str]]:
+def get_all_boxes(steps: list[str]) -> tuple[dict[int, deque], dict[str, str]]:
     all_labels = set()
     focal_lengths = {}
     boxes = defaultdict(deque)
-    for s in parse_input(puzzle_input):
+    for s in steps:
         if "-" in s:
             label = s.split("-")[0]
             box = run_hash_algorithm(label)
@@ -50,9 +49,11 @@ def focusing_power(boxes: dict[int, deque], focal_lengths: dict[str, str]) -> No
 
 
 def solve_part_1(puzzle_input: list[str]):
-    return sum([run_hash_algorithm(s) for s in parse_input(puzzle_input)])
+    steps = parse_input(puzzle_input)
+    return sum([run_hash_algorithm(s) for s in steps])
 
 
 def solve_part_2(puzzle_input: list[str]):
-    boxes, focal_lengths = get_all_boxes(puzzle_input)
+    steps = parse_input(puzzle_input)
+    boxes, focal_lengths = get_all_boxes(steps)
     return focusing_power(boxes, focal_lengths)

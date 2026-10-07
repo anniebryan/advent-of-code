@@ -6,7 +6,7 @@ Day 5: Hydrothermal Venture
 from collections import defaultdict
 
 
-def get_point_pairs(puzzle_input):
+def parse_input(puzzle_input: list[str]) -> list[tuple[tuple[int, int], tuple[int, int]]]:
     point_pairs = []
     for line in puzzle_input:
         points = []
@@ -16,8 +16,7 @@ def get_point_pairs(puzzle_input):
     return point_pairs
 
 
-def generate_diagram(puzzle_input, diagonals):
-    point_pairs = get_point_pairs(puzzle_input)
+def generate_diagram(point_pairs, diagonals):
     diagram = defaultdict(int)
     for point_pair in point_pairs:
         ((x1, y1), (x2, y2)) = point_pair
@@ -40,10 +39,12 @@ def generate_diagram(puzzle_input, diagonals):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    diagram = generate_diagram(puzzle_input, False)
+    point_pairs = parse_input(puzzle_input)
+    diagram = generate_diagram(point_pairs, False)
     return len([key for key in diagram if diagram[key] >= 2])
 
 
 def solve_part_2(puzzle_input: list[str]):
-    diagram = generate_diagram(puzzle_input, True)
+    point_pairs = parse_input(puzzle_input)
+    diagram = generate_diagram(point_pairs, True)
     return len([key for key in diagram if diagram[key] >= 2])

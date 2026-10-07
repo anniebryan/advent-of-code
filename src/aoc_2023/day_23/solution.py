@@ -11,7 +11,7 @@ import numpy as np
 from aoc_utils import Grid
 
 
-def parse_input(puzzle_input: list[str]):
+def parse_input(puzzle_input: list[str]) -> Grid:
     grid = Grid.from_puzzle_input(puzzle_input)
     start = [i for i, ch in enumerate(puzzle_input[0]) if ch == "."][0]
     end = [i for i, ch in enumerate(puzzle_input[-1]) if ch == "."][0]

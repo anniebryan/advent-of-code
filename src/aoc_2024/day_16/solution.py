@@ -8,7 +8,11 @@ from collections import defaultdict, deque
 from aoc_utils import Grid
 
 
-def all_possible_scores(grid: Grid) -> set[int]:
+def parse_input(puzzle_input: list[str]) -> Grid:
+    return Grid.from_puzzle_input(puzzle_input)
+
+
+def all_possible_scores(grid: Grid) -> tuple[set[int], dict[int, set[tuple[int, int]]]]:
     start = grid.where("S")[0]
 
     min_scores = {}
@@ -42,12 +46,12 @@ def all_possible_scores(grid: Grid) -> set[int]:
 
 
 def solve_part_1(puzzle_input: list[str]):
-    grid = Grid.from_puzzle_input(puzzle_input)
+    grid = parse_input(puzzle_input)
     final_scores, _ = all_possible_scores(grid)
     return min(final_scores)
 
 
 def solve_part_2(puzzle_input: list[str]):
-    grid = Grid.from_puzzle_input(puzzle_input)
+    grid = parse_input(puzzle_input)
     final_scores, all_locs_in_paths = all_possible_scores(grid)
     return len(all_locs_in_paths[min(final_scores)])

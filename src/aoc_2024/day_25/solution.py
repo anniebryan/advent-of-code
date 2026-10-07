@@ -15,7 +15,7 @@ def get_values(lines: list[str]) -> list[int]:
     return [d[k] - 1 for k in sorted(d)]
 
 
-def parse_input(puzzle_input: list[str]):
+def parse_input(puzzle_input: list[str]) -> tuple[list[list[int]], list[list[int]]]:
     keys, locks, curr_lines = [], [], []
     is_first_line, is_key, is_lock = True, False, False
     for line in puzzle_input + [""]:

@@ -46,11 +46,12 @@ class Graph:
         return nodes_ending_with_letter
 
 
-def parse_input(puzzle_input: list[str]):
+def parse_input(puzzle_input: list[str]) -> tuple[list[str], Graph]:
     inst_ls = list(puzzle_input[0])
     graph = Graph()
     for line in puzzle_input[2:]:
         match = re.match(r'(?P<node>.*) = \((?P<left>.*), (?P<right>.*)\)', line)
+        assert match is not None
         node = match.group('node')
         left = match.group('left')
         right = match.group('right')

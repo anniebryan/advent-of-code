@@ -7,7 +7,7 @@ from collections import Counter
 from functools import cmp_to_key
 
 
-def parse_input(puzzle_input: list[str]):
+def parse_input(puzzle_input: list[str]) -> list[tuple[list[str], int]]:
     hands = []
     for line in puzzle_input:
         hand, bid = line.split()

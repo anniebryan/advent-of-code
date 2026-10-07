@@ -3,7 +3,7 @@ Advent of Code 2025
 Day 3: Lobby
 """
 
-def parse_input(puzzle_input: list[str]):
+def parse_input(puzzle_input: list[str]) -> list[list[int]]:
     banks = [[int(n) for n in line] for line in puzzle_input]
     return banks
 
@@ -36,6 +36,5 @@ def solve_part_2(puzzle_input: list[str]):
     banks = parse_input(puzzle_input)
     total_max_voltage = 0
     for bank in banks:
-        v =  _get_max_voltage(bank, 12)
-        total_max_voltage += v
+        total_max_voltage += _get_max_voltage(bank, 12)
     return total_max_voltage

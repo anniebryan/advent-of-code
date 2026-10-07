@@ -3,6 +3,22 @@ Advent of Code 2020
 Day 14: Docking Data
 """
 
+
+def parse_input(puzzle_input: list[str]) -> tuple[dict[int, dict[int, str]], list[bool], dict[int, tuple[str, str]]]:
+    masks = {}
+    index_is_mask = []
+    memory_allocations = {}
+    for i, line in enumerate(puzzle_input):
+        if line[:4] == 'mask':
+            masks[i] = get_mask(line)
+            index_is_mask.append(True)
+        else:
+            index_is_mask.append(False)
+            address, value = line.split()[0][4:-1], line.split()[2]
+            memory_allocations[i] = (address, value)
+    return masks, index_is_mask, memory_allocations
+
+
 def binary(n):
     return str(bin(int(n)))[2:]
 
@@ -15,14 +31,13 @@ def get_mask(line):
     return {i: char for i, char in enumerate(line.split()[2][::-1])}
 
 
-def get_memory_values(line, mask, part_one):
-    a, v = line.split()[0][4:-1], line.split()[2]
+def get_memory_values(address, value, mask, part_one):
     if part_one:
-        address = int(a)
-        value = base_10(apply_mask(binary(v), mask, True))
+        address = int(address)
+        value = base_10(apply_mask(binary(value), mask, True))
     else:
-        address = get_all_addresses(apply_mask(binary(a), mask, False))
-        value = int(v)
+        address = get_all_addresses(apply_mask(binary(address), mask, False))
+        value = int(value)
     return (address, value)
 
 
@@ -54,25 +69,31 @@ def get_all_addresses(s):
     return {base_10(a) for a in addresses}
 
 
-def process_program(puzzle_input, part_one):
+def process_program(masks, index_is_mask, memory_allocations, part_one):
     memory = {}
     mask = {}
-    for line in puzzle_input:
-        if line[:4] == 'mask':
-            mask = get_mask(line)
+    for i, is_mask in enumerate(index_is_mask):
+        if is_mask:
+            mask = masks[i]
         else:
-            key, val = get_memory_values(line, mask, part_one)
+            address, value = memory_allocations[i]
+            key, val = get_memory_values(address, value, mask, part_one)
             if part_one:
                 memory[key] = val
             else:
+                assert isinstance(key, set)
                 for k in key:
                     memory[k] = val
     return memory
 
 
 def solve_part_1(puzzle_input: list[str]):
-    return sum(process_program(puzzle_input, True).values())
+    masks, index_is_mask, memory_allocations = parse_input(puzzle_input)
+    memory = process_program(masks, index_is_mask, memory_allocations, True)
+    return sum(memory.values())
 
 
 def solve_part_2(puzzle_input: list[str]):
-    return sum(process_program(puzzle_input, False).values())
+    masks, index_is_mask, memory_allocations = parse_input(puzzle_input)
+    memory = process_program(masks, index_is_mask, memory_allocations, False)
+    return sum(memory.values())

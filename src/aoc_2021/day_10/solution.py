@@ -12,6 +12,10 @@ OPENING_CHARS = {'(', '[', '{', '<'}
 CLOSING_CHARS = {'(': ')', '[': ']', '{': '}', '<': '>'}
 
 
+def parse_input(puzzle_input: list[str]) -> list[str]:
+    return puzzle_input
+
+
 def find_first_illegal_char(line):
     chars = deque()
     for s in line:
@@ -47,16 +51,18 @@ def get_score(completion_string):
 
 
 def solve_part_1(puzzle_input: list[str]):
+    lines = parse_input(puzzle_input)
     total = 0
-    for line in puzzle_input:
+    for line in lines:
         if (char := find_first_illegal_char(line)) is not None:
             total += TABLE[char]
     return total
 
 
 def solve_part_2(puzzle_input: list[str]):
+    lines = parse_input(puzzle_input)   
     scores = []
-    for line in puzzle_input:
+    for line in lines:
         if (completion_string := fill_incomplete(line)) is not None:
             scores.append(get_score(completion_string))
     return median(scores)

@@ -55,7 +55,7 @@ class Present:
         return Present({(i, j) for i in range(self.height) for j in range(self.width)})
 
 
-def parse_input(puzzle_input: list[str]):
+def parse_input(puzzle_input: list[str]) -> tuple[dict[int, Present], list[tuple[int, int, list[int]]]]:
     presents: dict[int, Present] = {}
     current_ix, current_present = None, None
     for i, line in enumerate(puzzle_input):

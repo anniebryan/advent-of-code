@@ -8,6 +8,10 @@ import regex as re
 PATTERN = r'mul\((?P<n1>\d+),(?P<n2>\d+)\)'
 
 
+def parse_input(puzzle_input: list[str]) -> str:
+    return "".join(puzzle_input)
+
+
 def get_enabled_indices(mem: str) -> set[int]:
     enabled_indices = set()
     is_enabled = True
@@ -23,7 +27,7 @@ def get_enabled_indices(mem: str) -> set[int]:
 
 
 def solve_part_1(puzzle_input: list[str]):
-    mem = "".join(puzzle_input)
+    mem = parse_input(puzzle_input)
 
     results = []
     nums = re.findall(PATTERN, mem)
@@ -34,7 +38,7 @@ def solve_part_1(puzzle_input: list[str]):
 
 
 def solve_part_2(puzzle_input: list[str]):
-    mem = "".join(puzzle_input)
+    mem = parse_input(puzzle_input)
     enabled_indices = get_enabled_indices(mem)
 
     results = []

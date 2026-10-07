@@ -18,7 +18,9 @@ class State(Enum):
     OFF = auto()
 
 
-def parse_input(puzzle_input: list[str]):
+def parse_input(
+        puzzle_input: list[str],
+) -> tuple[list[str], dict[str, list[str]], dict[str, list[str]], dict[str, set[str]]]:
     broadcast: list[str] = []
     flip_flop: dict[str, list[str]] = {}
     conjunction: dict[str, list[str]] = {}

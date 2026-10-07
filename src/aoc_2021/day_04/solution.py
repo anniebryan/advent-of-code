@@ -10,7 +10,7 @@ col = lambda marked: any([all([(i, j) in marked for i in range(SIZE)]) for j in 
 wins = lambda marked: row(marked) or col(marked)
 
 
-def get_input_numbers(puzzle_input):
+def parse_input(puzzle_input: list[str]) -> list[int]:
     return [int(n) for n in puzzle_input[0].split(',')]
 
 
@@ -36,7 +36,7 @@ def get_input_boards(puzzle_input):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    input_numbers = get_input_numbers(puzzle_input)
+    input_numbers = parse_input(puzzle_input)
     input_boards = get_input_boards(puzzle_input)
     num_boards = len(input_boards)
 
@@ -55,7 +55,7 @@ def solve_part_1(puzzle_input: list[str]):
 
 
 def solve_part_2(puzzle_input: list[str]):
-    input_numbers = get_input_numbers(puzzle_input)
+    input_numbers = parse_input(puzzle_input)
     input_boards = get_input_boards(puzzle_input)
     num_boards = len(input_boards)
     

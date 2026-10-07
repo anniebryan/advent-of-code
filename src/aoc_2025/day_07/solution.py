@@ -6,7 +6,7 @@ Day 7: Laboratories
 from collections import defaultdict
 
 
-def parse_input(puzzle_input: list[str]):
+def parse_input(puzzle_input: list[str]) -> tuple[int, dict[int, set[int]]]:
     assert "S" in puzzle_input[0]
     start_x = puzzle_input[0].index("S")
     

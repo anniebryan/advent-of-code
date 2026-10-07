@@ -6,7 +6,7 @@ Day 11: Reactor
 from aoc_utils import DirectedWeightedGraph
 
 
-def parse_input(puzzle_input: list[str]):
+def parse_input(puzzle_input: list[str]) -> DirectedWeightedGraph:
     device_graph = DirectedWeightedGraph()
     for line in puzzle_input:
         d, outputs = line.split(":")

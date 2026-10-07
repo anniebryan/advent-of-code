@@ -43,15 +43,14 @@ class Monkey:
             yield self.memo[item]
 
 
-def create_monkeys(puzzle_input):
+def parse_input(puzzle_input: list[str]) -> dict[int, Monkey]:
     monkeys = {i: Monkey(puzzle_input[i * 7 : (i * 7) + 6]) for i in range(len(puzzle_input) // 7)}
     for i in range(0, len(puzzle_input), 7):
-        monkeys[i / 7] = Monkey(puzzle_input[i:i + 6])
+        monkeys[i // 7] = Monkey(puzzle_input[i:i + 6])
     return monkeys
 
 
-def n_rounds(puzzle_input, n, part_2):
-    monkeys = create_monkeys(puzzle_input)
+def n_rounds(monkeys, n, part_2):
     product = reduce(lambda x, y: x * y, map(lambda i: monkeys[i].divisible_by, monkeys))
 
     for _ in range(n):
@@ -69,10 +68,12 @@ def monkey_business(monkeys):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    monkeys = n_rounds(puzzle_input, 20, False)
+    monkeys = parse_input(puzzle_input)
+    monkeys = n_rounds(monkeys, 20, False)
     return monkey_business(monkeys)
 
 
 def solve_part_2(puzzle_input: list[str]):
-    monkeys = n_rounds(puzzle_input, 10000, True)
+    monkeys = parse_input(puzzle_input)
+    monkeys = n_rounds(monkeys, 10000, True)
     return monkey_business(monkeys)

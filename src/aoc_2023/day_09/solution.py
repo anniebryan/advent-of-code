@@ -3,7 +3,7 @@ Advent of Code 2023
 Day 9: Mirage Maintenance
 """
 
-def parse_input(puzzle_input: list[str]):
+def parse_input(puzzle_input: list[str]) -> list[list[int]]:
     return [[int(n) for n in line.split()] for line in puzzle_input]
 
 

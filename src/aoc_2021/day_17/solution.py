@@ -3,7 +3,7 @@ Advent of Code 2021
 Day 17: Trick Shot
 """
 
-def get_target_area(puzzle_input):
+def parse_input(puzzle_input: list[str]) -> list[list[int]]:
     return [[int(x) for x in puzzle_input[0].split(',')[i].split('=')[1].split('..')] for i in range(2)]
 
 
@@ -87,11 +87,11 @@ def num_distinct_init_velocities(target_area):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    target_area = get_target_area(puzzle_input)
+    target_area = parse_input(puzzle_input)
     ans = max_y_pos_hits_target(target_area)
     return ans[0]
 
 
 def solve_part_2(puzzle_input: list[str]):
-    target_area = get_target_area(puzzle_input)
+    target_area = parse_input(puzzle_input)
     return num_distinct_init_velocities(target_area)

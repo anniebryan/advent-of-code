@@ -9,6 +9,10 @@ from typing import Iterator
 from aoc_utils import Grid
 
 
+def parse_input(puzzle_input: list[str]) -> Grid:
+    return Grid.from_puzzle_input(puzzle_input)
+
+
 def move_beam(g: Grid, start_pos: tuple[int, int], start_direction: tuple[int, int]) -> Iterator[tuple[int, int]]:
     q = deque([(start_pos, start_direction)])
     seen_pos_direction = set()
@@ -69,12 +73,12 @@ def all_possible_start_configs(g: Grid) -> Iterator[tuple[tuple[int, int], tuple
 
 
 def solve_part_1(puzzle_input: list[str]):
-    g = Grid.from_puzzle_input(puzzle_input)
+    g = parse_input(puzzle_input)
     return calc_num_energized(g, (0, 0), (0, 1))
 
 
 def solve_part_2(puzzle_input: list[str]):
-    g = Grid.from_puzzle_input(puzzle_input)
+    g = parse_input(puzzle_input)
     max_energized = 0
     for start_pos, start_dir in all_possible_start_configs(g):
         max_energized = max(max_energized, calc_num_energized(g, start_pos, start_dir))

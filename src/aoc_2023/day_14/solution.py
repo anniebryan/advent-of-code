@@ -9,6 +9,10 @@ from typing import Literal
 from aoc_utils import Grid
 
 
+def parse_input(puzzle_input: list[str]) -> Grid:
+    return Grid.from_puzzle_input(puzzle_input)
+
+
 def tilt(g: Grid, direction: Literal["N", "S", "E", "W"]) -> Grid:
     if direction == "N":
         for j in range(g.width):
@@ -81,12 +85,12 @@ def cycle_n_times(g: Grid, n: int) -> Grid:
 
 
 def solve_part_1(puzzle_input: list[str]):
-    g = Grid.from_puzzle_input(puzzle_input)
+    g = parse_input(puzzle_input)
     g = tilt(g, "N")
     return total_load(g)
 
 
 def solve_part_2(puzzle_input: list[str]):
-    g = Grid.from_puzzle_input(puzzle_input)
+    g = parse_input(puzzle_input)
     g = cycle_n_times(g, 1000000000)
     return total_load(g)

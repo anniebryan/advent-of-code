@@ -8,7 +8,7 @@ from collections import deque
 from aoc_utils import IntRangeSet
 
 
-def parse_input(puzzle_input: list[str], part_2: bool) -> tuple[deque, deque]:
+def parse_input(puzzle_input: list[str], part_2: bool) -> deque:
     disk_map_queue = deque()
     is_file = True
     for i, ch in enumerate(puzzle_input[0]):
@@ -124,6 +124,6 @@ def solve_part_1(puzzle_input: list[str]):
 
 
 def solve_part_2(puzzle_input: list[str]):
-    disk_map_queue= parse_input(puzzle_input, True)
+    disk_map_queue = parse_input(puzzle_input, True)
     res = move_file_blocks_part_2(disk_map_queue)
     return calc_checksum(res)

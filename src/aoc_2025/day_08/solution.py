@@ -8,7 +8,7 @@ from math import prod
 import networkx as nx
 
 
-def parse_input(puzzle_input: list[str]):
+def parse_input(puzzle_input: list[str]) -> tuple[int, list[tuple[int, int, int]]]:
     num_connections = int(puzzle_input[0])
     coordinates = []
     for line in puzzle_input[1:]:

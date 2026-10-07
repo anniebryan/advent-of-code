@@ -3,6 +3,11 @@ Advent of Code 2021
 Day 16: Packet Decoder
 """
 
+
+def parse_input(puzzle_input: list[str]) -> str:
+    return puzzle_input[0].strip()
+
+
 def hex_to_bin(hex_char):
     return bin(int(hex_char, 16))[2:].zfill(4)
 
@@ -78,10 +83,10 @@ def decode_packet(s):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    hex_str = puzzle_input[0]
+    hex_str = parse_input(puzzle_input)
     return decode_packet(bit_str(hex_str))[0]
 
 
 def solve_part_2(puzzle_input: list[str]):
-    hex_str = puzzle_input[0]
+    hex_str = parse_input(puzzle_input)
     return decode_packet(bit_str(hex_str))[1]

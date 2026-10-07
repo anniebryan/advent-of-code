@@ -3,7 +3,7 @@ Advent of Code 2025
 Day 9: Movie Theater
 """
 
-def parse_input(puzzle_input: list[str]):
+def parse_input(puzzle_input: list[str]) -> list[tuple[int, int]]:
     locs = []
     for line in puzzle_input:
         x, y = line.split(",")

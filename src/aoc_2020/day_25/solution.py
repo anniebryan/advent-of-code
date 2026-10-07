@@ -3,7 +3,7 @@ Advent of Code 2020
 Day 25: Combo Breaker
 """
 
-def get_public_keys(puzzle_input):
+def parse_input(puzzle_input: list[str]) -> list[int]:
     return [int(key) for key in puzzle_input]
 
 
@@ -11,6 +11,7 @@ def get_loop_size(keys, subject_number, upper_bound):
     for i, val in transform(subject_number, upper_bound):
         if val in keys:
             return i, val
+    raise ValueError(f"Could not find {val=}")
 
 
 def transform(subject_number, loop_size):
@@ -28,7 +29,7 @@ def other_key(keys, key):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    keys = get_public_keys(puzzle_input)
+    keys = parse_input(puzzle_input)
     loop_size, key = get_loop_size(keys, 7, 10000000)
     return list(transform(other_key(keys, key), loop_size))[-1][1]
 

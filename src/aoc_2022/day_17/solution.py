@@ -6,6 +6,10 @@ Day 17: Pyroclastic Flow
 from itertools import cycle
 
 
+def parse_input(puzzle_input: list[str]) -> cycle:
+    return cycle(puzzle_input[0])
+
+
 def get_rocks():
     # in a function rather than a constant so that cycle resets after each call
     return cycle([
@@ -94,10 +98,10 @@ def drop_n_rocks(jet_queue, n):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    jet_queue = cycle(puzzle_input[0])
+    jet_queue = parse_input(puzzle_input)
     return drop_n_rocks(jet_queue, 2022)
 
 
 def solve_part_2(puzzle_input: list[str]):
-    jet_queue = cycle(puzzle_input[0])
+    jet_queue = parse_input(puzzle_input)
     return drop_n_rocks(jet_queue, 1000000000000)

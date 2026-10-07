@@ -6,7 +6,7 @@ Day 18: RAM Run
 from aoc_utils import Grid
 
 
-def parse_input(puzzle_input: list[str]):
+def parse_input(puzzle_input: list[str]) -> tuple[set[tuple[int, int]], list[tuple[int, int]]]:
     n_bytes = int(puzzle_input[0])
     coords = set()
     for line in puzzle_input[1:n_bytes + 1]:

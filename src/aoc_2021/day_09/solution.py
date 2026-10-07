@@ -6,7 +6,7 @@ Day 9: Smoke Basin
 from math import prod
 
 
-def get_heightmap_dict(puzzle_input):
+def parse_input(puzzle_input: list[str]) -> tuple[dict[tuple[int, int], int], int, int]:
     heightmap = [[int(val) for val in row.strip()] for row in puzzle_input]
     num_rows = len(heightmap)
     num_cols = len(heightmap[0])
@@ -86,13 +86,13 @@ def get_low_points(heightmap_dict, num_rows, num_cols):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    heightmap_dict, num_rows, num_cols = get_heightmap_dict(puzzle_input)
+    heightmap_dict, num_rows, num_cols = parse_input(puzzle_input)
     low_points = get_low_points(heightmap_dict, num_rows, num_cols)
     return sum([1 + heightmap_dict[loc] for loc in low_points])
 
 
 def solve_part_2(puzzle_input: list[str]):
-    heightmap_dict, num_rows, num_cols = get_heightmap_dict(puzzle_input)
+    heightmap_dict, num_rows, num_cols = parse_input(puzzle_input)
     low_points = get_low_points(heightmap_dict, num_rows, num_cols)
     basin_sizes = [len(create_basin(heightmap_dict, num_rows, num_cols, *loc)) for loc in low_points]
     three_largest_basins = sorted(basin_sizes, reverse=True)[:3]

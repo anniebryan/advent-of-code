@@ -8,7 +8,7 @@ from collections import defaultdict
 N_SECRET_NUMS = 2000
 
 
-def parse_input(puzzle_input: list[str]):
+def parse_input(puzzle_input: list[str]) -> list[int]:
     return [int(n) for n in puzzle_input]
 
 
@@ -28,8 +28,10 @@ def calc_next_secret_number(secret_number: int) -> int:
 
 
 def solve_part_1(puzzle_input: list[str]):
+    secret_numbers = parse_input(puzzle_input)
+
     tot = 0
-    for secret_number in parse_input(puzzle_input):
+    for secret_number in secret_numbers:
         for _ in range(N_SECRET_NUMS):
             secret_number = calc_next_secret_number(secret_number)
         tot += secret_number
@@ -37,8 +39,10 @@ def solve_part_1(puzzle_input: list[str]):
 
 
 def solve_part_2(puzzle_input: list[str]):
+    secret_numbers = parse_input(puzzle_input)
+
     change_to_sales = defaultdict(int)
-    for secret_number in parse_input(puzzle_input):
+    for secret_number in secret_numbers:
         prices = []
         for _ in range(N_SECRET_NUMS):
             secret_number = calc_next_secret_number(secret_number)

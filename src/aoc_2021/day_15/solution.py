@@ -7,7 +7,7 @@ import heapq
 import sys
 
 
-def get_risk_levels(puzzle_input, part_2):
+def parse_input(puzzle_input: list[str], part_2: bool) -> dict[tuple[int, int], int]:
     num_cols, num_rows = len(puzzle_input[0].strip()), len(puzzle_input)
     risk_levels = {}
     for i in range(num_rows):
@@ -89,10 +89,10 @@ def min_risk(risk_levels):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    risk_levels = get_risk_levels(puzzle_input, False)
+    risk_levels = parse_input(puzzle_input, False)
     return min_risk(risk_levels)
 
 
 def solve_part_2(puzzle_input: list[str]):
-    risk_levels = get_risk_levels(puzzle_input, True)
+    risk_levels = parse_input(puzzle_input, True)
     return min_risk(risk_levels)

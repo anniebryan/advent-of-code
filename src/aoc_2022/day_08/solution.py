@@ -39,8 +39,12 @@ class Forest:
         return score
 
 
+def parse_input(puzzle_input: list[str]) -> Forest:
+    return Forest(puzzle_input)
+
+
 def solve_part_1(puzzle_input: list[str]):
-    forest = Forest(puzzle_input)
+    forest = parse_input(puzzle_input)
     visible_trees = 0
     for i in range(forest.height):
         for j in range(forest.width):
@@ -50,7 +54,7 @@ def solve_part_1(puzzle_input: list[str]):
 
 
 def solve_part_2(puzzle_input: list[str]):
-    forest = Forest(puzzle_input)
+    forest = parse_input(puzzle_input)
     max_scenic_score = 0
     for i in range(forest.height):
         for j in range(forest.width):

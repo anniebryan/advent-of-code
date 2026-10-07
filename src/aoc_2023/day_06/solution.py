@@ -6,7 +6,7 @@ Day 6: Wait For It
 from math import prod
 
 
-def parse_input(puzzle_input: list[str], part_2: bool):
+def parse_input(puzzle_input: list[str], part_2: bool) -> list[tuple[int, int]]:
     if part_2:
         times = [int("".join(puzzle_input[0].split()[1:]))]
         dists = [int("".join(puzzle_input[1].split()[1:]))]

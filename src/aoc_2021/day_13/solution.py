@@ -3,7 +3,7 @@ Advent of Code 2021
 Day 13: Transparent Origami
 """
 
-def get_dots_instructions(puzzle_input):
+def parse_input(puzzle_input: list[str]) -> tuple[list[tuple[int, int]], list[tuple[str, int]]]:
     dots, instructions = [], []
     is_instruction = False
     for line in puzzle_input:
@@ -42,13 +42,13 @@ def visualize(dots):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    dots, instructions = get_dots_instructions(puzzle_input)
+    dots, instructions = parse_input(puzzle_input)
     dir, val = instructions[0]
     return len(fold(dots, dir, val))
 
 
 def solve_part_2(puzzle_input: list[str]):
-    dots, instructions = get_dots_instructions(puzzle_input)
+    dots, instructions = parse_input(puzzle_input)
     for instruction in instructions:
         dir, val = instruction
         dots = fold(dots, dir, val)

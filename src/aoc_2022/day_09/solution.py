@@ -3,7 +3,7 @@ Advent of Code 2022
 Day 9: Rope Bridge
 """
 
-def get_moves(puzzle_input):
+def parse_input(puzzle_input: list[str]) -> list[str]:
     moves = []
     for row in puzzle_input:
         direction, num = row.split(" ")
@@ -48,10 +48,10 @@ def execute_moves(moves, num_tails):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    moves = get_moves(puzzle_input)
+    moves = parse_input(puzzle_input)
     return len(execute_moves(moves, 1))
 
 
 def solve_part_2(puzzle_input: list[str]):
-    moves = get_moves(puzzle_input)
+    moves = parse_input(puzzle_input)
     return len(execute_moves(moves, 9))

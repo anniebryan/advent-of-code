@@ -21,16 +21,13 @@ def points(line):
         start_point = point
 
 
-def get_rock(input):
+def parse_input(puzzle_input: list[str]) -> tuple[set[tuple[int, int]], int]:
     rock = set()
-    for line in input:
+    for line in puzzle_input:
         for point in points(line):
             rock.add(point)
-    xs = {p[0] for p in rock}
     ys = {p[1] for p in rock}
-    x_range = (min(xs), max(xs))
-    y_range = (min(ys), max(ys))
-    return rock, x_range, y_range
+    return rock, max(ys)
 
 
 def move(sand_loc, rock, sand):
@@ -95,17 +92,14 @@ def pour_sand(rock, y_max, sand_start, verbose=False):
     return num_sand_dropped
         
 
-def solve_part_1(input):
-    rock, _, y_range = get_rock(input)
-    y_max = y_range[1]
+def solve_part_1(puzzle_input: list[str]):
+    rock, y_max = parse_input(puzzle_input)
     return pour_sand(rock, y_max, (500, 0))
 
 
 # TODO speedup
-def solve_part_2(input):
-    rock, x_range, y_range = get_rock(input)
-    x_min, x_max = x_range
-    y_min, y_max = y_range
+def solve_part_2(puzzle_input: list[str]):
+    rock, y_max = parse_input(puzzle_input)
 
     floor_depth = y_max + 2
     floor = points(f"{500 - floor_depth - 2},{floor_depth} -> {500 + floor_depth + 2},{floor_depth}")

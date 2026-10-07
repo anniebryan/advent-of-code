@@ -6,7 +6,7 @@ Day 6: Lanternfish
 from collections import defaultdict
 
 
-def get_initial_timers(puzzle_input):
+def parse_input(puzzle_input: list[str]) -> dict[int, int]:
     timers = defaultdict(int)
     for val in puzzle_input[0].split(','):
         timers[int(val)] += 1
@@ -21,16 +21,19 @@ def simulate_day(timers):
     return new_timers
 
 
-def simulate_n_days(puzzle_input, n):
-    timers = get_initial_timers(puzzle_input)
+def simulate_n_days(timers, n):
     for _ in range(n):
         timers = simulate_day(timers)
     return timers
 
 
 def solve_part_1(puzzle_input: list[str]):
-    return sum(simulate_n_days(puzzle_input, 80).values())
+    timers = parse_input(puzzle_input)
+    timers = simulate_n_days(timers, 80)
+    return sum(timers.values())
 
 
 def solve_part_2(puzzle_input: list[str]):
-    return sum(simulate_n_days(puzzle_input, 256).values())
+    timers = parse_input(puzzle_input)
+    timers = simulate_n_days(timers, 256)
+    return sum(timers.values())

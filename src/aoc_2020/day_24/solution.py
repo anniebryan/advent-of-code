@@ -6,7 +6,7 @@ Day 24: Lobby Layout
 from collections import defaultdict
 
 
-def get_instructions(puzzle_input):
+def parse_input(puzzle_input: list[str]) -> list[list[str]]:
     instructions = []
     for line in puzzle_input:
         instruction = []
@@ -41,8 +41,7 @@ def flip_tile(instruction):
     return i, j
 
 
-def process_all_instructions(puzzle_input):
-    instructions = get_instructions(puzzle_input)
+def process_all_instructions(instructions):
     flipped_tiles = defaultdict(int)
     for instruction in instructions:
         i, j = flip_tile(instruction)
@@ -52,11 +51,6 @@ def process_all_instructions(puzzle_input):
 
 def get_black_tiles(flipped_tiles):
     return {tile for tile in flipped_tiles if flipped_tiles[tile] % 2 == 1}
-
-
-def get_num_black_tiles(puzzle_input):
-    flipped_tiles = process_all_instructions(puzzle_input)
-    return len(get_black_tiles(flipped_tiles))
 
 
 def get_adjacent_tiles(tile):
@@ -90,8 +84,7 @@ def wait_day(black_tiles):
     return tiles_to_flip
 
 
-def wait_n_days(puzzle_input, n):
-    flipped_tiles = process_all_instructions(puzzle_input)
+def wait_n_days(flipped_tiles, n):
     black_tiles = get_black_tiles(flipped_tiles)
     for _ in range(n):
         tiles_to_flip = wait_day(black_tiles)
@@ -102,8 +95,12 @@ def wait_n_days(puzzle_input, n):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    return get_num_black_tiles(puzzle_input)
+    instructions = parse_input(puzzle_input)
+    flipped_tiles = process_all_instructions(instructions)
+    return len(get_black_tiles(flipped_tiles))
 
 
 def solve_part_2(puzzle_input: list[str]):
-    return wait_n_days(puzzle_input, 100)
+    instructions = parse_input(puzzle_input)
+    flipped_tiles = process_all_instructions(instructions)
+    return wait_n_days(flipped_tiles, 100)

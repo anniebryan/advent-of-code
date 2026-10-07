@@ -10,39 +10,28 @@ import regex as re
 SHINY_GOLD = 'shiny gold'
 
 
-def get_containers(puzzle_input):
+def parse_input(puzzle_input: list[str]) -> tuple[dict[str, set[str]], dict[str, set[tuple[int, str]]]]:
     """
-    returns a dictionary that maps a string to a set of strings
-    with all bags that can contain that string
+    returns (containers, containing)
+    containers: a dictionary that maps a string to a set of strings with all bags that can contain that string
+    containing: a dictionary that maps a string to a set of tuples (n, b) such that the key must contain n bags of type b
     """
-    containers = defaultdict(set)
+    containers: dict[str, set[str]] = defaultdict(set)
+    containing: dict[str, set[tuple[int, str]]] = defaultdict(set)
+
     for rule in puzzle_input:
         match = re.match(r"([A-Za-z ]+) bags", rule)
         assert match is not None
         outer_bag = match[1]
         inner_bags = re.findall(r'(\d+) ([A-Za-z ]+?) bags?', rule)
-        for bag in inner_bags:
-            containers[bag[1]].add(outer_bag)
-    return containers
+        for (num, inner_bag) in inner_bags:
+            containers[inner_bag].add(outer_bag)
+            containing[outer_bag].add((int(num), inner_bag))
+
+    return containers, containing
 
 
-def get_num_containing(puzzle_input):
-    """
-    returns a dictionary that maps a string to a set of tuples (n, b)
-    such that the key must contain n bags of type b
-    """
-    containing = {}
-    for rule in puzzle_input:
-        match = re.match(r"([A-Za-z ]+) bags", rule)
-        assert match is not None
-        outer_bag = match[1].split(" bags contain no other")[0]
-        inner_bags = re.findall(r'(\d+) ([A-Za-z ]+?) bags?', rule)
-        containing[outer_bag] = {(int(t[0]), t[1]) for t in inner_bags}
-    return containing
-
-
-def get_all_possible_containers(puzzle_input, color):
-    containers = get_containers(puzzle_input)
+def get_all_possible_containers(containers, color):
     possible = set()
     seen = set()
     queue = deque()
@@ -65,8 +54,10 @@ def get_total_num_containing(color, containing):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    return len(get_all_possible_containers(puzzle_input, SHINY_GOLD))
+    containers, _ = parse_input(puzzle_input)
+    return len(get_all_possible_containers(containers, SHINY_GOLD))
 
 
 def solve_part_2(puzzle_input: list[str]):
-    return get_total_num_containing(SHINY_GOLD, get_num_containing(puzzle_input))
+    _, containing = parse_input(puzzle_input)
+    return get_total_num_containing(SHINY_GOLD, containing)

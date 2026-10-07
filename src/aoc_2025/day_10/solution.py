@@ -9,7 +9,7 @@ import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, milp
 
 
-def parse_input(puzzle_input: list[str]):
+def parse_input(puzzle_input: list[str]) -> list[tuple[str, list[tuple[int, ...]], tuple[int, ...]]]:
     machines = []
     for line in puzzle_input:
         indicator_lights = line.split()[0][1:-1]

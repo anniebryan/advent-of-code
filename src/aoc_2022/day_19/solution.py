@@ -17,9 +17,13 @@ class Blueprint:
         self.geode_robot_cost = (int(values[5]), int(values[6]))
 
 
-def parse(puzzle_input):
+def parse_input(puzzle_input: list[str], part_2: bool) -> list[Blueprint]:
+    blueprints = []
     for row in puzzle_input:
-        yield Blueprint(row)
+        blueprints.append(Blueprint(row))
+        if part_2 and len(blueprints) == 3:
+            break
+    return blueprints
 
 
 def neighbors(blueprint: Blueprint, materials, robots, prev_skipped, time_remaining):
@@ -102,16 +106,18 @@ def max_num_geodes(blueprint: Blueprint, init_materials, init_robots, total_time
 
 
 def solve_part_1(puzzle_input: list[str]):
+    blueprints = parse_input(puzzle_input, False)
     quality = []
-    for blueprint in parse(puzzle_input):
+    for blueprint in blueprints:
         max_geodes, _ = max_num_geodes(blueprint, (0, 0, 0, 0), (1, 0, 0, 0), 24)
         quality.append(max_geodes * blueprint.id)
     return sum(quality)
 
 
 def solve_part_2(puzzle_input: list[str]):
+    blueprints = parse_input(puzzle_input, True)
     product = 1
-    for blueprint in parse(puzzle_input[:3]):
+    for blueprint in blueprints:
         max_geodes, _ = max_num_geodes(blueprint, (0, 0, 0, 0), (1, 0, 0, 0), 32)
         product *= max_geodes
     return product

@@ -8,8 +8,7 @@ from math import prod
 
 
 def parse_input(puzzle_input: list[str]) -> list[int]:
-    numbers = [int(n) for n in puzzle_input]
-    return numbers
+    return [int(n) for n in puzzle_input]
 
 
 def get_differences(numbers):

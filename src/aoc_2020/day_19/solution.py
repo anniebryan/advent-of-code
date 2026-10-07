@@ -6,7 +6,7 @@ Day 19: Monster Messages
 import regex as re
 
 
-def process_input(puzzle_input):
+def parse_input(puzzle_input: list[str]) -> tuple[dict[int, str], list[str]]:
     ix = puzzle_input.index("")
     rules = puzzle_input[:ix]
     messages = puzzle_input[ix + 1:]
@@ -44,10 +44,10 @@ def num_that_match(rules, messages, part_2):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    rules, messages = process_input(puzzle_input)
+    rules, messages = parse_input(puzzle_input)
     return num_that_match(rules, messages, False)
 
 
 def solve_part_2(puzzle_input: list[str]):
-    rules, messages = process_input(puzzle_input)
+    rules, messages = parse_input(puzzle_input)
     return num_that_match(rules, messages, True)

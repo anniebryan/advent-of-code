@@ -6,6 +6,14 @@ Day 18: Boiling Boulders
 from collections import defaultdict, deque
 
 
+def parse_input(puzzle_input: list[str]) -> list[tuple[int, int, int]]:
+    cubes = []
+    for row in puzzle_input:
+        x, y, z = row.split(",")
+        cubes.append((int(x), int(y), int(z)))
+    return cubes
+
+
 def get_sides(cube):
     x, y, z = cube
     return {
@@ -71,11 +79,11 @@ def unreachable_air_space(cubes):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    cubes = [tuple(int(x) for x in row.split(",")) for row in puzzle_input]
+    cubes = parse_input(puzzle_input)
     return len(unique_sides(cubes))
 
 
 def solve_part_2(puzzle_input: list[str]):
-    cubes = [tuple(int(x) for x in row.split(",")) for row in puzzle_input]
+    cubes = parse_input(puzzle_input)
     internal = set().union(side for cube in unreachable_air_space(cubes) for side in get_sides(cube))
     return len([side for side in unique_sides(cubes) if side not in internal])

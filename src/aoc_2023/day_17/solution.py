@@ -8,7 +8,7 @@ import heapq
 from aoc_utils import DirectedWeightedGraph
 
 
-def parse_input(puzzle_input: list[str]) -> DirectedWeightedGraph:
+def parse_input(puzzle_input: list[str]) -> tuple[DirectedWeightedGraph, tuple[int, int]]:
     g = DirectedWeightedGraph()
     for i, line in enumerate(puzzle_input):
         for j, val in enumerate(line):
@@ -20,18 +20,17 @@ def parse_input(puzzle_input: list[str]) -> DirectedWeightedGraph:
                 g.insert_edge((i - 1, j), (i, j), int(val))
             if i < len(puzzle_input) - 1:
                 g.insert_edge((i + 1, j), (i, j), int(val))
-    return g
+    target = (len(puzzle_input) - 1, len(puzzle_input[0]) - 1)
+    return g, target
 
 
 def get_min_path_cost(
-        puzzle_input: list[str],
+        g: DirectedWeightedGraph,
+        target: tuple[int, int],
         min_steps_before_turn: int | None,
         max_steps_before_turn: int | None,
 ) -> int:
-    g = parse_input(puzzle_input)
-    
     start = (0, 0)
-    target = (len(puzzle_input) - 1, len(puzzle_input[0]) - 1)
 
     q = []  # (distance, node, current direction, # of steps in current direction, path)
     dists = {}  # (node, direction, # of steps) -> distance
@@ -72,7 +71,9 @@ def get_min_path_cost(
 
 
 def solve_part_1(puzzle_input: list[str]):
-    return get_min_path_cost(puzzle_input, None, 3)
+    g, target = parse_input(puzzle_input)
+    return get_min_path_cost(g, target, None, 3)
 
 def solve_part_2(puzzle_input: list[str]):
-    return get_min_path_cost(puzzle_input, 4, 10)
+    g, target = parse_input(puzzle_input)
+    return get_min_path_cost(g, target, 4, 10)

@@ -6,8 +6,8 @@ Day 11: Dumbo Octopus
 from collections import deque
 
 
-def get_octopus_dict(puzzle_input):
-    octopuses = [[int(val) for val in str(int(row))] for row in puzzle_input]
+def parse_input(parse_input: list[str]) -> tuple[dict[tuple[int, int], int], int, int, int]:
+    octopuses = [[int(val) for val in str(int(row))] for row in parse_input]
     num_rows, num_cols = len(octopuses), len(octopuses[0])
     num_octopuses = num_rows * num_cols
     octopus_dict = {(i, j): octopuses[j][i] for i in range(num_cols) for j in range(num_rows)}
@@ -84,10 +84,10 @@ def run_until_all_flashed(octopus_dict, num_rows, num_cols, num_octopuses):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    octopus_dict, num_rows, num_cols, _ = get_octopus_dict(puzzle_input)
+    octopus_dict, num_rows, num_cols, _ = parse_input(puzzle_input)
     return n_timesteps(octopus_dict, num_rows, num_cols, 100)
 
 
 def solve_part_2(puzzle_input: list[str]):
-    octopus_dict, num_rows, num_cols, num_octopuses = get_octopus_dict(puzzle_input)
+    octopus_dict, num_rows, num_cols, num_octopuses = parse_input(puzzle_input)
     return run_until_all_flashed(octopus_dict, num_rows, num_cols, num_octopuses)

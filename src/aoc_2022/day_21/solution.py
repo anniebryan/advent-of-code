@@ -62,7 +62,7 @@ class Monkey:
             return Expression(left_val, right_val, self.operation)
 
 
-def parse(puzzle_input):
+def parse_input(puzzle_input: list[str]) -> dict[str, Monkey]:
     monkeys = {}
     for row in puzzle_input:
         monkey = Monkey(row)
@@ -89,10 +89,10 @@ def set_equal(monkeys):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    monkeys = parse(puzzle_input)
+    monkeys = parse_input(puzzle_input)
     return monkeys["root"].get_number(monkeys)
 
     
 def solve_part_2(puzzle_input: list[str]):
-    monkeys = parse(puzzle_input)
+    monkeys = parse_input(puzzle_input)
     return set_equal(monkeys)

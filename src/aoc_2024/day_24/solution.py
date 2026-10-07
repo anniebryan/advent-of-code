@@ -7,10 +7,11 @@ from collections import deque
 from typing import Literal
 
 
-def parse_input(puzzle_input: list[str]):
+def parse_input(puzzle_input: list[str]) -> tuple[dict[str, int], dict[str, tuple[str, str, str]], bool]:
     run_part_2 = (puzzle_input[0] == "T")
 
-    wire_values, gates = {}, {}
+    wire_values: dict[str, int] = {}
+    gates: dict[str, tuple[str, str, str]] = {}
 
     second_half = False
     for line in puzzle_input[1:]:

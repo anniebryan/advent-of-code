@@ -7,9 +7,8 @@ from collections import defaultdict
 from math import prod
 
 
-def get_expense_report(puzzle_input):
-    expense_report = [int(i) for i in puzzle_input]
-    return expense_report
+def parse_input(puzzle_input: list[str]) -> list[int]:
+    return [int(i) for i in puzzle_input]
 
 
 def find_two_that_sum(expense_report, n):
@@ -41,10 +40,10 @@ def find_three_that_sum(expense_report, n):
 
 
 def solve_part_1(puzzle_input: list[str]):
-    expense_report = get_expense_report(puzzle_input)
+    expense_report = parse_input(puzzle_input)
     return prod(find_two_that_sum(expense_report, 2020))
 
 
 def solve_part_2(puzzle_input: list[str]):
-    expense_report = get_expense_report(puzzle_input)
+    expense_report = parse_input(puzzle_input)
     return prod(find_three_that_sum(expense_report, 2020))

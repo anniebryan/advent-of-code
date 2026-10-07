@@ -9,7 +9,7 @@ from math import prod
 import networkx as nx
 
 
-def parse_input(puzzle_input: list[str]):
+def parse_input(puzzle_input: list[str]) -> nx.DiGraph:
     graph = nx.DiGraph()
     for line in puzzle_input:
         node, neighbors = line.split(": ")

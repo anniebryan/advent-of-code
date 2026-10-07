@@ -3,6 +3,20 @@ Advent of Code 2022
 Day 1: Calorie Counting
 """
 
+
+def parse_input(puzzle_input: list[str]) -> list[list[int]]:
+    elves = []
+    current_elf = []
+    for cal in puzzle_input:
+        if cal == '':
+            elves.append(current_elf)
+            current_elf = []
+        else:
+            current_elf.append(int(cal))
+    elves.append(current_elf)
+    return elves
+
+
 def get_max_three(a, b, c, current_elf):
     if current_elf > c:
         c = current_elf
@@ -13,21 +27,19 @@ def get_max_three(a, b, c, current_elf):
     return a, b, c
 
 
-def max_three_elves(puzzle_input):
-    a, b, c = 0, 0, 0
-    current_elf = 0
-    for cal in puzzle_input:
-        if cal == '':
-            a, b, c = get_max_three(a, b, c, current_elf)
-            current_elf = 0
-        else:
-            current_elf += int(cal)
+def max_three_elves(elves):
+    a, b, c, current_elf = 0, 0, 0, 0
+    for elf in elves:
+        a, b, c = get_max_three(a, b, c, current_elf)
+        current_elf = sum(elf)
     return get_max_three(a, b, c, current_elf)
 
 
 def solve_part_1(puzzle_input: list[str]):
-    return max_three_elves(puzzle_input)[0]
+    elves = parse_input(puzzle_input)
+    return max_three_elves(elves)[0]
 
 
 def solve_part_2(puzzle_input: list[str]):
-    return sum(max_three_elves(puzzle_input))
+    elves = parse_input(puzzle_input)
+    return sum(max_three_elves(elves))

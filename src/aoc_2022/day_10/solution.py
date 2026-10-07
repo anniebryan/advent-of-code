@@ -3,10 +3,12 @@ Advent of Code 2022
 Day 10: Cathode-Ray Tube
 """
 
+from typing import Generator
+
 import regex as re
 
 
-def execute_program(puzzle_input):
+def parse_input(puzzle_input: list[str]) -> Generator[tuple[int, int]]:
     register = 1
     cycle = 0
     prev_cycle_instr = None
@@ -38,7 +40,7 @@ def execute_program(puzzle_input):
 def solve_part_1(puzzle_input: list[str]):
     cycles_of_interest = {20, 60, 100, 140, 180, 220}
     total = 0
-    for cycle, register in execute_program(puzzle_input):
+    for cycle, register in parse_input(puzzle_input):
         if cycle in cycles_of_interest:
             total += cycle * register
     return total
@@ -46,7 +48,7 @@ def solve_part_1(puzzle_input: list[str]):
 
 def solve_part_2(puzzle_input: list[str]):
     s = ["\n"]
-    for cycle, register in execute_program(puzzle_input):
+    for cycle, register in parse_input(puzzle_input):
         sprite = {register - 1, register, register + 1}
         ix = (cycle - 1) % 40
         if ix in sprite:
