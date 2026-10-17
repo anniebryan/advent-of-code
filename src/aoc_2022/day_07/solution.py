@@ -3,57 +3,9 @@ Advent of Code 2022
 Day 7: No Space Left On Device
 """
 
+from typing import Generator
 
-# TODO move to utils
-class File:
-    def __init__(self, name, size):
-        self.name = name
-        self.size = int(size)
-
-
-# TODO move to utils
-class Directory:
-    def __init__(self, name, parent):
-        self.name = name
-        self.parent = parent
-        self.contents = []
-
-    def add_directory(self, directory_name):
-        new_directory = Directory(directory_name, self)
-        self.contents.append(new_directory)
-
-    def add_file(self, file_name, file_size):
-        new_file = File(file_name, file_size)
-        self.contents.append(new_file)
-
-    def total_size(self):
-        size = 0
-        for child in self.contents:
-            if isinstance(child, File):
-                size += child.size
-            else:
-                size += child.total_size()
-        return size
-
-    def has_child_directory(self, directory_name):
-        for child in self.contents:
-            if isinstance(child, Directory) and child.name == directory_name:
-                return True
-        return False
-
-    def get_child_directory(self, directory_name):
-        for child in self.contents:
-            if isinstance(child, Directory) and child.name == directory_name:
-                return child
-
-
-def _stringify(directory, level=0):
-    print("     " * level + f"- {directory.name} (dir, total size={directory.total_size()})")
-    for child in directory.contents:
-        if isinstance(child, File):
-            print("     " * (level + 1) + f"- {child.name} (file, size={child.size})")
-        else:
-            _stringify(child, level + 1)
+from aoc_utils import Directory
 
 
 def parse_input(puzzle_input: list[str]) -> Directory:
@@ -68,6 +20,7 @@ def parse_input(puzzle_input: list[str]) -> Directory:
                 directory_name = args[2]
                 if directory_name == "..":  # move to parent
                     current_directory = current_directory.parent
+                    assert isinstance(current_directory, Directory)
                 else:
                     assert current_directory.has_child_directory(directory_name)
                     current_directory = current_directory.get_child_directory(directory_name)
@@ -81,13 +34,13 @@ def parse_input(puzzle_input: list[str]) -> Directory:
                 directory_name = args[1]
                 current_directory.add_directory(directory_name)
             else:
-                file_size = args[0]
+                file_size = int(args[0])
                 file_name = args[1]
                 current_directory.add_file(file_name, file_size)
     return root_directory
 
 
-def _all_directory_sizes(directory):
+def _all_directory_sizes(directory: Directory) -> Generator[int]:
     yield directory.total_size()
     for child in directory.contents:
         if isinstance(child, Directory):
