@@ -7,7 +7,6 @@ from .Grid import Grid
 from .IntRangeMap import IntRangeMap
 from .IntRangeSet import IntRangeSet
 from .LinkedList import LinkedList, Node
-from .Shape import Shape
 from .UndirectedGraph import UndirectedGraph
 
 __all__ = [
@@ -22,7 +21,6 @@ __all__ = [
     "IntRangeMap",
     "LinkedList",
     "Node",
-    "Shape",
     "UndirectedGraph",
     "Variable",
 ]
