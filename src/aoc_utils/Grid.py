@@ -1,8 +1,13 @@
+"""Defines a class for storing and navigating two-dimensional grids."""
+
+
 import heapq
 from typing import Iterable
 
 
 class Grid:
+    """Represents a 2-D grid indexed by row and column."""
+
     def __init__(self):
         self.values = {}
         self.min_i = None
@@ -14,6 +19,7 @@ class Grid:
 
     @classmethod
     def from_puzzle_input(cls, puzzle_input: list[str]) -> "Grid":
+        """Creates a grid from rows of puzzle input."""
         g = Grid()
         for i, row in enumerate(puzzle_input):
             for j, val in enumerate(row):
@@ -21,7 +27,7 @@ class Grid:
         return g
 
     def repeat(self, n_i: int, n_j: int) -> "Grid":
-        """Returns a new Grid consisting of self, repeated n_i times vertically and n_j times horizontally."""
+        """Returns a grid tiled ``n_i`` times vertically and ``n_j`` times horizontally."""
         g = Grid()
         for i in range(self.height * n_i):
             for j in range(self.width * n_j):
@@ -29,22 +35,28 @@ class Grid:
         return g
 
     def at(self, i: int, j: int) -> int | str:
+        """Returns the value at the given row and column."""
         return self.values[(i, j)]
 
     def values_at_row(self, row: int) -> dict[tuple[int, int], str]:
+        """Returns the coordinates and values of cells in the given row."""
         return {(i, j): val for (i, j), val in self.values.items() if i == row}
 
     def values_at_column(self, column: int) -> dict[tuple[int, int], str]:
+        """Returns the coordinates and values of cells in the given column."""
         return {(i, j): val for (i, j), val in self.values.items() if j == column}
 
     def in_bounds(self, i: int, j: int) -> bool:
+        """Returns whether the grid contains a cell at the given coordinates."""
         return (i, j) in self.values
 
     def __iter__(self):
+        """Iterates over grid coordinates in sorted order."""
         for i, j in sorted(self.values.keys()):
             yield (i, j)
 
     def __repr__(self):
+        """Returns a row-by-row string representation of the grid."""
         output = []
         for i in range(self.height):
             s = []
@@ -54,6 +66,7 @@ class Grid:
         return "\n".join(output)
 
     def set(self, i: int, j: int, val: int | str) -> None:
+        """Sets a cell's value and updates the grid's dimensions."""
         self.values[(i, j)] = val
         self.max_i = i if self.max_i is None else max(self.max_i, i)
         self.min_i = i if self.min_i is None else min(self.min_i, i)
@@ -63,11 +76,13 @@ class Grid:
         self.width = self.max_j - self.min_j + 1
 
     def __eq__(self, other) -> bool:
+        """Returns whether another grid has the same dimensions and cell values."""
         if not isinstance(other, Grid):
             return False
         return (self.width == other.width) and (self.height == other.height) and (self.values == other.values)
 
     def where(self, val: str) -> list[tuple[int, int]]:
+        """Returns the coordinates of cells that contain the given value."""
         return [(i, j) for (i, j), v in self.values.items() if v == val]
 
     def neighbors(
@@ -78,8 +93,12 @@ class Grid:
         include_diagonals: bool = False,
     ) -> Iterable[tuple[int, int]]:
         """
-        allow_wrap_around: If True, wraps the point's coordinates around as if the grid extends to infinity.
-        include_diagonals: If True, includes diagonal squares as neighbors.
+        Returns the neighboring coordinates of a point.
+
+        Args:
+            point: The row and column whose neighbors are returned.
+            allow_wrap_around: Whether neighbors wrap across the grid edges.
+            include_diagonals: Whether diagonal cells are included.
         """
         (i, j) = point
         directions = [(1, 0), (-1, 0), (0, 1), (0, -1)]
@@ -104,7 +123,13 @@ class Grid:
         max_path_length: int | None = None,
         allow_wrap_around: bool = False,
     ) -> dict[tuple[int, int], int]:
+        """Returns shortest path lengths from ``start`` using unit-cost moves.
 
+        Args:
+            start: The coordinate where the search begins.
+            max_path_length: The maximum distance included in the results.
+            allow_wrap_around: Whether moves wrap across the grid edges.
+        """
         q = [(0, start)]
         dists = {start: 0}
         visited = set()
