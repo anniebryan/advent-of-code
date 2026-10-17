@@ -10,25 +10,39 @@ from aoc_utils import Cube, Grid
 
 def parse_input(puzzle_input: list[str]) -> tuple[Grid, list[int | str]]:
     grid = Grid()
-    for i, line in enumerate(puzzle_input):
+
+    i = 0
+    while True:
+        line = puzzle_input[i]
         if line == "":
             break
         for j, char in enumerate(line):
             if char != " ":
                 grid.set(i, j, char)
+        i += 1
+
     path = []
     for ch in re.findall(r"(\d+|L|R)", puzzle_input[i + 1]):
         if ch in {"L", "R"}:
             path.append(ch)
         else:
             path.append(int(ch))
+
     return grid, path
 
 
-def solve_part_1(puzzle_input: list[str]):
+def _get_starting_position(grid: Grid) -> tuple[int, int]:
+    return min(loc for loc, value in grid.values_at_row(0).items() if value == ".")
+
+
+def _password(row: int, col: int, facing: int) -> int:
+    return 1000 * (row + 1) + 4 * (col + 1) + facing
+
+
+def solve_part_1(puzzle_input: list[str]) -> int:
     grid, path = parse_input(puzzle_input)
 
-    i, j = min({loc for loc, val in grid.values_at_row(0).items() if val == "."})
+    i, j = _get_starting_position(grid)
     di, dj = (0, 1)  # facing right
 
     for step in path:
@@ -37,6 +51,7 @@ def solve_part_1(puzzle_input: list[str]):
         elif step == "R":
             di, dj = dj, -di
         else:
+            assert isinstance(step, int)
             for _ in range(step):
                 ni, nj = i + di, j + dj
                 if not grid.in_bounds(ni, nj):  # wrap around
@@ -60,16 +75,15 @@ def solve_part_1(puzzle_input: list[str]):
                 i, j = ni, nj
 
     facing = {(0, 1): 0, (1, 0): 1, (0, -1): 2, (-1, 0): 3}[(di, dj)]
-    return 1000 * (i + 1) + 4 * (j + 1) + facing
+    return _password(i, j, facing)
 
 
-def solve_part_2(puzzle_input: list[str]):
+def solve_part_2(puzzle_input: list[str]) -> int:
     grid, path = parse_input(puzzle_input)
 
     cube = Cube.from_grid(grid)
 
-    start_col = min(col for (row, col), tile in grid.values.items() if row == 0 and tile == ".")
-    face_id, row, col = cube.map_point(0, start_col)
+    face_id, row, col = cube.map_point(*_get_starting_position(grid))
     facing = 0  # facing right
 
     for step in path:
@@ -78,6 +92,7 @@ def solve_part_2(puzzle_input: list[str]):
         elif step == "R":
             facing = (facing + 1) % 4
         else:
+            assert isinstance(step, int)
             for _ in range(step):
                 d_row, d_col = Cube.DIRS[facing]
                 next_face = face_id
@@ -91,4 +106,4 @@ def solve_part_2(puzzle_input: list[str]):
                 face_id, row, col, facing = next_face, next_row, next_col, next_facing
 
     row, col = cube.unmap_point(face_id, row, col)
-    return 1000 * (row + 1) + 4 * (col + 1) + facing
+    return _password(row, col, facing)

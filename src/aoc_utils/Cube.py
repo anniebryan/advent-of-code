@@ -1,10 +1,13 @@
+"""Defines classes for representing cube faces and folded 3-D cubes."""
+
+
 from collections import defaultdict, deque
 
 from .Grid import Grid
 
 
 def _neg(vector: tuple[int, int, int]) -> tuple[int, int, int]:
-    """Return the vector facing the opposite direction."""
+    """Returns the vector pointing in the opposite direction."""
     return tuple(-value for value in vector)  # pyright: ignore[reportReturnType]
 
 
@@ -27,6 +30,7 @@ class CubeFace:
         self.values = values
 
     def at(self, row: int, col: int) -> str:
+        """Returns the value at the given face-local coordinates."""
         return self.values[row, col]
 
 
@@ -70,7 +74,7 @@ class Cube:
 
     @classmethod
     def from_grid(cls, grid: Grid) -> "Cube":
-        """Identify six equal faces and fold their 2D net into a cube."""
+        """Creates a cube by identifying six equal faces and folding their 2D into a 3-D cube."""
         face_size = int((len(grid.values) // 6) ** 0.5)
         face_tiles = defaultdict(dict)
         for row, col in grid:
@@ -106,15 +110,12 @@ class Cube:
         return cls(face_size, faces, face_positions, orientations)
 
     def map_point(self, row: int, col: int) -> tuple[int, int, int]:
-        """
-        Given (row, col) coordinates of the original puzzle input, returns the (face_id, local_row, local_col) coordinates
-        on the Cube.
-        """
+        """Maps original puzzle coordinates to ``(face_id, local_row, local_col)`` coordinates on the cube."""
         position = row // self.face_size, col // self.face_size
         return self.face_at_position[position], row % self.face_size, col % self.face_size
 
     def unmap_point(self, face_id: int, row: int, col: int) -> tuple[int, int]:
-        """Map face-local coordinates back to the original grid."""
+        """Maps face-local coordinates back to the original grid."""
         face_row, face_col = self.face_positions[face_id]
         return face_row * self.face_size + row, face_col * self.face_size + col
 
@@ -125,7 +126,7 @@ class Cube:
         col: int,
         direction: int,
     ) -> tuple[int, int, int, int]:
-        """Return ``(face_id, row, col, direction)`` after crossing an edge."""
+        """Returns ``(face_id, row, col, direction)`` after crossing a cube edge."""
         normal, right, down = self.orientations[face_id]
         outgoing = (right, down, _neg(right), _neg(down))[direction]
         destination = self.face_at_normal[outgoing]
