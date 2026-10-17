@@ -4,77 +4,103 @@ Day 21: Monkey Math
 """
 
 import operator
-import re
+from dataclasses import dataclass
 
-OPS = {"+": operator.add, "-": operator.sub, "*": operator.mul, "/": operator.truediv}
+from aoc_utils import Expression, Variable
 
-INVERSE_OPS = {"+": operator.sub, "-": operator.add, "*": operator.truediv, "/": operator.mul}
-
-
-# TODO move to utils
-class Expression:
-    def __init__(self, left, right, operation):
-        self.left = left
-        self.right = right
-        self.op_symbol = operation
-
-    def __str__(self):
-        return f"({self.left} {self.op_symbol} {self.right})"
+OPS = {
+    "+": operator.add,
+    "-": operator.sub,
+    "*": operator.mul,
+    "/": operator.truediv,
+}
 
 
+@dataclass
 class Monkey:
-    def __init__(self, row):
-        match = re.match(f"(.*): (\d+)", row)
-        if match is not None:
-            (name, number) = match.groups()
-            self.name = name
-            self.number = int(number)
-        else:
-            match = re.match(f"(.*): (.*) (\+|\-|\*|\/) (.*)", row)
-            assert match is not None
-            (name, monkey_one, operation, monkey_two) = match.groups()
-            self.name = name
-            self.number = None
-            self.monkey_one_name = monkey_one
-            self.monkey_two_name = monkey_two
-            self.operation = operation
+    number: Variable | int | None
+    monkey_one_name: str | None
+    monkey_two_name: str | None
+    operation: str | None
 
-    def get_number(self, monkeys):
+    def get_number(self, monkeys: dict[str, "Monkey"]) -> int | Variable | Expression:
         if self.number is not None:
             return self.number
 
-        left_val = monkeys[self.monkey_one_name].get_number(monkeys)
-        right_val = monkeys[self.monkey_two_name].get_number(monkeys)
+        assert self.monkey_one_name is not None
+        monkey_one = monkeys[self.monkey_one_name]
 
+        assert self.monkey_two_name is not None
+        monkey_two = monkeys[self.monkey_two_name]
+
+        left_val = monkey_one.get_number(monkeys)
+        right_val = monkey_two.get_number(monkeys)
+
+        assert self.operation is not None
         if isinstance(left_val, int) and isinstance(right_val, int):
             return int(OPS[self.operation](left_val, right_val))
-        else:
-            return Expression(left_val, right_val, self.operation)
+        return Expression(left_val, right_val, self.operation)
 
 
 def parse_input(puzzle_input: list[str]) -> dict[str, Monkey]:
     monkeys = {}
+
     for row in puzzle_input:
-        monkey = Monkey(row)
-        monkeys[monkey.name] = monkey
+        name, expression = row.split(": ", 1)
+        parts = expression.split()
+
+        if len(parts) == 1:
+            monkey = Monkey(int(parts[0]), None, None, None)
+        else:
+            left, operation, right = parts
+            monkey = Monkey(None, left, right, operation)
+
+        monkeys[name] = monkey
+
     return monkeys
 
 
-def _set_equal(monkeys):
+def _reverse_operation(operation: str, target: int, known: int, unknown_on_left: bool) -> int:
+    match operation:
+        case "+":
+            return target - known
+        case "-":
+            return target + known if unknown_on_left else known - target
+        case "*":
+            return int(target / known)
+        case "/":
+            return int(target * known) if unknown_on_left else int(known / target)
+        case _:
+            raise ValueError(f"Unsupported operation: {operation}")
+
+
+def _set_equal(monkeys: dict[str, Monkey]):
     root_monkey = monkeys["root"]
-    monkeys["humn"].number = "X"
-    target_value = monkeys[root_monkey.monkey_two_name].get_number(monkeys)
-    expression = monkeys[root_monkey.monkey_one_name].get_number(monkeys)
-    while not ((isinstance(expression, str)) or isinstance(expression.left, int) and isinstance(expression.right, int)):
-        if isinstance(expression.right, int):
-            target_value = int(INVERSE_OPS[expression.op_symbol](target_value, expression.right))
-            expression = expression.left
-        elif isinstance(expression.left, int):
-            if expression.op_symbol in {"+", "*"}:
-                target_value = int(INVERSE_OPS[expression.op_symbol](target_value, expression.left))
-            else:
-                target_value = int(OPS[expression.op_symbol](expression.left, target_value))
+    monkeys["humn"].number = Variable("X")
+
+    assert root_monkey.monkey_one_name is not None
+    monkey_one = monkeys[root_monkey.monkey_one_name]
+
+    assert root_monkey.monkey_two_name is not None
+    monkey_two = monkeys[root_monkey.monkey_two_name]
+
+    expression = monkey_one.get_number(monkeys)
+    target_value = monkey_two.get_number(monkeys)
+    assert isinstance(target_value, int)
+
+    while isinstance(expression, Expression):
+        if isinstance(expression.left, int):
+            target_value = _reverse_operation(
+                expression.op_symbol, target_value, expression.left, unknown_on_left=False
+            )
             expression = expression.right
+        else:
+            assert isinstance(expression.right, int)
+            target_value = _reverse_operation(
+                expression.op_symbol, target_value, expression.right, unknown_on_left=True
+            )
+            expression = expression.left
+
     return target_value
 
 

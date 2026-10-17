@@ -2,6 +2,7 @@ from .Cube import Cube
 from .DirectedGraph import DirectedGraph
 from .DirectedWeightedGraph import DirectedWeightedGraph
 from .Directory import Directory, File
+from .Expression import Expression, Variable
 from .Grid import Grid
 from .IntRangeMap import IntRangeMap
 from .IntRangeSet import IntRangeSet
@@ -14,6 +15,7 @@ __all__ = [
     "DirectedGraph",
     "DirectedWeightedGraph",
     "Directory",
+    "Expression",
     "File",
     "Grid",
     "IntRangeSet",
@@ -22,4 +24,5 @@ __all__ = [
     "Node",
     "Shape",
     "UndirectedGraph",
+    "Variable",
 ]
