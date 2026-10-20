@@ -4,22 +4,27 @@ Day 12: Passage Pathing
 """
 
 from collections import defaultdict, deque
+from typing import Generator
 
 
 def parse_input(puzzle_input: list[str]) -> set[tuple[str, str]]:
-    edges = set()
+    edges: set[tuple[str, str]] = set()
     for line in puzzle_input:
         x, y = line.split("-")
         edges.add((x.strip(), y.strip()))
     return edges
 
 
-is_end = lambda s: s == "end"
-is_small = lambda s: s.islower() and not is_end(s)
+def _is_end(s: str) -> bool:
+    return s == "end"
 
 
-def _get_neighbors(edges):
-    neighbors = defaultdict(set)
+def _is_small(s: str) -> bool:
+    return s.islower() and not _is_end(s)
+
+
+def _get_neighbors(edges: set[tuple[str, str]]) -> dict[str, set[str]]:
+    neighbors: dict[str, set[str]] = defaultdict(set)
     for edge in edges:
         x, y = edge
         if x != "start":
@@ -29,8 +34,8 @@ def _get_neighbors(edges):
     return neighbors
 
 
-def _cave_generator(neighbors, part_2):
-    queue = deque()
+def _cave_generator(neighbors: dict[str, set[str]], part_2: bool) -> Generator[list[str]]:
+    queue: deque[tuple[list[str], str, set[str], str | None]] = deque()
     start_path = (["start"], "start", set(), None)
     queue.append(start_path)
 
@@ -39,9 +44,9 @@ def _cave_generator(neighbors, part_2):
 
         for neighbor in neighbors[most_recent]:
             new_path = path + [neighbor]
-            if is_end(neighbor):
+            if _is_end(neighbor):
                 yield new_path
-            elif is_small(neighbor):
+            elif _is_small(neighbor):
                 new_small_caves_visited = small_caves_visited.union({neighbor})
                 if part_2:
                     if small_cave_visited_twice is None:
@@ -55,13 +60,15 @@ def _cave_generator(neighbors, part_2):
                 queue.append((new_path, neighbor, small_caves_visited, small_cave_visited_twice))
 
 
-def solve_part_1(puzzle_input: list[str]):
+def _solve(puzzle_input: list[str], part_2: bool) -> int:
     edges = parse_input(puzzle_input)
     neighbors = _get_neighbors(edges)
-    return len(list(_cave_generator(neighbors, False)))
+    return len(list(_cave_generator(neighbors, part_2)))
 
 
-def solve_part_2(puzzle_input: list[str]):
-    edges = parse_input(puzzle_input)
-    neighbors = _get_neighbors(edges)
-    return len(list(_cave_generator(neighbors, True)))
+def solve_part_1(puzzle_input: list[str]) -> int:
+    return _solve(puzzle_input, False)
+
+
+def solve_part_2(puzzle_input: list[str]) -> int:
+    return _solve(puzzle_input, True)

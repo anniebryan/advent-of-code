@@ -11,9 +11,9 @@ class PipeGrid:
         self.height = height
         self.width = width
         self.pipes = {}  # maps (i, j) -> character at that location
-        self.starting_pos = None
+        self.starting_pos: tuple[int, int] | None = None
         self.edges = defaultdict(set)  # maps (i, j) -> set of neighbors
-        self.main_loop_tiles = None  # set in determine_main_loop
+        self.main_loop_tiles = set()  # set in determine_main_loop
 
     def in_bounds(self, i: int, j: int) -> bool:
         return 0 <= i <= self.height - 1 and 0 <= j <= self.width - 1
@@ -62,7 +62,8 @@ class PipeGrid:
     def determine_main_loop(self) -> dict[tuple[int, int], int]:
         """Return map from (i, j) -> int distance when traveling along the main loop"""
         dist = 0
-        res = {self.starting_pos: 0}
+        assert self.starting_pos is not None
+        res: dict[tuple[int, int], int] = {self.starting_pos: 0}
         seen = {self.starting_pos}
         pos_a, pos_b = self.edges[self.starting_pos]
         while (pos_a is not None) and (pos_b is not None):
@@ -87,6 +88,7 @@ class PipeGrid:
         return res
 
     def determine_start_tile(self) -> str:
+        assert self.starting_pos is not None
         starting_edges = self.edges[self.starting_pos]
         i, j = self.starting_pos
         if starting_edges == {(i - 1, j), (i + 1, j)}:
@@ -129,12 +131,12 @@ def parse_input(puzzle_input: list[str]) -> PipeGrid:
     return pg
 
 
-def solve_part_1(puzzle_input: list[str]):
+def solve_part_1(puzzle_input: list[str]) -> int:
     pg = parse_input(puzzle_input)
     main_loop = pg.determine_main_loop()
     return max(main_loop.values())
 
 
-def solve_part_2(puzzle_input: list[str]):
+def solve_part_2(puzzle_input: list[str]) -> int:
     pg = parse_input(puzzle_input)
     return pg.num_enclosed_tiles()

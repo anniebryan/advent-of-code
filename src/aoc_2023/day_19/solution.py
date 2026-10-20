@@ -7,6 +7,9 @@ import re
 from enum import Enum, auto
 from math import prod
 
+LINE_PATTERN = re.compile(r"(?P<name>.*)\{(?P<rule>.*)\}")
+RULE_PATTERN = re.compile(r"(?P<varname>[a-z])(?P<sign>[<>])(?P<threshold>\d+)")
+
 MIN_VALUE = 1
 MAX_VALUE = 4_000
 
@@ -36,7 +39,7 @@ def _parse_outcome(outcome: str) -> "Outcome | Rule | str":
 class Rule:
     def __init__(self, rule: str):
         cond, rest = rule.split(":", 1)
-        match = re.match(r"(?P<varname>[a-z])(?P<sign>[<>])(?P<threshold>\d+)", cond)
+        match = re.match(RULE_PATTERN, cond)
         assert match is not None
         self.varname = match.group("varname")
         self.sign = match.group("sign")
@@ -66,16 +69,20 @@ class Rule:
 
 
 def parse_input(puzzle_input: list[str]) -> tuple[dict[str, Rule], list[dict[str, int]]]:
-    rules = {}
-    for i, line in enumerate(puzzle_input):
+    rules: dict[str, Rule] = {}
+
+    i = 0
+    while True:
+        line = puzzle_input[i]
         if line == "":
             break
-        match = re.match(r"(?P<name>.*)\{(?P<rule>.*)\}", line)
+        match = re.match(LINE_PATTERN, line)
         assert match is not None
         workflow_name = match.group("name")
         rules[workflow_name] = Rule(match.group("rule"))
+        i += 1
 
-    all_parts = []
+    all_parts: list[dict[str, int]] = []
     for line in puzzle_input[i + 1 :]:
         parts = {}
         for part in line[1:-1].split(","):
@@ -151,7 +158,7 @@ def _num_combinations_accepted(
     return num_combinations
 
 
-def solve_part_1(puzzle_input: list[str]):
+def solve_part_1(puzzle_input: list[str]) -> int:
     rules, all_parts = parse_input(puzzle_input)
     total_rating = 0
     for part in all_parts:
@@ -160,17 +167,12 @@ def solve_part_1(puzzle_input: list[str]):
     return total_rating
 
 
-def solve_part_2(puzzle_input: list[str]):
+def solve_part_2(puzzle_input: list[str]) -> int:
     rules, _ = parse_input(puzzle_input)
     return _num_combinations_accepted(
-        rules,
-        rules["in"],
-        x_min=MIN_VALUE,
-        x_max=MAX_VALUE,
-        m_min=MIN_VALUE,
-        m_max=MAX_VALUE,
-        a_min=MIN_VALUE,
-        a_max=MAX_VALUE,
-        s_min=MIN_VALUE,
-        s_max=MAX_VALUE,
+        rules, rules["in"],
+        x_min=MIN_VALUE, x_max=MAX_VALUE,
+        m_min=MIN_VALUE, m_max=MAX_VALUE,
+        a_min=MIN_VALUE, a_max=MAX_VALUE,
+        s_min=MIN_VALUE, s_max=MAX_VALUE,
     )

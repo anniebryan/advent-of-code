@@ -9,6 +9,8 @@ from typing import Callable
 
 import regex as re
 
+REGEX_PATTERN = re.compile(r"(?P<node>.*) = \((?P<left>.*), (?P<right>.*)\)")
+
 
 class Graph:
     def __init__(self):
@@ -16,20 +18,20 @@ class Graph:
         self.left_edges = {}
         self.right_edges = {}
 
-    def add_node(self, node, left_edge, right_edge):
+    def add_node(self, node: str, left_edge: str, right_edge: str) -> None:
         self.nodes.add(node)
         self.nodes.add(left_edge)
         self.nodes.add(right_edge)
         self.left_edges[node] = left_edge
         self.right_edges[node] = right_edge
 
-    def move_left(self, node):
+    def move_left(self, node: str) -> str:
         return self.left_edges[node]
 
-    def move_right(self, node):
+    def move_right(self, node: str) -> str:
         return self.right_edges[node]
 
-    def move(self, inst, node):
+    def move(self, inst: str, node: str) -> str:
         if inst == "L":
             return self.move_left(node)
         elif inst == "R":
@@ -49,7 +51,7 @@ def parse_input(puzzle_input: list[str]) -> tuple[list[str], Graph]:
     inst_ls = list(puzzle_input[0])
     graph = Graph()
     for line in puzzle_input[2:]:
-        match = re.match(r"(?P<node>.*) = \((?P<left>.*), (?P<right>.*)\)", line)
+        match = re.match(REGEX_PATTERN, line)
         assert match is not None
         node = match.group("node")
         left = match.group("left")
@@ -67,15 +69,15 @@ def _solve(start_node: str, end_cond: Callable[[str], bool], graph: Graph, instr
     return num_steps
 
 
-def solve_part_1(puzzle_input: list[str]):
+def solve_part_1(puzzle_input: list[str]) -> int:
     inst_ls, graph = parse_input(puzzle_input)
     start_node = "AAA"
     if start_node not in graph.nodes:
-        return "N/A"
+        raise ValueError("Start node not found")
     return _solve(start_node, lambda node: node == "ZZZ", graph, cycle(inst_ls))
 
 
-def solve_part_2(puzzle_input: list[str]):
+def solve_part_2(puzzle_input: list[str]) -> int:
     inst_ls, graph = parse_input(puzzle_input)
     cycle_lens = []
     for start_node in graph.all_nodes_ending_with("A"):

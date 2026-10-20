@@ -5,9 +5,14 @@ Day 4: Secure Container
 
 import regex as re
 
+REGEX_PATTERN = re.compile(r"(?P<min_r>\d+)-(?P<max_r>\d+)")
+
 
 def parse_input(puzzle_input: list[str]) -> tuple[int, int]:
-    min_r, max_r = (int(x) for x in re.findall(r"(\d+)-(\d+)", puzzle_input[0])[0])
+    match = re.match(REGEX_PATTERN, puzzle_input[0])
+    assert match is not None
+    min_r = int(match.group("min_r"))
+    max_r = int(match.group("max_r"))
     return min_r, max_r
 
 

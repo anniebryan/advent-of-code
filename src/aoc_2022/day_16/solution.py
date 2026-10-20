@@ -7,6 +7,10 @@ from itertools import combinations
 
 import regex as re
 
+REGEX_PATTERN = re.compile(
+    r"Valve (?P<name>.*) has flow rate=(?P<flow_rate>\d+); tunnels? leads? to valves? (?P<tunnels>.*)"
+)
+
 
 class Valve:
     def __init__(self, name, flow_rate, tunnels):
@@ -21,10 +25,11 @@ class Valve:
 def parse_input(puzzle_input: list[str]) -> dict[str, Valve]:
     valves: dict[str, Valve] = {}
     for row in puzzle_input:
-        values = re.match(r"Valve (.*) has flow rate=(\d+); tunnels? leads? to valves? (.*)", row).groups()
-        name = values[0]
-        flow_rate = int(values[1])
-        tunnels = values[2].split(", ")
+        match = re.match(REGEX_PATTERN, row)
+        assert match is not None
+        name = match.group("name")
+        flow_rate = int(match.group("flow_rate"))
+        tunnels = match.group("tunnels").split(", ")
         valve = Valve(name, flow_rate, tunnels)
         valves[name] = valve
     return valves

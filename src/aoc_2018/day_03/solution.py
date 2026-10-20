@@ -7,13 +7,14 @@ from typing import Any
 
 import regex as re
 
+REGEX_PATTERN = re.compile(r"#(\d+) @ (\d+),(\d+): (\d+)x(\d+)")
+
 
 def parse_input(puzzle_input: list[str]) -> list[list[int]]:
-    pattern = r"#(\d+) @ (\d+),(\d+): (\d+)x(\d+)"
     claims = []
     for row in puzzle_input:
         claim = []
-        match = re.match(pattern, row)
+        match = re.match(REGEX_PATTERN, row)
         assert match is not None
         for y in match.groups():
             claim.append(int(y))

@@ -27,6 +27,7 @@ def parse_input(puzzle_input: list[str], part_2: bool) -> tuple[IntRangeSet, dic
             dest_type = match.group("dest")
             curr_map = IntRangeMap(source_type, dest_type)
         elif line != "":
+            assert curr_map is not None
             curr_map.add_line_to_map(line)
         all_maps[(source_type, dest_type)] = curr_map
 
@@ -45,10 +46,12 @@ def _map_seed_to_location(seed_range: IntRangeSet, all_maps: dict[tuple[str, str
 def solve_part_1(puzzle_input: list[str]) -> int:
     seeds_to_plant, all_maps = parse_input(puzzle_input, False)
     location_range = _map_seed_to_location(seeds_to_plant, all_maps)
-    return location_range.min_value
+    assert (mv := location_range.min_value) is not None
+    return mv
 
 
 def solve_part_2(puzzle_input: list[str]) -> int:
     seeds_to_plant, all_maps = parse_input(puzzle_input, True)
     location_range = _map_seed_to_location(seeds_to_plant, all_maps)
-    return location_range.min_value
+    assert (mv := location_range.min_value) is not None
+    return mv

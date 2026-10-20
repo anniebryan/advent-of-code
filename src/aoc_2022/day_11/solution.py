@@ -9,21 +9,18 @@ import regex as re
 
 
 class Monkey:
-    def __init__(self, rows):
-        self.items = [int(n) for n in re.findall("Starting items: (.*)", rows[1])[0].split(", ")]
+    def __init__(self, items, operation, value, divisible_by, throw_if_true, throw_if_false):
+        self.items = items
 
-        operation, value = re.findall(r"Operation: new = old (\*|\+) (.*)", rows[2])[0]
         op = {"+": lambda x, y: x + y, "*": lambda x, y: x * y}[operation]
         if re.match(r"\d", value):
             self.operation = lambda old: op(old, int(value))
         else:
             self.operation = lambda old: op(old, old)
 
-        self.divisible_by = int(re.findall(r"Test: divisible by (\d+)", rows[3])[0])
-        self.test = lambda n: n % self.divisible_by == 0
-
-        self.throw_if_true = int(re.findall(r"If true: throw to monkey (\d+)", rows[4])[0])
-        self.throw_if_false = int(re.findall(r"If false: throw to monkey (\d+)", rows[5])[0])
+        self.divisible_by = divisible_by
+        self.throw_if_true = throw_if_true
+        self.throw_if_false = throw_if_false
 
         self.num_times_inspected = 0
         self.memo = {}
@@ -38,15 +35,20 @@ class Monkey:
             if item not in self.memo:
                 divide_by = 1 if part_2 else 3
                 worry_level = (self.operation(item) // divide_by) % product
-                throw_to = self.throw_if_true if self.test(worry_level) else self.throw_if_false
+                throw_to = self.throw_if_true if worry_level % self.divisible_by == 0 else self.throw_if_false
                 self.memo[item] = (throw_to, worry_level)
             yield self.memo[item]
 
 
 def parse_input(puzzle_input: list[str]) -> dict[int, Monkey]:
-    monkeys = {i: Monkey(puzzle_input[i * 7 : (i * 7) + 6]) for i in range(len(puzzle_input) // 7)}
+    monkeys: dict[int, Monkey] = {}
     for i in range(0, len(puzzle_input), 7):
-        monkeys[i // 7] = Monkey(puzzle_input[i : i + 6])
+        items = [int(n) for n in re.findall("Starting items: (.*)", puzzle_input[i + 1])[0].split(", ")]
+        operation, value = re.findall(r"Operation: new = old (\*|\+) (.*)", puzzle_input[i + 2])[0]
+        divisible_by = int(re.findall(r"Test: divisible by (\d+)", puzzle_input[i + 3])[0])
+        throw_if_true = int(re.findall(r"If true: throw to monkey (\d+)", puzzle_input[i + 4])[0])
+        throw_if_false = int(re.findall(r"If false: throw to monkey (\d+)", puzzle_input[i + 5])[0])
+        monkeys[i // 7] = Monkey(items, operation, value, divisible_by, throw_if_true, throw_if_false)
     return monkeys
 
 

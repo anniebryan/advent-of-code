@@ -4,52 +4,50 @@ Day 14: Restroom Redoubt
 """
 
 from collections import defaultdict
+from dataclasses import dataclass
 from math import prod
 
 import regex as re
 
+REGEX_PATTERN = re.compile(r"p=(?P<px>-?\d+),(?P<py>-?\d+) v=(?P<vx>-?\d+),(?P<vy>-?\d+)")
 
-def parse_input(puzzle_input: list[str]) -> tuple[set[tuple[tuple[int, int], tuple[int, int]]], int, int, bool]:
-    width = int(re.match(r"width=(?P<width>\d+)", puzzle_input[0]).group("width"))
-    height = int(re.match(r"height=(?P<height>\d+)", puzzle_input[1]).group("height"))
-    run_part_2 = puzzle_input[2] == "True"
-    robots = set()
-    for line in puzzle_input[3:]:
-        match = re.match(r"p=(?P<px>-?\d+),(?P<py>-?\d+) v=(?P<vx>-?\d+),(?P<vy>-?\d+)", line)
+
+@dataclass(frozen=True)
+class Robot:
+    px: int
+    py: int
+    vx: int
+    vy: int
+
+    @classmethod
+    def from_line(cls, line: str) -> "Robot":
+        match = re.match(REGEX_PATTERN, line)
         assert match is not None
-        pos = (int(match.group("px")), int(match.group("py")))
-        vel = (int(match.group("vx")), int(match.group("vy")))
-        robots.add((pos, vel))
-    return robots, width, height, run_part_2
+        px = int(match.group("px"))
+        py = int(match.group("py"))
+        vx = int(match.group("vx"))
+        vy = int(match.group("vy"))
+        return Robot(px, py, vx, vy)
+
+    def timestamp(self, width: int, height: int) -> "Robot":
+        new_x = (self.px + self.vx) % width
+        new_y = (self.py + self.vy) % height
+        return Robot(new_x, new_y, self.vx, self.vy)
 
 
-def _print_robots(robots, width, height):
-    robot_locs = defaultdict(int)
-    for robot in robots:
-        (i, j), vel = robot
-        robot_locs[(i, j)] += 1
+def parse_input(puzzle_input: list[str]) -> tuple[set[Robot], int, int]:
+    width = int(puzzle_input[0].removeprefix("width="))
+    height = int(puzzle_input[1].removeprefix("height="))
 
-    output = []
-    for j in range(height):
-        s = []
-        for i in range(width):
-            if robot_locs[(i, j)] > 0:
-                s.append("X")
-            else:
-                s.append(" ")
-        output.append("".join(s))
-    print("\n".join(output))
+    robots: set[Robot] = set()
+    for line in puzzle_input[2:]:
+        robots.add(Robot.from_line(line))
+
+    return robots, width, height
 
 
-def _timestamp(robots: set[tuple[tuple[int, int], tuple[int, int]]], width: int, height: int) -> set:
-    new_robots = set()
-    for pos, vel in robots:
-        px, py = pos
-        vx, vy = vel
-        new_x = (px + vx) % width
-        new_y = (py + vy) % height
-        new_robots.add(((new_x, new_y), vel))
-    return new_robots
+def _timestamp(robots: set[Robot], width: int, height: int) -> set[Robot]:
+    return {robot.timestamp(width, height) for robot in robots}
 
 
 def _in_top_half(j: int, height: int) -> bool:
@@ -60,39 +58,31 @@ def _in_left_half(i: int, width: int) -> bool:
     return i < width // 2
 
 
-def _calc_safety_score(robots: set[tuple[tuple[int, int], tuple[int, int]]], width: int, height: int) -> set:
-    quadrants = defaultdict(int)
+def _calc_safety_score(robots: set[Robot], width: int, height: int) -> int:
+    quadrants: dict[int, int] = defaultdict(int)
     for robot in robots:
-        (i, j), _ = robot
-        if j != height // 2 and i != width // 2:
-            q = 2 * int(_in_left_half(i, width)) + int(_in_top_half(j, height))
+        if robot.py != height // 2 and robot.px != width // 2:
+            q = 2 * int(_in_left_half(robot.px, width)) + int(_in_top_half(robot.py, height))
             quadrants[q] += 1
     return prod(quadrants.values())
 
 
-def _overlap(robots):
-    seen = set()
-    for pos, _ in robots:
-        if pos in seen:
-            return True
-        seen.add(pos)
-    return False
+def _overlap(robots: set[Robot]) -> bool:
+    unique_pos = {(robot.px, robot.py) for robot in robots}
+    return len(unique_pos) != len(robots)
 
 
-def solve_part_1(puzzle_input: list[str]):
-    robots, width, height, _ = parse_input(puzzle_input)
+def solve_part_1(puzzle_input: list[str]) -> int:
+    robots, width, height = parse_input(puzzle_input)
     for _ in range(100):
         robots = _timestamp(robots, width, height)
     return _calc_safety_score(robots, width, height)
 
 
-def solve_part_2(puzzle_input: list[str]):
-    robots, width, height, run_part_2 = parse_input(puzzle_input)
-    if not run_part_2:
-        return
+def solve_part_2(puzzle_input: list[str]) -> int:
+    robots, width, height = parse_input(puzzle_input)
     i = 0
     while _overlap(robots):
         i += 1
         robots = _timestamp(robots, width, height)
-    _print_robots(robots, width, height)
     return i

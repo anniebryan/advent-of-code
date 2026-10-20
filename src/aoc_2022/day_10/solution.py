@@ -37,7 +37,7 @@ def parse_input(puzzle_input: list[str]) -> Generator[tuple[int, int]]:
             print(f"Cannot parse instruction: {row}")
 
 
-def solve_part_1(puzzle_input: list[str]):
+def solve_part_1(puzzle_input: list[str]) -> int:
     cycles_of_interest = {20, 60, 100, 140, 180, 220}
     total = 0
     for cycle, register in parse_input(puzzle_input):
@@ -46,7 +46,7 @@ def solve_part_1(puzzle_input: list[str]):
     return total
 
 
-def solve_part_2(puzzle_input: list[str]):
+def solve_part_2(puzzle_input: list[str]) -> str:
     s = ["\n"]
     for cycle, register in parse_input(puzzle_input):
         sprite = {register - 1, register, register + 1}

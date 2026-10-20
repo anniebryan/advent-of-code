@@ -13,7 +13,7 @@ def parse_input(puzzle_input: list[str]) -> Grid:
     return Grid.from_puzzle_input(puzzle_input)
 
 
-def _move_beam(g: Grid, start_pos: tuple[int, int], start_direction: tuple[int, int]) -> Iterator[tuple[int, int]]:
+def _move_beam(g: Grid, start_pos: tuple[int, int], start_direction: tuple[int, int]) -> set[tuple[int, int]]:
     q = deque([(start_pos, start_direction)])
     seen_pos_direction = set()
     visited_locs = set()
@@ -72,12 +72,12 @@ def _all_possible_start_configs(g: Grid) -> Iterator[tuple[tuple[int, int], tupl
             yield ((i, j), (di, 0))
 
 
-def solve_part_1(puzzle_input: list[str]):
+def solve_part_1(puzzle_input: list[str]) -> int:
     g = parse_input(puzzle_input)
     return _calc_num_energized(g, (0, 0), (0, 1))
 
 
-def solve_part_2(puzzle_input: list[str]):
+def solve_part_2(puzzle_input: list[str]) -> int:
     g = parse_input(puzzle_input)
     max_energized = 0
     for start_pos, start_dir in _all_possible_start_configs(g):

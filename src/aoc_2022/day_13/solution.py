@@ -67,7 +67,7 @@ def solve_part_2(puzzle_input: list[str]):
     packets = parsed_lines
     divider_packets = ([[2]], [[6]])
     for packet in divider_packets:
-        packets.append(packet)
+        packets.append(packet)  # pyright: ignore[reportArgumentType]
 
     div_packet_idx_prod = 1
     for i, packet in enumerate(sorted(packets, key=cmp_to_key(_compare_pair))):

@@ -6,13 +6,12 @@ Day 17: Chronospatial Computer
 import regex as re
 
 
-def parse_input(puzzle_input: list[str]) -> tuple[bool, int, int, int, list[int]]:
-    run_part_2 = puzzle_input[0] == "T"
-    reg_a = int(re.match(r"Register A: (?P<a>\d+)", puzzle_input[1]).group("a"))
-    reg_b = int(re.match(r"Register B: (?P<b>\d+)", puzzle_input[2]).group("b"))
-    reg_c = int(re.match(r"Register C: (?P<c>\d+)", puzzle_input[3]).group("c"))
-    prog = [int(d) for d in re.match(r"Program: (?P<program>.*)", puzzle_input[5]).group("program").split(",")]
-    return run_part_2, reg_a, reg_b, reg_c, prog
+def parse_input(puzzle_input: list[str]) -> tuple[int, int, int, list[int]]:
+    reg_a = int(puzzle_input[0].removeprefix("Register A: "))
+    reg_b = int(puzzle_input[1].removeprefix("Register B: "))
+    reg_c = int(puzzle_input[2].removeprefix("Register C: "))
+    prog = [int(d) for d in puzzle_input[4].removeprefix("Program: ").split(",")]
+    return reg_a, reg_b, reg_c, prog
 
 
 def _combo(operand: int, reg_a: int, reg_b: int, reg_c: int) -> int:
@@ -27,7 +26,14 @@ def _combo(operand: int, reg_a: int, reg_b: int, reg_c: int) -> int:
     raise ValueError(f"Unexpected {operand=}")
 
 
-def _execute_instruction(reg_a, reg_b, reg_c, i, opcode, operand):
+def _execute_instruction(
+        reg_a: int,
+        reg_b: int,
+        reg_c: int,
+        i: int,
+        opcode: int,
+        operand: int,
+) -> tuple[int, int, int, int, int | None]:
     inst_pointer = i + 2
     output = None
 
@@ -64,7 +70,7 @@ def _run_program(reg_a: int, reg_b: int, reg_c: int, prog: list[int]) -> list[in
     return all_outputs
 
 
-def _min_reg_a(reg_a, reg_b, reg_c, prog, prog_ix):
+def _min_reg_a(reg_a: int, reg_b: int, reg_c: int, prog: list[int], prog_ix) -> int | None:
     if prog_ix < 0:
         return reg_a
 
@@ -83,13 +89,13 @@ def _min_reg_a(reg_a, reg_b, reg_c, prog, prog_ix):
     return None
 
 
-def solve_part_1(puzzle_input: list[str]):
-    _, reg_a, reg_b, reg_c, prog = parse_input(puzzle_input)
-    return ",".join([str(o) for o in _run_program(reg_a, reg_b, reg_c, prog)])
+def solve_part_1(puzzle_input: list[str]) -> str:
+    reg_a, reg_b, reg_c, prog = parse_input(puzzle_input)
+    return ",".join(str(o) for o in _run_program(reg_a, reg_b, reg_c, prog))
 
 
-def solve_part_2(puzzle_input: list[str]):
-    run_part_2, _, reg_b, reg_c, prog = parse_input(puzzle_input)
-    if not run_part_2:
-        return
-    return _min_reg_a(0, reg_b, reg_c, prog, len(prog) - 1)
+def solve_part_2(puzzle_input: list[str]) -> int:
+    _, reg_b, reg_c, prog = parse_input(puzzle_input)
+    result = _min_reg_a(0, reg_b, reg_c, prog, len(prog) - 1)
+    assert result is not None
+    return result

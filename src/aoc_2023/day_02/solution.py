@@ -5,12 +5,14 @@ Day 2: Cube Conundrum
 
 import regex as re
 
+REGEX_PATTERN = re.compile(r"Game (?P<game_id>\d+): (?P<sets>.*)")
+
 
 def parse_input(puzzle_input: list[str]) -> dict[int, list[dict[str, int]]]:
-    pattern = r"Game (?P<game_id>\d+): (?P<sets>.*)"
     game_map = {}
     for line in puzzle_input:
-        match = re.match(pattern, line)
+        match = re.match(REGEX_PATTERN, line)
+        assert match is not None
         game_id = match.group("game_id")
         game_records = []
         for game_set in match.group("sets").split("; "):

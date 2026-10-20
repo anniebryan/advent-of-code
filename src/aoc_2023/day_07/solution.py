@@ -5,6 +5,7 @@ Day 7: Camel Cards
 
 from collections import Counter
 from functools import cmp_to_key
+from typing import Callable
 
 
 def parse_input(puzzle_input: list[str]) -> list[tuple[list[str], int]]:
@@ -59,7 +60,12 @@ def _get_best_type(cards: Counter) -> int:
     return 0
 
 
-def _compare_hands(hand_1, hand_2, type_fn, card_values) -> int:
+def _compare_hands(
+        hand_1: tuple[list[str], int],
+        hand_2: tuple[list[str], int],
+        type_fn: Callable[[Counter], int],
+        card_values: dict[str, int],
+) -> int:
 
     cards_1, cards_2 = hand_1[0], hand_2[0]
     counter_1, counter_2 = Counter(cards_1), Counter(cards_2)
@@ -75,22 +81,25 @@ def _compare_hands(hand_1, hand_2, type_fn, card_values) -> int:
     raise ValueError(f"Could not determine order between {cards_1} and {cards_2}")
 
 
-def _calc_total_winnings(hands, key) -> int:
+def _calc_total_winnings(hands: list[tuple[list[str], int]], key: Callable) -> int:
     total_winnings = 0
     for i, (_, bid) in enumerate(sorted(hands, key=key)):
         total_winnings += bid * (i + 1)
     return total_winnings
 
 
-def solve_part_1(puzzle_input: list[str]):
+def _solve(puzzle_input: list[str], part_2: bool) -> int:
     hands = parse_input(puzzle_input)
-    card_values = {ch: ix for ix, ch in enumerate("23456789TJQKA")}
-    key = cmp_to_key(lambda x, y: _compare_hands(x, y, _get_type, card_values))
+    card_str = "J23456789TQKA" if part_2 else "23456789TJQKA"
+    card_values = {ch: ix for ix, ch in enumerate(card_str)}
+    type_fn = _get_best_type if part_2 else _get_type
+    key = cmp_to_key(lambda x, y: _compare_hands(x, y, type_fn, card_values))  # pyright: ignore[reportArgumentType]
     return _calc_total_winnings(hands, key)
 
 
-def solve_part_2(puzzle_input: list[str]):
-    hands = parse_input(puzzle_input)
-    card_values = {ch: ix for ix, ch in enumerate("J23456789TQKA")}
-    key = cmp_to_key(lambda x, y: _compare_hands(x, y, _get_best_type, card_values))
-    return _calc_total_winnings(hands, key)
+def solve_part_1(puzzle_input: list[str]) -> int:
+    return _solve(puzzle_input, False)
+
+
+def solve_part_2(puzzle_input: list[str]) -> int:
+    return _solve(puzzle_input, True)

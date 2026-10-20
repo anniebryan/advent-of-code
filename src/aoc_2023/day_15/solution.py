@@ -40,7 +40,7 @@ def _get_all_boxes(steps: list[str]) -> tuple[dict[int, deque], dict[str, str]]:
     return boxes, focal_lengths
 
 
-def _focusing_power(boxes: dict[int, deque], focal_lengths: dict[str, str]) -> None:
+def _focusing_power(boxes: dict[int, deque], focal_lengths: dict[str, str]) -> int:
     tot = 0
     for box_num, lenses in boxes.items():
         for i, label in enumerate(lenses):
@@ -48,12 +48,12 @@ def _focusing_power(boxes: dict[int, deque], focal_lengths: dict[str, str]) -> N
     return tot
 
 
-def solve_part_1(puzzle_input: list[str]):
+def solve_part_1(puzzle_input: list[str]) -> int:
     steps = parse_input(puzzle_input)
     return sum([_run_hash_algorithm(s) for s in steps])
 
 
-def solve_part_2(puzzle_input: list[str]):
+def solve_part_2(puzzle_input: list[str]) -> int:
     steps = parse_input(puzzle_input)
     boxes, focal_lengths = _get_all_boxes(steps)
     return _focusing_power(boxes, focal_lengths)

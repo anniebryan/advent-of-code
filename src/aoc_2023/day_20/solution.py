@@ -43,7 +43,10 @@ def parse_input(
     return broadcast, flip_flop, conjunction, module_to_all_inputs
 
 
-def _get_initial_low_pulses_received(conjunction, module_to_all_inputs):
+def _get_initial_low_pulses_received(
+        conjunction: dict[str, list[str]],
+        module_to_all_inputs: dict[str, set[str]],
+) -> dict[str, dict[str, Pulse]]:
     return {c: {inp: Pulse.LOW for inp in module_to_all_inputs[c]} for c in conjunction}
 
 
@@ -84,7 +87,7 @@ def _press_button(broadcast, flip_flop, conjunction, state, most_recent_pulse_re
     return num_low_pulses, num_high_pulses, state, most_recent_pulse_recieved, wrote_to_penultimate
 
 
-def solve_part_1(puzzle_input: list[str]):
+def solve_part_1(puzzle_input: list[str]) -> int:
     broadcast, flip_flop, conjunction, module_to_all_inputs = parse_input(puzzle_input)
 
     state = {x: State.OFF for x in flip_flop}
@@ -101,7 +104,7 @@ def solve_part_1(puzzle_input: list[str]):
     return total_low_pulses * total_high_pulses
 
 
-def solve_part_2(puzzle_input: list[str]):
+def solve_part_2(puzzle_input: list[str]) -> int:
     broadcast, flip_flop, conjunction, module_to_all_inputs = parse_input(puzzle_input)
 
     state = {x: State.OFF for x in flip_flop}

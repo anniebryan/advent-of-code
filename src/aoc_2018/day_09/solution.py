@@ -7,14 +7,18 @@ from collections import defaultdict, deque
 
 import regex as re
 
+REGEX_PATTERN = re.compile(r"(?P<num_players>[\d]+) players; last marble is worth (?P<last_marble>[\d]+) points")
+
 
 def parse_input(puzzle_input: list[str]) -> tuple[int, int]:
-    pattern = r"([\d]+) players; last marble is worth ([\d]+) points"
-    num_players, last_marble = map(lambda x: int(x), re.findall(pattern, puzzle_input[0])[0])
+    match = re.match(REGEX_PATTERN, puzzle_input[0])
+    assert match is not None
+    num_players = int(match.group("num_players"))
+    last_marble = int(match.group("last_marble"))
     return num_players, last_marble
 
 
-def _run_game(num_players, last_marble):
+def _run_game(num_players: int, last_marble: int) -> int:
     scores = defaultdict(int)
     circle = deque([0])
 
@@ -31,12 +35,12 @@ def _run_game(num_players, last_marble):
     return max(scores.values())
 
 
-def solve_part_1(puzzle_input: list[str]):
+def solve_part_1(puzzle_input: list[str]) -> int:
     num_players, last_marble = parse_input(puzzle_input)
     return _run_game(num_players, last_marble)
 
 
-def solve_part_2(puzzle_input: list[str]):
+def solve_part_2(puzzle_input: list[str]) -> int:
     num_players, last_marble = parse_input(puzzle_input)
     last_marble *= 100
     return _run_game(num_players, last_marble)

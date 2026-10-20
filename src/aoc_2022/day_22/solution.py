@@ -23,7 +23,7 @@ def parse_input(puzzle_input: list[str]) -> tuple[Grid, list[int | str]]:
 
     path = []
     for ch in re.findall(r"(\d+|L|R)", puzzle_input[i + 1]):
-        if ch in {"L", "R"}:
+        if ch in ("L", "R"):
             path.append(ch)
         else:
             path.append(int(ch))

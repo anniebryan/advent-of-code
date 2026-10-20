@@ -3,82 +3,52 @@ Advent of Code 2022
 Day 12: Hill Climbing Algorithm
 """
 
+from aoc_utils import DirectedGraph, Grid
 
-def parse_input(
-    puzzle_input: list[str],
-) -> tuple[dict[tuple[int, int], int], tuple[int, int], tuple[int, int], tuple[int, int]]:
-    map: dict[tuple[int, int], int] = {}
-    map_size: tuple[int, int] = (0, 0)
-    start_loc: tuple[int, int] | None = None
-    end_loc: tuple[int, int] | None = None
+
+def parse_input(puzzle_input: list[str], part_2: bool) -> tuple[Grid, DirectedGraph, tuple[int, int], tuple[int, int]]:
+    heights = Grid()
+    start_loc = None
+    end_loc = None
 
     for i, row in enumerate(puzzle_input):
-        for j, val in enumerate(row):
-            map_size = (max(map_size[0], i), max(map_size[1], j))
-            if val == "S":
+        for j, value in enumerate(row):
+            if value == "S":
                 start_loc = (i, j)
-                map[(i, j)] = ord("a") - 96
-            elif val == "E":
+                height = 1
+            elif value == "E":
                 end_loc = (i, j)
-                map[(i, j)] = ord("z") - 96
+                height = 26
             else:
-                map[(i, j)] = ord(val) - 96
+                height = ord(value) - ord("a") + 1
+            heights.set(i, j, height)
 
     assert start_loc is not None
     assert end_loc is not None
 
-    return (map, map_size, start_loc, end_loc)
+    graph = DirectedGraph()
 
+    for loc in heights:
+        current_height = heights.at(*loc)
+        assert isinstance(current_height, int)
 
-def _is_valid_neighbor(map, map_size, current_height, neighbor):
-    i, j = neighbor
-    if 0 <= i <= map_size[0]:
-        if 0 <= j <= map_size[1]:
-            if current_height + 1 >= map[(i, j)]:
-                return True
-    return False
+        for neighbor in heights.neighbors(loc):
+            neighbor_height = heights.at(*neighbor)
+            assert isinstance(neighbor_height, int)
+            if neighbor_height <= current_height + 1:
+                source, target = (neighbor, loc) if part_2 else (loc, neighbor)
+                graph.insert_edge(source, target)
 
-
-def _bfs(map, map_size, start_loc, end_loc):
-    queue = [start_loc]
-    visited = {start_loc}
-    dist = {start_loc: 0}
-
-    while queue:
-        loc = queue.pop(0)
-        x, y = loc
-        current_height = map[loc]
-
-        for neighbor in [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]:
-            if _is_valid_neighbor(map, map_size, current_height, neighbor):
-                if neighbor not in visited:
-                    visited.add(neighbor)
-                    dist[neighbor] = dist[loc] + 1
-                    queue.append(neighbor)
-
-                    if neighbor == end_loc:
-                        return dist
-    return None
+    return heights, graph, start_loc, end_loc
 
 
 def solve_part_1(puzzle_input: list[str]):
-    map, map_size, start_loc, end_loc = parse_input(puzzle_input)
-    dist = _bfs(map, map_size, start_loc, end_loc)
-    if dist is not None:
-        return dist[end_loc]
-    return "Unable to get to E from S"
+    _, graph, start_loc, end_loc = parse_input(puzzle_input, False)
+    dists = graph.dijkstra(start_loc)
+    return dists[end_loc]
 
 
 def solve_part_2(puzzle_input: list[str]):
-    map, map_size, _, end_loc = parse_input(puzzle_input)
-    d = {}
-    for start_loc in map:
-        if map[start_loc] == 1:  # valid start location
-            dist = _bfs(map, map_size, start_loc, end_loc)
-            if dist is not None:
-                d[start_loc] = dist[end_loc]
-
-    if len(d) == 0:
-        return "Unable to get to E from any square at elevation a"
-    best_start_loc = min(d, key=d.get)
-    return f"Starting from {best_start_loc} gives a min distance of {d[best_start_loc]}"
+    heights, graph, _, end_loc = parse_input(puzzle_input, True)
+    dists = graph.dijkstra(end_loc)
+    return min(dists[loc] for loc in heights if heights.at(*loc) == 1 and loc in dists)

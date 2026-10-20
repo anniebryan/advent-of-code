@@ -3,8 +3,6 @@ Advent of Code 2017
 Day 8: I Heard You Like Registers
 """
 
-from typing import Literal
-
 
 class Register:
     def __init__(self, name: str, value: int):
@@ -24,31 +22,41 @@ class Condition:
     def evaluate(self, registers: dict[str, Register]) -> bool:
         register = registers[self.register_name]
         actual_value = register.value
-        fn = {
-            "<": lambda x, y: x < y,
-            ">": lambda x, y: x > y,
-            "<=": lambda x, y: x <= y,
-            ">=": lambda x, y: x >= y,
-            "==": lambda x, y: x == y,
-            "!=": lambda x, y: x != y,
-        }[self.op]
-        return fn(actual_value, self.value)
+
+        match self.op:
+            case "<":
+                return actual_value < self.value
+            case ">":
+                return actual_value > self.value
+            case "<=":
+                return actual_value <= self.value
+            case ">=":
+                return actual_value >= self.value
+            case "==":
+                return actual_value == self.value
+            case "!=":
+                return actual_value != self.value
+            case _:
+                raise ValueError(f"Unsupported operation {self.op}")
 
 
 class Instruction:
     def __init__(
         self,
         register_name_to_change: str,
-        inc_or_dec: Literal["inc", "dec"],
+        inc_or_dec: str,
         amount: int,
         cond: Condition,
     ):
+        if inc_or_dec  not in ["inc", "dec"]:
+            raise ValueError(f"Unsupported value of inc_or_dec: {inc_or_dec}")
+
         self.register_name_to_change = register_name_to_change
         self.delta = amount * {"inc": 1, "dec": -1}[inc_or_dec]
         self.cond = cond
 
 
-def parse_input(puzzle_input: list[str]):
+def parse_input(puzzle_input: list[str]) -> tuple[dict[str, Register], list[Instruction]]:
     registers: dict[str, Register] = {}
     instructions: list[Instruction] = []
 
@@ -72,19 +80,21 @@ def parse_input(puzzle_input: list[str]):
     return registers, instructions
 
 
-def solve_part_1(puzzle_input: list[str]):
+def _solve(puzzle_input: list[str], part_2: bool) -> int:
     registers, instructions = parse_input(puzzle_input)
+
+    max_vals = [max(r.value for r in registers.values())]
     for i in instructions:
         if i.cond.evaluate(registers):
             registers[i.register_name_to_change].apply_delta(i.delta)
-    return max(r.value for r in registers.values())
+            max_vals.append(max(r.value for r in registers.values()))
+
+    return max(max_vals) if part_2 else max_vals[-1]
 
 
-def solve_part_2(puzzle_input: list[str]):
-    registers, instructions = parse_input(puzzle_input)
-    max_val = max(r.value for r in registers.values())
-    for i in instructions:
-        if i.cond.evaluate(registers):
-            registers[i.register_name_to_change].apply_delta(i.delta)
-            max_val = max(max_val, max(r.value for r in registers.values()))
-    return max_val
+def solve_part_1(puzzle_input: list[str]) -> int:
+    return _solve(puzzle_input, False)
+
+
+def solve_part_2(puzzle_input: list[str]) -> int:
+    return _solve(puzzle_input, True)

@@ -4,19 +4,30 @@ Day 12: Christmas Tree Farm
 """
 
 import re
+from dataclasses import dataclass
+from typing import Generator
 
 import numpy as np
 
+PRESENT_NUM_REGEX = re.compile(r"^(?P<num>\d+):$")
+REGION_REGEX = re.compile(r"^(?P<width>\d+)x(?P<length>\d+): (?P<presents>.*)$")
 
+
+@dataclass(frozen=True)
 class Present:
-    def __init__(self, locs: set[tuple[int, int]]):
-        self.locs = locs
-        if locs:
-            self.height = max(i for i, _ in self.locs) + 1
-            self.width = max(j for _, j in self.locs) + 1
-        else:
-            self.height = 0
-            self.width = 0
+    locs: set[tuple[int, int]]
+
+    @property
+    def height(self) -> int:
+        if self.locs:
+            return max(i for i, _ in self.locs) + 1
+        return 0
+
+    @property
+    def width(self) -> int:
+        if self.locs:
+            return max(j for _, j in self.locs) + 1
+        return 0
 
     @classmethod
     def from_puzzle_input(cls, puzzle_input: list[str]) -> "Present":
@@ -39,13 +50,11 @@ class Present:
             s.append("".join(row))
         return "\n".join(s)
 
-    def get_rotated_variants(self, num_rotations: int = 1) -> set["Present"]:
-        rotations = set()
+    def get_rotated_variants(self, num_rotations: int = 1) -> Generator["Present"]:
         p = self
         for _ in range(num_rotations):
             p = Present({(j, p.height - i - 1) for (i, j) in p.locs})
-            rotations.add(p)
-        return rotations
+            yield p
 
     def apply_offset(self, i_offset: int, j_offset: int) -> "Present":
         return Present({(i + i_offset, j + j_offset) for (i, j) in self.locs})
@@ -54,33 +63,32 @@ class Present:
         return Present({(i, j) for i in range(self.height) for j in range(self.width)})
 
 
-def parse_input(puzzle_input: list[str]) -> tuple[dict[int, Present], list[tuple[int, int, list[int]]]]:
+@dataclass(frozen=True)
+class Region:
+    width: int
+    length: int
+    shapes: list[int]
+
+
+def parse_input(puzzle_input: list[str]) -> tuple[dict[int, Present], list[Region]]:
     presents: dict[int, Present] = {}
-    current_ix, current_present = None, None
-    for i, line in enumerate(puzzle_input):
-        if line == "":
-            assert isinstance(current_ix, int)
-            assert isinstance(current_present, list)
-            presents[current_ix] = Present.from_puzzle_input(current_present)
-        elif match := re.match(r"^(?P<num>\d+):$", line):
-            current_ix = int(match.group("num"))
-            current_present = []
-        elif re.match(r"^\d+x\d+:.*$", line):
-            break
-        elif re.match(r"^[\.|#]+$", line):
-            assert isinstance(current_present, list)
-            current_present.append(line)
-        else:
-            raise ValueError(f"Unexpected {line=}")
+
+    while "" in puzzle_input:
+        ix = puzzle_input.index("")
+        match = re.match(PRESENT_NUM_REGEX, puzzle_input[0])
+        assert match is not None
+        present_num = int(puzzle_input[0].removesuffix(":"))
+        presents[present_num] = Present.from_puzzle_input(puzzle_input[1:ix])
+        puzzle_input = puzzle_input[ix + 1:]
 
     regions = []
-    for line in puzzle_input[i:]:
-        match = re.match(r"^(?P<width>\d+)x(?P<length>\d+): (?P<presents>.*)$", line)
+    for line in puzzle_input:
+        match = re.match(REGION_REGEX, line)
         assert match is not None
         width = int(match.group("width"))
         length = int(match.group("length"))
         shapes = [int(p) for p in match.group("presents").split()]
-        regions.append((width, length, shapes))
+        regions.append(Region(width, length, shapes))
 
     return presents, regions
 
@@ -92,8 +100,8 @@ def _all_presents_can_fit(available_spaces: np.ndarray, shapes_to_fit: list[Pres
     if sum(len(shape.locs) for shape in shapes_to_fit) > len(available_spaces) * len(available_spaces[0]):
         return False
 
-    s = shapes_to_fit[0]
-    for rotated_s in s.get_rotated_variants(4):
+    shape = shapes_to_fit[0]  # consider first shape only
+    for rotated_s in shape.get_rotated_variants(4):
         for i_offset in range(len(available_spaces) - rotated_s.height + 1):
             for j_offset in range(len(available_spaces[0]) - rotated_s.width + 1):
                 offset_s = rotated_s.apply_offset(i_offset, j_offset)
@@ -103,27 +111,27 @@ def _all_presents_can_fit(available_spaces: np.ndarray, shapes_to_fit: list[Pres
                         new_available_spaces[i][j] = 0
                     if _all_presents_can_fit(new_available_spaces, shapes_to_fit[1:]):
                         return True
-
     return False
 
 
-def solve_part_1(puzzle_input: list[str]):
+def solve_part_1(puzzle_input: list[str]) -> int:
     presents, regions = parse_input(puzzle_input)
     result = 0
-    for width, length, shapes in regions:
+    for region in regions:
         shapes_to_fit: list[Present] = []
-        for i, num in enumerate(shapes):
+        for i, num in enumerate(region.shapes):
             shapes_to_fit.extend([presents[i]] * num)
-        available_spaces = np.array([[1] * width] * length, dtype=int)
+        available_spaces = np.array([[1] * region.width] * region.length, dtype=int)
 
-        # check if all shapes were solid (#) with no spaces, could they fit
+        # first check if all shapes were solid (#) with no spaces, could they fit (faster)
         solid_shapes = [s.make_solid() for s in shapes_to_fit]
         if _all_presents_can_fit(available_spaces, solid_shapes):
             result += 1
+        # then check shapes as-is (slower)
         elif _all_presents_can_fit(available_spaces, shapes_to_fit):
             result += 1
     return result
 
 
-def solve_part_2(puzzle_input: list[str]):
+def solve_part_2(puzzle_input: list[str]) -> None:
     return

@@ -8,18 +8,28 @@ from collections import defaultdict
 
 import regex as re
 
+REGEX_PATTERN = re.compile(r"Step (?P<step_one>[A-Z]) must be finished before step (?P<step_two>[A-Z]) can begin")
 
-def parse_input(puzzle_input: list[str]) -> tuple[set[str], dict[str, set[str]], dict[str, set[str]]]:
-    requirements = {
-        re.findall(r"Step ([A-Z]) must be finished before step ([A-Z]) can begin", i)[0] for i in puzzle_input
-    }
-    all_steps = {r[i] for r in requirements for i in [0, 1]}
-    all_prerequisites = defaultdict(set)
-    all_dependencies = defaultdict(set)
-    for s1, s2 in requirements:
-        all_prerequisites[s2].add(s1)
-        all_dependencies[s1].add(s2)
-    return all_steps, all_prerequisites, all_dependencies
+
+def parse_input(puzzle_input: list[str]) -> tuple[int, int, set[str], dict[str, set[str]], dict[str, set[str]]]:
+    num_workers = int(puzzle_input[0])
+    seconds_to_subtract = int(puzzle_input[1])
+
+    all_steps: set[str] = set()
+    all_prerequisites: dict[str, set[str]] = defaultdict(set)
+    all_dependencies: dict[str, set[str]] = defaultdict(set)
+
+    for line in puzzle_input[2:]:
+        match = re.match(REGEX_PATTERN, line)
+        assert match is not None
+        step_one = match.group("step_one")
+        step_two = match.group("step_two")
+        all_steps.add(step_one)
+        all_steps.add(step_two)
+        all_prerequisites[step_two].add(step_one)
+        all_dependencies[step_one].add(step_two)
+
+    return num_workers, seconds_to_subtract, all_steps, all_prerequisites, all_dependencies
 
 
 def _get_available(steps, completed, prerequisites):
@@ -50,7 +60,7 @@ def solve_part_1(puzzle_input: list[str]):
     returns an order for steps to be completed satisfying all prerequisites as given in day7.txt
     ties are broken alphabetically
     """
-    all_steps, all_prerequisites, all_dependencies = parse_input(puzzle_input[2:])
+    _, _, all_steps, all_prerequisites, all_dependencies = parse_input(puzzle_input)
     steps, prerequisites = copy.deepcopy(all_steps), copy.deepcopy(all_prerequisites)
     completed = set()
     order = []
@@ -103,9 +113,7 @@ def solve_part_2(puzzle_input: list[str]):
     given durations as described in get_required_duration
     ties are broken alphabetically
     """
-    num_workers = int(puzzle_input[0])
-    seconds_to_subtract = int(puzzle_input[1])
-    all_steps, all_prerequisites, all_dependencies = parse_input(puzzle_input[2:])
+    num_workers, seconds_to_subtract, all_steps, all_prerequisites, all_dependencies = parse_input(puzzle_input)
     # maps worker -> None if idle
     # maps worker -> (step, time remaining) otherwise
     workers = dict.fromkeys(range(num_workers))

@@ -20,26 +20,28 @@ def _process_data(data):
     return children, metadata
 
 
-def solve_part_1(puzzle_input: list[str]):
+def _sum_metadata(node) -> int:
     # returns sum of metadata values for all nodes
-    def sum_metadata(node):
-        children, metadata = node
-        return sum(metadata) + sum(sum_metadata(child) for child in children)
+    children, metadata = node
+    return sum(metadata) + sum(_sum_metadata(child) for child in children)
 
+
+def solve_part_1(puzzle_input: list[str]) -> int:
     data = parse_input(puzzle_input)
     root = _process_data(data)
-    return sum_metadata(root)
+    return _sum_metadata(root)
 
 
-def solve_part_2(puzzle_input: list[str]):
+def _value(node) -> int:
     # returns value of root node
-    def value(node):
-        children, metadata = node
-        if not children:
-            return sum(metadata)
-        else:
-            return sum([value(children[m - 1]) for m in metadata if m <= len(children)])
+    children, metadata = node
+    if not children:
+        return sum(metadata)
+    else:
+        return sum([_value(children[m - 1]) for m in metadata if m <= len(children)])
 
+
+def solve_part_2(puzzle_input: list[str]) -> int:
     data = parse_input(puzzle_input)
     root = _process_data(data)
-    return value(root)
+    return _value(root)

@@ -71,7 +71,7 @@ def _cycle_n_times(g: Grid, n: int) -> Grid:
 
     for i in range(1, n + 1):
         for direction in "NWSE":
-            g = _tilt(g, direction)
+            g = _tilt(g, direction)  # pyright: ignore[reportArgumentType]
 
         # detect cycle
         if str(g) in g_to_ix:

@@ -3,45 +3,64 @@ Advent of Code 2024
 Day 13: Claw Contraption
 """
 
+from dataclasses import dataclass
 from typing import Generator
 
 import regex as re
+
+BUTTON_REGEX = re.compile(r"X\+(?P<x>\d+), Y\+(?P<y>\d+)")
+PRIZE_REGEX = re.compile(r"X=(?P<x>\d+), Y=(?P<y>\d+)")
 
 COST = {"A": 3, "B": 1}
 MAX_PRESSES = 100
 PRIZE_OFFSET = 10000000000000
 
 
-def parse_input(puzzle_input: list[str]) -> Generator[tuple[tuple[int, int], tuple[int, int], tuple[int, int]]]:
+@dataclass(frozen=True)
+class Button:
+    x: int
+    y: int
+
+    @classmethod
+    def from_line(cls, line: str) -> "Button":
+        match = re.match(BUTTON_REGEX, line.split(": ")[1])
+        assert match is not None
+        return Button(int(match.group("x")), int(match.group("y")))
+
+
+@dataclass(frozen=True)
+class Prize:
+    x: int
+    y: int
+
+    @classmethod
+    def from_line(cls, line: str) -> "Prize":
+        match = re.match(PRIZE_REGEX, line.split(": ")[1])
+        assert match is not None
+        return Prize(int(match.group("x")), int(match.group("y")))
+
+
+def parse_input(puzzle_input: list[str]) -> Generator[tuple[Button, Button, Prize]]:
     for i in range(0, len(puzzle_input), 4):
-        a_match = re.match(r"X\+(?P<x>\d+), Y\+(?P<y>\d+)", puzzle_input[i].split(": ")[1])
-        assert a_match is not None
-        b_match = re.match(r"X\+(?P<x>\d+), Y\+(?P<y>\d+)", puzzle_input[i + 1].split(": ")[1])
-        assert b_match is not None
-        prize_match = re.match(r"X=(?P<x>\d+), Y=(?P<y>\d+)", puzzle_input[i + 2].split(": ")[1])
-        assert prize_match is not None
-
-        a = (int(a_match.group("x")), int(a_match.group("y")))
-        b = (int(b_match.group("x")), int(b_match.group("y")))
-        prize = (int(prize_match.group("x")), int(prize_match.group("y")))
-
-        yield (a, b, prize)
+        button_a = Button.from_line(puzzle_input[i])
+        button_b = Button.from_line(puzzle_input[i + 1])
+        prize = Prize.from_line(puzzle_input[i + 2])
+        yield (button_a, button_b, prize)
 
 
-def _get_num_tokens(a: tuple[int, int], b: tuple[int, int], prize: tuple[int, int], part_2: bool) -> int:
+def _get_num_tokens(button_a: Button, button_b: Button, prize: Prize, part_2: bool) -> int:
     """If it is not possible to win, returns 0."""
-    a_x, a_y = a
-    b_x, b_y = b
-    p_x, p_y = prize
+    p_x = prize.x
+    p_y = prize.y
 
     if part_2:
         p_x += PRIZE_OFFSET
         p_y += PRIZE_OFFSET
 
     # solve 2x2 system of equations
-    matrix_det = a_x * b_y - a_y * b_x
-    n_a = b_y * p_x - b_x * p_y
-    n_b = a_x * p_y - a_y * p_x
+    matrix_det = button_a.x * button_b.y - button_a.y * button_b.x
+    n_a = button_b.y * p_x - button_b.x * p_y
+    n_b = button_a.x * p_y - button_a.y * p_x
 
     # only return if solution is an integer
     if n_a % matrix_det == 0 and n_b % matrix_det == 0:
@@ -51,9 +70,16 @@ def _get_num_tokens(a: tuple[int, int], b: tuple[int, int], prize: tuple[int, in
     return 0
 
 
-def solve_part_1(puzzle_input: list[str]):
-    return sum(_get_num_tokens(a, b, prize, False) for (a, b, prize) in parse_input(puzzle_input))
+def _solve(puzzle_input: list[str], part_2: bool) -> int:
+    total_num_tokens = 0
+    for (button_a, button_b, prize) in parse_input(puzzle_input):
+        total_num_tokens += _get_num_tokens(button_a, button_b, prize, part_2)
+    return total_num_tokens
 
 
-def solve_part_2(puzzle_input: list[str]):
-    return sum(_get_num_tokens(a, b, prize, True) for (a, b, prize) in parse_input(puzzle_input))
+def solve_part_1(puzzle_input: list[str]) -> int:
+    return _solve(puzzle_input, False)
+
+
+def solve_part_2(puzzle_input: list[str]) -> int:
+    return _solve(puzzle_input, True)

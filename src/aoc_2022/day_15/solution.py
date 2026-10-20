@@ -7,6 +7,10 @@ from collections import defaultdict
 
 import regex as re
 
+REGEX_PATTERN = re.compile(
+    r"Sensor at x=(?P<sensor_x>-?\d+), y=(?P<sensor_y>-?\d+): "
+    r"closest beacon is at x=(?P<beacon_x>-?\d+), y=(?P<beacon_y>-?\d+)"
+)
 
 def parse_input(puzzle_input: list[str]) -> tuple[int, int, set[tuple[int, int, int, int]], dict[int, set[int]]]:
     row = int(puzzle_input[0])
@@ -15,10 +19,14 @@ def parse_input(puzzle_input: list[str]) -> tuple[int, int, set[tuple[int, int, 
     sensor_beacon_coordinates = set()
     beacons: dict[int, set[int]] = defaultdict(set)
 
-    pattern = r"Sensor at x=(-?\d+), y=(-?\d+): closest beacon is at x=(-?\d+), y=(-?\d+)"
     for line in puzzle_input[2:]:
-        coordinates = re.match(pattern, line)
-        (sensor_x, sensor_y, beacon_x, beacon_y) = map(int, coordinates.groups())
+        match = re.match(REGEX_PATTERN, line)
+        assert match is not None
+        sensor_x = int(match.group("sensor_x"))
+        sensor_y = int(match.group("sensor_y"))
+        beacon_x = int(match.group("beacon_x"))
+        beacon_y = int(match.group("beacon_y"))
+
         sensor_beacon_coordinates.add((sensor_x, sensor_y, beacon_x, beacon_y))
         beacons[beacon_y].add(beacon_x)
 

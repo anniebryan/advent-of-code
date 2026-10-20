@@ -33,18 +33,31 @@ def parse_input(puzzle_input: list[str]) -> list[list[list[str]]]:
     return [[[val.strip() for val in x.split(" ")] for x in line.split(" | ")] for line in puzzle_input]
 
 
-def _get_count(letter_counts, loc):
+def _get_count(letter_counts: dict[str, int], loc: str) -> str:
     segment_counts = {segment: len(list(filter(lambda num: segment in NUMS[num], NUMS))) for segment in SEGMENTS}
-    return filter(lambda l: letter_counts[l] == segment_counts[loc], letter_counts).__next__()
+    for letter, count in letter_counts.items():
+        if count == segment_counts[loc]:
+            return letter
+    raise ValueError("Could not determine count")
 
 
-def _get_signal(signals, length):
-    return [signal for signal in signals if len(signal) == length][0]
+def _get_signal(signals: list[str], length: int) -> str:
+    for s in signals:
+        if len(s) == length:
+            return s
+    raise ValueError(f"Could not find signal with {length=}")
 
 
-def _get_output_number(line):
+def _get_loc(signal: str, exclude: set[str]) -> str:
+    for letter in signal:
+        if letter not in exclude:
+            return letter
+    raise ValueError("Could not determine loc")
+
+
+def _get_output_number(line: list[list[str]]) -> int:
     signals, output = line
-    letter_counts = defaultdict(int)
+    letter_counts: dict[str, int] = defaultdict(int)
     for signal in signals:
         for letter in signal:
             letter_counts[letter] += 1
@@ -52,14 +65,10 @@ def _get_output_number(line):
     top_left = _get_count(letter_counts, TOP_LEFT)
     bottom_left = _get_count(letter_counts, BOTTOM_LEFT)
     bottom_right = _get_count(letter_counts, BOTTOM_RIGHT)
-    top_right = filter(lambda l: l != bottom_right, _get_signal(signals, len(NUMS[1]))).__next__()
-    top = filter(lambda l: l not in {top_right, bottom_right}, _get_signal(signals, len(NUMS[7]))).__next__()
-    middle = filter(
-        lambda l: l not in {top_left, top_right, bottom_right}, _get_signal(signals, len(NUMS[4]))
-    ).__next__()
-    bottom = filter(
-        lambda l: l not in {top_left, bottom_left, bottom_right, top_right, top, middle}, letter_counts
-    ).__next__()
+    top_right = _get_loc(_get_signal(signals, len(NUMS[1])), {bottom_right})
+    top = _get_loc(_get_signal(signals, len(NUMS[7])), {top_right, bottom_right})
+    middle = _get_loc(_get_signal(signals, len(NUMS[4])), {top_left, top_right, bottom_right})
+    bottom = _get_loc("".join(letter_counts.keys()), {top_left, bottom_left, bottom_right, top_right, top, middle})
 
     mapping = {
         top: TOP,
@@ -71,14 +80,17 @@ def _get_output_number(line):
         bottom: BOTTOM,
     }
 
-    return int(
-        "".join([
-            str(filter(lambda n: NUMS[n] == {mapping[letter] for letter in val}, NUMS).__next__()) for val in output
-        ])
-    )
+    digits = []
+    for val in output:
+        for num, locs in NUMS.items():
+            if locs == {mapping[letter] for letter in val}:
+                digits.append(num)
+                break
+
+    return int("".join(str(d) for d in digits))
 
 
-def solve_part_1(puzzle_input: list[str]):
+def solve_part_1(puzzle_input: list[str]) -> int:
     lines = parse_input(puzzle_input)
     return sum([sum([1 * (len(item) in {2, 3, 4, 7}) for item in line[1]]) for line in lines])
 
