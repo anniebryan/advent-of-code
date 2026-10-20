@@ -5,69 +5,62 @@ Day 6: Chronal Coordinatesw
 
 from collections import defaultdict
 
+from aoc_utils import Point
 
-def parse_input(puzzle_input: list[str]) -> tuple[int, list[tuple[int, int]]]:
-    max_total_distance = int(puzzle_input[0])
-    points = []
-    for line in puzzle_input[1:]:
+MAX_TOTAL_DISTANCE = 10_000
+
+
+def parse_input(puzzle_input: list[str]) -> list[Point]:
+    points: list[Point] = []
+    for line in puzzle_input:
         x, y = line.split(", ")
-        points.append((int(x), int(y)))
-    return max_total_distance, points
+        points.append(Point(int(x), int(y)))
+    return points
 
 
-def _get_min_max_bounds(points):
-    x_min = min(points, key=lambda a: a[0])[0]
-    x_max = max(points, key=lambda a: a[0])[0]
-    y_min = min(points, key=lambda a: a[1])[1]
-    y_max = max(points, key=lambda a: a[1])[1]
-    return x_min, x_max, y_min, y_max
+def _get_min_max_bounds(points: list[Point]) -> tuple[int, int, int, int]:
+    xs = [p.x for p in points]
+    ys = [p.y for p in points]
+    return min(xs), max(xs), min(ys), max(ys)
 
 
-def _manhattan(p1, p2):
+def _distances(p1: Point, points: list[Point]) -> dict[int, list[int]]:
     """
-    returns the manhattan distance between p1 and p2
+    Returns:
+        A dict from `d` -> list of indices `i` such that `points[i]` is manhattan distance `d` away from `p1`
     """
-    p1_x, p1_y = p1
-    p2_x, p2_y = p2
-    return abs(p1_x - p2_x) + abs(p1_y - p2_y)
-
-
-def _distances(p1, points):
-    """
-    returns the distance from p1 to all points
-    """
-    d = []
+    dists: dict[int, list[int]] = defaultdict(list)
     for i, p2 in enumerate(points):
-        dist = _manhattan(p1, p2)
-        d.append((dist, i))
-    return sorted(d)
+        d = p1.manhattan_dist(p2)
+        dists[d].append(i)
+    return dists
 
 
-def solve_part_1(puzzle_input: list[str]):
-    _, points = parse_input(puzzle_input)
+def solve_part_1(puzzle_input: list[str]) -> int:
+    points = parse_input(puzzle_input)
     x_min, x_max, y_min, y_max = _get_min_max_bounds(points)
     closest = defaultdict(int)
-    extend_to_inf = set()
-    for x in range(x_min, x_max + 1):
-        for y in range(y_min, y_max + 1):
-            d = _distances((x, y), points)
-            if d[0][0] != d[1][0]:
-                closest[d[0][1]] += 1
-                if x in [x_min, x_max] or y in [y_min, y_max]:  # perimeter
-                    extend_to_inf.add(d[0][1])
-    for inf in extend_to_inf:
-        closest.pop(inf)
+
+    # exclude perimeter points
+    for x in range(x_min + 1 , x_max):
+        for y in range(y_min + 1, y_max):
+            dists = _distances(Point(x, y), points)
+            _, indices = min(dists.items())
+            if len(indices) == 1:
+                ix = indices[0]
+                closest[ix] += 1
+
     return max(closest.values())
 
 
-def solve_part_2(puzzle_input: list[str]):
-    max_total_distance, points = parse_input(puzzle_input)
+def solve_part_2(puzzle_input: list[str]) -> int:
+    points = parse_input(puzzle_input)
     x_min, x_max, y_min, y_max = _get_min_max_bounds(points)
     region = set()
     for x in range(x_min, x_max + 1):
         for y in range(y_min, y_max + 1):
-            dists = _distances((x, y), points)
-            total_d = sum([d[0] for d in dists])
-            if total_d < max_total_distance:
+            dists = _distances(Point(x, y), points)
+            total_d = sum(d * len(indices) for d, indices in dists.items())
+            if total_d < MAX_TOTAL_DISTANCE:
                 region.add((x, y))
     return len(region)
