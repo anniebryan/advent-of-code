@@ -91,6 +91,7 @@ class Grid:
         *,
         allow_wrap_around: bool = False,
         include_diagonals: bool = False,
+        exclude_vals: set[str] = {"#"},
     ) -> Iterable[tuple[int, int]]:
         """
         Returns the neighboring coordinates of a point.
@@ -99,6 +100,7 @@ class Grid:
             point: The row and column whose neighbors are returned.
             allow_wrap_around: Whether neighbors wrap across the grid edges.
             include_diagonals: Whether diagonal cells are included.
+            exclude_vals: A set of values to exclude from the neighbors.
         """
         (i, j) = point
         directions = [(1, 0), (-1, 0), (0, 1), (0, -1)]
@@ -109,11 +111,11 @@ class Grid:
 
             if allow_wrap_around:
                 (wrapped_ni, wrapped_nj) = (ni % self.height, nj % self.width)
-                if self.in_bounds(wrapped_ni, wrapped_nj) and self.at(wrapped_ni, wrapped_nj) != "#":
+                if self.in_bounds(wrapped_ni, wrapped_nj) and self.at(wrapped_ni, wrapped_nj) not in exclude_vals:
                     yield (ni, nj)
 
             else:
-                if self.in_bounds(ni, nj) and self.at(ni, nj) != "#":
+                if self.in_bounds(ni, nj) and self.at(ni, nj) not in exclude_vals:
                     yield (ni, nj)
 
     def dijkstra(
