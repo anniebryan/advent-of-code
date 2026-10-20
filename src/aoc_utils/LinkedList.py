@@ -12,6 +12,9 @@ class Node:
         self.next = None
         self.prev = None
 
+    def __repr__(self) -> str:
+        return str(self.val)
+
     def link(self, node: "Node") -> None:
         """Links this node to the given node as its successor."""
         self.next = node
@@ -27,8 +30,27 @@ class LinkedList:
         self.first_node = None
         self.last_node = None
 
+    def __repr__(self) -> str:
+        if len(self.nodes) == 0:
+            return "Empty LinkedList"
+        if len(self.nodes) == 1:
+            return f"LinkedList with a single element: {self.nodes}"
+        return f"LinkedList with {len(self.nodes)} nodes: [" + " -> ".join(str(n) for n in self.nodes) + "]"
+
+    def insert_node(self, val: Any, ix: int) -> None:
+        if ix < 0:
+            raise ValueError("Cannot call insert_node with ix < 0")
+        if ix >= len(self.nodes):
+            raise ValueError(f"Cannot insert a node into index {ix} since there are {len(self.nodes)} nodes")
+        node_at_ix = self.nodes[ix]
+        new_node = Node(val)
+        new_node.next = node_at_ix.next
+        node_at_ix.next = new_node
+        new_node.prev = node_at_ix
+        self.nodes = self.nodes[:ix + 1] + [new_node] + self.nodes[ix + 1:]
+
     def add_node(self, val: Any) -> None:
-        """Adds a node with the given value to the list."""
+        """Adds a node with the given value to the end of the list."""
         node = Node(val)
 
         if self.first_node is None:
