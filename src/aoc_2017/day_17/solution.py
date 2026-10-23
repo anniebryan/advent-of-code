@@ -5,8 +5,6 @@ Day 17: Spinlock
 
 from collections import deque
 
-from aoc_utils import LinkedList
-
 NUM_INSERTIONS_PT_1 = 2017
 NUM_INSERTIONS_PT_2 = 50_000_000
 

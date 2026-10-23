@@ -3,7 +3,7 @@ Advent of Code 2017
 Day 14: Disk Defragmentation
 """
 
-from aoc_2017.day_10.solution import calc_knot_hash
+from aoc_2017.day_10.solution import _calc_knot_hash
 from aoc_utils import UndirectedGraph
 
 
@@ -11,7 +11,7 @@ def parse_input(puzzle_input: list[str]):
     key_string = puzzle_input[0].strip()
     rows = []
     for i in range(128):
-        knot_hash = calc_knot_hash(f"{key_string}-{i}")
+        knot_hash = _calc_knot_hash(f"{key_string}-{i}")
         row = []
         for ch in knot_hash:
             for bit in f"{int(ch, 16):04b}":
