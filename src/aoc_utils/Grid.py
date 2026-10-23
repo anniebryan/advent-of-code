@@ -34,9 +34,12 @@ class Grid:
                 g.set(i, j, self.at(i % self.height, j % self.width))
         return g
 
-    def at(self, i: int, j: int) -> int | str:
+    def at(self, i: int, j: int, default_value: int | str | None = None) -> int | str:
         """Returns the value at the given row and column."""
-        return self.values[(i, j)]
+        val = self.values.get((i, j), default_value)
+        if val is None:
+            raise KeyError
+        return val
 
     def values_at_row(self, row: int) -> dict[tuple[int, int], str]:
         """Returns the coordinates and values of cells in the given row."""
@@ -55,14 +58,20 @@ class Grid:
         for i, j in sorted(self.values.keys()):
             yield (i, j)
 
-    def __repr__(self):
+    def __repr__(self, default_value: str = ".", current_pos: tuple[int, int] | None = None) -> str:
         """Returns a row-by-row string representation of the grid."""
+        if self.min_i is None or self.max_i is None or self.min_j is None or self.max_j is None:
+            return ""
         output = []
-        for i in range(self.height):
+        for i in range(self.min_i - 1, self.max_i + 2):
             s = []
-            for j in range(self.width):
-                s.append(str(self.values.get((i, j), " ")))
-            output.append("".join(s))
+            for j in range(self.min_j - 1, self.max_j + 2):
+                val = str(self.values.get((i, j), default_value))
+                if (i, j) == current_pos:
+                    s.append(f"[{val}]")
+                else:
+                    s.append(f" {val} ")
+            output.append(" ".join(s).replace("  ", " "))
         return "\n".join(output)
 
     def set(self, i: int, j: int, val: int | str) -> None:
