@@ -3,166 +3,19 @@ Advent of Code 2017
 Day 18: Duet
 """
 
-from abc import ABC, abstractmethod
 from collections import deque
 
-
-class Instruction(ABC):
-
-    @abstractmethod
-    def execute(
-        self,
-        registers: dict[str, int],
-        i: int,
-    ) -> tuple[dict[str, int], int | None, int, bool]:
-        pass
-
-
-class SndInstruction(Instruction):
-    def __init__(self, x: str | int):
-        self.x = x
-
-    def __repr__(self) -> str:
-        return f"Sound instruction with x={self.x}"
-
-    def execute(
-        self,
-        registers: dict[str, int],
-        i: int,
-    ) -> tuple[dict[str, int], int | None, int, bool]:
-        value = int(registers.get(self.x, 0)) if isinstance(self.x, str) else int(self.x)
-        return registers, value, i + 1, False
-
-class SetInstruction(Instruction):
-    def __init__(self, x: str, y: str | int):
-        self.x = x
-        self.y = y
-
-    def __repr__(self) -> str:
-        return f"Set instruction with x={self.x}, y={self.y}"
-
-    def execute(
-        self,
-        registers: dict[str, int],
-        i: int,
-    ) -> tuple[dict[str, int], int | None, int, bool]:
-        registers[self.x] = registers.get(self.y, 0) if isinstance(self.y, str) else int(self.y)
-        return registers, None, i + 1, False
-
-
-class AddInstruction(Instruction):
-    def __init__(self, x: str, y: str | int):
-        self.x = x
-        self.y = y
-
-    def __repr__(self) -> str:
-        return f"Add instruction with x={self.x}, y={self.y}"
-
-    def execute(
-        self,
-        registers: dict[str, int],
-        i: int,
-    ) -> tuple[dict[str, int], int | None, int, bool]:
-        registers[self.x] = registers.get(self.x, 0)
-        registers[self.x] += registers.get(self.y, 0) if isinstance(self.y, str) else int(self.y)
-        return registers, None, i + 1, False
-
-
-class MulInstruction(Instruction):
-    def __init__(self, x: str, y: str | int):
-        self.x = x
-        self.y = y
-
-    def __repr__(self) -> str:
-        return f"Multiply instruction with x={self.x}, y={self.y}"
-
-    def execute(
-        self,
-        registers: dict[str, int],
-        i: int,
-    ) -> tuple[dict[str, int], int | None, int, bool]:
-        registers[self.x] = registers.get(self.x, 0)
-        registers[self.x] *= registers.get(self.y, 0) if isinstance(self.y, str) else int(self.y)
-        return registers, None, i + 1, False
-
-
-class ModInstruction(Instruction):
-    def __init__(self, x: str, y: str | int):
-        self.x = x
-        self.y = y
-
-    def __repr__(self) -> str:
-        return f"Modulo instruction with x={self.x}, y={self.y}"
-
-    def execute(
-        self,
-        registers: dict[str, int],
-        i: int,
-    ) -> tuple[dict[str, int], int | None, int, bool]:
-        registers[self.x] = registers.get(self.x, 0)
-        registers[self.x] %= registers.get(self.y, 0) if isinstance(self.y, str) else int(self.y)
-        return registers, None, i + 1, False
-
-
-class RcvInstruction(Instruction):
-    def __init__(self, x: str | int):
-        self.x = x
-
-    def __repr__(self) -> str:
-        return f"Recover instruction with x={self.x}"
-
-    def execute(
-        self,
-        registers: dict[str, int],
-        i: int,
-    ) -> tuple[dict[str, int], int | None, int, bool]:
-        val = int(registers.get(self.x, 0)) if isinstance(self.x, str) else int(self.x)
-        if val == 0:
-            return registers, None, i + 1, False
-        return registers, None, i, True
-
-
-class RcvPart2Instruction(Instruction):
-    def __init__(self, x: str):
-        self.x = x
-
-    def __repr__(self) -> str:
-        return f"Receive instruction with x={self.x}"
-
-    def execute(
-        self,
-        registers: dict[str, int],
-        i: int,
-    ) -> tuple[dict[str, int], int | None, int, bool]:
-        return registers, None, i, True
-
-
-class JgzInstruction(Instruction):
-    def __init__(self, x: str | int, y: str | int):
-        self.x = x
-        self.y = y
-
-    def __repr__(self) -> str:
-        return f"Jump instruction with x={self.x}, y={self.y}"
-
-    def execute(
-        self,
-        registers: dict[str, int],
-        i: int,
-    ) -> tuple[dict[str, int], int | None, int, bool]:
-        val = int(registers.get(self.x, 0)) if isinstance(self.x, str) else int(self.x)
-        if val <= 0:
-            return registers, None, i + 1, False
-        offset = int(registers.get(self.y, 0)) if isinstance(self.y, str) else int(self.y)
-        return registers, None, i + offset, False
-
-
-def _is_num(s: str) -> bool: 
-    try:
-        int(s)
-        return True
-    except ValueError:
-        return False
+from aoc_utils import (
+    AddInstruction,
+    Instruction,
+    JgzInstruction,
+    ModInstruction,
+    MulInstruction,
+    RcvInstruction,
+    RcvPart2Instruction,
+    SetInstruction,
+    SndInstruction,
+)
 
 
 def _parse_instruction(line: str, part_2: bool) -> Instruction:
@@ -170,54 +23,22 @@ def _parse_instruction(line: str, part_2: bool) -> Instruction:
     cmd = parts[0]
     match cmd:
         case "snd":
-            assert len(parts) == 2
-            x = parts[1]
-            x = int(x) if _is_num(x) else str(x)
-            return SndInstruction(x)
+            return SndInstruction.from_line(line)
         case "set":
-            assert len(parts) == 3
-            x = parts[1]
-            y = parts[2]
-            assert not _is_num(x)
-            y = int(y) if _is_num(y) else str(y)
-            return SetInstruction(x, y)
+            return SetInstruction.from_line(line)
         case "add":
-            assert len(parts) == 3
-            x = parts[1]
-            y = parts[2]
-            assert not _is_num(x)
-            y = int(y) if _is_num(y) else str(y)
-            return AddInstruction(x, y)
+            return AddInstruction.from_line(line)
         case "mul":
-            assert len(parts) == 3
-            x = parts[1]
-            y = parts[2]
-            assert not _is_num(x)
-            y = int(y) if _is_num(y) else str(y)
-            return MulInstruction(x, y)
+            return MulInstruction.from_line(line)
         case "mod":
-            assert len(parts) == 3
-            x = parts[1]
-            y = parts[2]
-            assert not _is_num(x)
-            y = int(y) if _is_num(y) else str(y)
-            return ModInstruction(x, y)
+            return ModInstruction.from_line(line)
         case "rcv":
-            assert len(parts) == 2
-            x = parts[1]
             if part_2:
-                assert not _is_num(x)
-                return RcvPart2Instruction(x)
+                return RcvPart2Instruction.from_line(line)
             else:
-                x = int(x) if _is_num(x) else str(x)
-                return RcvInstruction(x)
+                return RcvInstruction.from_line(line)
         case "jgz":
-            assert len(parts) == 3
-            x = parts[1]
-            y = parts[2]
-            x = int(x) if _is_num(x) else str(x)
-            y = int(y) if _is_num(y) else str(y)
-            return JgzInstruction(x, y)
+            return JgzInstruction.from_line(line)
         case _:
             raise ValueError(f"Unsupported instruction {cmd}")
 
@@ -249,7 +70,8 @@ def solve_part_1(puzzle_input: list[str]) -> int:
         if sound is not None:
             sounds.append(sound)
         if should_return:
-            return sounds[-1]
+            break
+    return sounds[-1]
 
 
 def solve_part_2(puzzle_input: list[str]) -> int:
