@@ -8,7 +8,7 @@ from typing import Iterable
 class Grid:
     """Represents a 2-D grid indexed by row and column."""
 
-    def __init__(self):
+    def __init__(self, exclude_vals: set[str] = {"#"}):
         self.values = {}
         self.min_i = None
         self.max_i = None
@@ -16,11 +16,12 @@ class Grid:
         self.max_j = None
         self.width = 0
         self.height = 0
+        self.exclude_vals = exclude_vals
 
     @classmethod
-    def from_puzzle_input(cls, puzzle_input: list[str]) -> "Grid":
+    def from_puzzle_input(cls, puzzle_input: list[str], exclude_vals: set[str] = {"#"}) -> "Grid":
         """Creates a grid from rows of puzzle input."""
-        g = Grid()
+        g = Grid(exclude_vals)
         for i, row in enumerate(puzzle_input):
             for j, val in enumerate(row):
                 g.set(i, j, val)
@@ -69,9 +70,14 @@ class Grid:
                 val = str(self.values.get((i, j), default_value))
                 if (i, j) == current_pos:
                     s.append(f"[{val}]")
+                elif current_pos is None:
+                    s.append(f"{val}")
                 else:
                     s.append(f" {val} ")
-            output.append(" ".join(s).replace("  ", " "))
+            if current_pos is None:
+                output.append("".join(s))
+            else:
+                output.append(" ".join(s).replace("  ", " "))
         return "\n".join(output)
 
     def set(self, i: int, j: int, val: int | str) -> None:
@@ -100,7 +106,6 @@ class Grid:
         *,
         allow_wrap_around: bool = False,
         include_diagonals: bool = False,
-        exclude_vals: set[str] = {"#"},
     ) -> Iterable[tuple[int, int]]:
         """
         Returns the neighboring coordinates of a point.
@@ -109,7 +114,6 @@ class Grid:
             point: The row and column whose neighbors are returned.
             allow_wrap_around: Whether neighbors wrap across the grid edges.
             include_diagonals: Whether diagonal cells are included.
-            exclude_vals: A set of values to exclude from the neighbors.
         """
         (i, j) = point
         directions = [(1, 0), (-1, 0), (0, 1), (0, -1)]
@@ -120,11 +124,11 @@ class Grid:
 
             if allow_wrap_around:
                 (wrapped_ni, wrapped_nj) = (ni % self.height, nj % self.width)
-                if self.in_bounds(wrapped_ni, wrapped_nj) and self.at(wrapped_ni, wrapped_nj) not in exclude_vals:
+                if self.in_bounds(wrapped_ni, wrapped_nj) and self.at(wrapped_ni, wrapped_nj) not in self.exclude_vals:
                     yield (ni, nj)
 
             else:
-                if self.in_bounds(ni, nj) and self.at(ni, nj) not in exclude_vals:
+                if self.in_bounds(ni, nj) and self.at(ni, nj) not in self.exclude_vals:
                     yield (ni, nj)
 
     def dijkstra(
