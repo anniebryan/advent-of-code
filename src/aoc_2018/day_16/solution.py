@@ -99,7 +99,7 @@ class Sample:
         return matching_opcodes
 
 
-def parse_input(puzzle_input: list[str], part_2: bool):
+def parse_input(puzzle_input: list[str]) -> tuple[list[Sample], list[list[int]]]:
     samples: list[Sample] = []
     current_lines: list[str] = []
     for i, line in enumerate(puzzle_input):
@@ -144,7 +144,7 @@ def _determine_opcodes(samples: list[Sample]) -> dict[int, Opcode]:
 
 
 def solve_part_1(puzzle_input: list[str]) -> int:
-    samples, _ = parse_input(puzzle_input, False)
+    samples, _ = parse_input(puzzle_input)
 
     num_samples = 0
     for sample in samples:
@@ -154,7 +154,7 @@ def solve_part_1(puzzle_input: list[str]) -> int:
 
 
 def solve_part_2(puzzle_input: list[str]):
-    samples, test_program = parse_input(puzzle_input, True)
+    samples, test_program = parse_input(puzzle_input)
     if test_program == []:
         raise NotImplementedError("Not supported for example input")
 
