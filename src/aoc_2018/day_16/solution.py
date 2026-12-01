@@ -27,72 +27,73 @@ class Opcode(Enum):
     EQRI = 14  # equal register/immediate
     EQRR = 15  # equal register/register
 
-    def execute_instruction(self, a: int, b: int, c: int, registers: dict[int, int]) -> dict[int, int]:
+
+class Instruction:
+    def __init__(self, opcode: Opcode, a: int, b: int, c: int):
+        self.opcode = opcode
+        self.a = a
+        self.b = b
+        self.c = c
+
+    def execute(self, registers: dict[int, int]) -> dict[int, int]:
         new_registers = copy.deepcopy(registers)
-        match self:
+        match self.opcode:
             case Opcode.ADDR:
-                new_registers[c] = registers[a] + registers[b]
+                new_registers[self.c] = registers[self.a] + registers[self.b]
             case Opcode.ADDI:
-                new_registers[c] = registers[a] + b
+                new_registers[self.c] = registers[self.a] + self.b
             case Opcode.MULR:
-                new_registers[c] = registers[a] * registers[b]
+                new_registers[self.c] = registers[self.a] * registers[self.b]
             case Opcode.MULI:
-                new_registers[c] = registers[a] * b
+                new_registers[self.c] = registers[self.a] * self.b
             case Opcode.BANR:
-                new_registers[c] = registers[a] & registers[b]
+                new_registers[self.c] = registers[self.a] & registers[self.b]
             case Opcode.BANI:
-                new_registers[c] = registers[a] & b
+                new_registers[self.c] = registers[self.a] & self.b
             case Opcode.BORR:
-                new_registers[c] = registers[a] | registers[b]
+                new_registers[self.c] = registers[self.a] | registers[self.b]
             case Opcode.BORI:
-                new_registers[c] = registers[a] | b
+                new_registers[self.c] = registers[self.a] | self.b
             case Opcode.SETR:
-                new_registers[c] = registers[a]
+                new_registers[self.c] = registers[self.a]
             case Opcode.SETI:
-                new_registers[c] = a
+                new_registers[self.c] = self.a
             case Opcode.GTIR:
-                new_registers[c] = 1 if a > registers[b] else 0
+                new_registers[self.c] = 1 if self.a > registers[self.b] else 0
             case Opcode.GTRI:
-                new_registers[c] = 1 if registers[a] > b else 0
+                new_registers[self.c] = 1 if registers[self.a] > self.b else 0
             case Opcode.GTRR:
-                new_registers[c] = 1 if registers[a] > registers[b] else 0
+                new_registers[self.c] = 1 if registers[self.a] > registers[self.b] else 0
             case Opcode.EQIR:
-                new_registers[c] = 1 if a == registers[b] else 0
+                new_registers[self.c] = 1 if self.a == registers[self.b] else 0
             case Opcode.EQRI:
-                new_registers[c] = 1 if registers[a] == b else 0
+                new_registers[self.c] = 1 if registers[self.a] == self.b else 0
             case Opcode.EQRR:
-                new_registers[c] = 1 if registers[a] == registers[b] else 0
+                new_registers[self.c] = 1 if registers[self.a] == registers[self.b] else 0
         return new_registers
 
 
 class Sample:
-    def __init__(self, before: list[int], instruction: list[int], after: list[int]):
+    def __init__(self, before: dict[int, int], instruction: list[int], after: dict[int, int]):
         self.before = before
         self.instruction = instruction
         self.after = after
-
-    def __repr__(self):
-        return f"Sample(before={self.before}, instruction={self.instruction}, after={self.after})"
 
     @classmethod
     def from_lines(cls, lines: list[str]) -> "Sample":
         if len(lines) != 3:
             raise ValueError(f"Expected 3 lines, got {len(lines)}")
-        before = ast.literal_eval(lines[0].split(": ")[1])
+        before = {i: val for i, val in enumerate(ast.literal_eval(lines[0].split(": ")[1]))}
         instruction = list(map(int, lines[1].split()))
-        after = ast.literal_eval(lines[2].split(": ")[1])
+        after = {i: val for i, val in enumerate(ast.literal_eval(lines[2].split(": ")[1]))}
         return cls(before, instruction, after)
 
-    def execute_instruction(self, opcode: Opcode) -> list[int]:
-        a, b, c = self.instruction[1:]
-        registers = {i: val for i, val in enumerate(self.before)}
-        registers = opcode.execute_instruction(a, b, c, registers)
-        return [registers[i] for i in range(len(self.before))]
-
     def matching_opcodes(self) -> set[Opcode]:
+        a, b, c = self.instruction[1:]
         matching_opcodes = set()
         for opcode in Opcode:
-            expected = self.execute_instruction(opcode)
+            instruction = Instruction(opcode, a, b, c)
+            expected = instruction.execute(self.before)
             if expected == self.after:
                 matching_opcodes.add(opcode)
         return matching_opcodes
@@ -126,27 +127,19 @@ def _determine_opcodes(samples: list[Sample]) -> dict[int, Opcode]:
     possible_opcodes: dict[int, set[Opcode]] = {i: set(Opcode) for i in range(16)}
     for sample in samples:
         opcode_num = sample.instruction[0]
-        matching_opcodes = set()
-        for opcode in Opcode:
-            expected = sample.execute_instruction(opcode)
-            if expected == sample.after:
-                matching_opcodes.add(opcode)
+        matching_opcodes = sample.matching_opcodes()
         possible_opcodes[opcode_num] &= matching_opcodes
 
     confirmed_opcodes: dict[int, Opcode] = {}
     while len(confirmed_opcodes) < 16:
         for k, v in possible_opcodes.items():
+            if k not in confirmed_opcodes:
+                v -= set(confirmed_opcodes.values())
             if len(v) == 1:
                 confirmed_opcodes[k] = v.pop()
-
         for k in confirmed_opcodes:
             if k in possible_opcodes:
                 del possible_opcodes[k]
-
-        for k, v in possible_opcodes.items():
-            if k not in confirmed_opcodes:
-                v -= set(confirmed_opcodes.values())
-
     return confirmed_opcodes
 
 
@@ -171,5 +164,6 @@ def solve_part_2(puzzle_input: list[str]):
     for instruction in test_program:
         opcode_num, a, b, c = instruction
         opcode = confirmed_opcodes[opcode_num]
-        registers = opcode.execute_instruction(a, b, c, registers)
+        instruction = Instruction(opcode, a, b, c)
+        registers = instruction.execute(registers)
     return registers[0]
