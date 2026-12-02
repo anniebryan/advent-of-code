@@ -5,6 +5,11 @@ About: <a href="https://adventofcode.com/about">link</a>
 <table>
   <tbody>
     <tr>
+      <td>2026</td>
+      <td><a href="https://adventofcode.com/2026">Questions</a></td>
+      <td><a href="https://github.com/anniebryan/advent-of-code/tree/master/src/aoc_2026">Answers</a></td>
+    </tr>
+    <tr>
       <td>2025</td>
       <td><a href="https://adventofcode.com/2025">Questions</a></td>
       <td><a href="https://github.com/anniebryan/advent-of-code/tree/master/src/aoc_2025">Answers</a></td>
@@ -47,17 +52,17 @@ About: <a href="https://adventofcode.com/about">link</a>
     <tr>
       <td>2017</td>
       <td><a href="https://adventofcode.com/2017">Questions</a></td>
-      <td>TODO</td>
+      <td><a href="https://github.com/anniebryan/advent-of-code/tree/master/aoc_2017">Answers</a></td>
     </tr>
     <tr>
       <td>2016</td>
       <td><a href="https://adventofcode.com/2016">Questions</a></td>
-      <td>TODO</td>
+      <td><a href="https://github.com/anniebryan/advent-of-code/tree/master/aoc_2016">Answers</a></td>
     </tr>
     <tr>
       <td>2015</td>
       <td><a href="https://adventofcode.com/2015">Questions</a></td>
-      <td>TODO</td>
+      <td><a href="https://github.com/anniebryan/advent-of-code/tree/master/aoc_2015">Answers</a></td>
     </tr>
   </tbody>
 </table>
