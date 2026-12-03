@@ -31,7 +31,13 @@ def _run_test_case(num: int, puzzle_input: list[str], solve_fn: Callable) -> Non
         result = solve_fn(puzzle_input)
         t1 = time.time()
         print(f"Part {num}: {result}")
-        print(f"({(t1 - t0):.3} seconds)")
+        total_seconds = t1 - t0
+        if total_seconds < 60:
+            print(f"({total_seconds:.3} sec)")
+        else:
+            minutes = total_seconds // 60
+            seconds = total_seconds % 60
+            print(f"({minutes} min, {seconds:.3} sec)")
     except Exception:
         print(f"Part {num}: ERROR")
         traceback.print_exc()
