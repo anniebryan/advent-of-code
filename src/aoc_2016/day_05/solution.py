@@ -18,12 +18,8 @@ def _get_next_hash(door_id: str, index: int) -> tuple[int, str]:
         index += 1
 
 
-def parse_input(puzzle_input: list[str]) -> str:
-    return puzzle_input[0].strip()
-
-
-def solve_part_1(puzzle_input: list[str]):
-    door_id = parse_input(puzzle_input)
+def solve_part_1(puzzle_input: list[str]) -> str:
+    door_id = puzzle_input[0]
     password = []
     index = 0
     while len(password) < 8:
@@ -33,8 +29,8 @@ def solve_part_1(puzzle_input: list[str]):
     return "".join(password)
 
 
-def solve_part_2(puzzle_input: list[str]):
-    door_id = parse_input(puzzle_input)
+def solve_part_2(puzzle_input: list[str]) -> str:
+    door_id = puzzle_input[0]
     password = [None] * 8
     index = 0
     while None in password:

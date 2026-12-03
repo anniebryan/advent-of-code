@@ -21,7 +21,7 @@ def _farthest_color(curr_color: str, instructions: list[str]) -> str:
     return max(color_to_dist.items(), key=lambda t: t[1])[0]
 
 
-def solve_part_1(puzzle_input: list[str]):
+def solve_part_1(puzzle_input: list[str]) -> int:
     curr_color = "r"
     distance = 0
     for next_color in puzzle_input[0]:
@@ -30,7 +30,7 @@ def solve_part_1(puzzle_input: list[str]):
     return distance
 
 
-def solve_part_2(puzzle_input: list[str]):
+def solve_part_2(puzzle_input: list[str]) -> int:
     curr_color = "r"
     distance = 0
     instructions = list(puzzle_input[0])

@@ -14,7 +14,7 @@ def parse_input(puzzle_input: list[str]) -> list[Counter]:
     return char_counts
 
 
-def solve_part_1(puzzle_input: list[str]):
+def solve_part_1(puzzle_input: list[str]) -> str:
     char_counts = parse_input(puzzle_input)
     message = []
     for counter in char_counts:
@@ -22,7 +22,7 @@ def solve_part_1(puzzle_input: list[str]):
     return "".join(message)
 
 
-def solve_part_2(puzzle_input: list[str]):
+def solve_part_2(puzzle_input: list[str]) -> str:
     char_counts = parse_input(puzzle_input)
     message = []
     for counter in char_counts:

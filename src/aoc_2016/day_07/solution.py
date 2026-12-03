@@ -42,7 +42,7 @@ def _supports_ssl(s: str) -> bool:
     return False
 
 
-def solve_part_1(puzzle_input: list[str]):
+def solve_part_1(puzzle_input: list[str]) -> int:
     num_supports_tls = 0
     for ip in puzzle_input:
         if _supports_tls(ip):
@@ -50,7 +50,7 @@ def solve_part_1(puzzle_input: list[str]):
     return num_supports_tls
 
 
-def solve_part_2(puzzle_input: list[str]):
+def solve_part_2(puzzle_input: list[str]) -> int:
     num_supports_ssl = 0
     for ip in puzzle_input:
         if _supports_ssl(ip):

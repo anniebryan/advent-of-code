@@ -50,14 +50,14 @@ def _display_screen(screen: Grid) -> str:
     return screen.__repr__(default_value=" ", current_pos=None)
 
 
-def solve_part_1(puzzle_input: list[str]):
+def solve_part_1(puzzle_input: list[str]) -> int:
     screen, instructions = parse_input(puzzle_input)
     for inst in instructions:
         _execute_instruction(screen, inst)
     return len(screen.where("#"))
 
 
-def solve_part_2(puzzle_input: list[str]):
+def solve_part_2(puzzle_input: list[str]) -> str:
     screen, instructions = parse_input(puzzle_input)
     for inst in instructions:
         _execute_instruction(screen, inst)

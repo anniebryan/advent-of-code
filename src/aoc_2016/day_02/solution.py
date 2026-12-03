@@ -50,5 +50,6 @@ def _solve(puzzle_input: list[str], keypad_string: str) -> str:
 def solve_part_1(puzzle_input: list[str]) -> str:
     return _solve(puzzle_input, KEYPAD_PART_1)
 
+
 def solve_part_2(puzzle_input: list[str]) -> str:
     return _solve(puzzle_input, KEYPAD_PART_2)

@@ -21,11 +21,11 @@ def _decompressed_length(s: str, part_2: bool) -> int:
     return length
 
 
-def solve_part_1(puzzle_input: list[str]):
+def solve_part_1(puzzle_input: list[str]) -> int:
     s = puzzle_input[0]
     return _decompressed_length(s, False)
 
 
-def solve_part_2(puzzle_input: list[str]):
+def solve_part_2(puzzle_input: list[str]) -> int:
     s = puzzle_input[0]
     return _decompressed_length(s, True)

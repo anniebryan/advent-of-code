@@ -17,7 +17,7 @@ def _turn(direction: str, dx: int, dy: int) -> tuple[int, int]:
     raise ValueError(f"Invalid direction: {direction}")
 
 
-def solve_part_1(puzzle_input: list[str]):
+def solve_part_1(puzzle_input: list[str]) -> int:
     directions = parse_input(puzzle_input)
     x, y = 0, 0
     dx, dy = 0, 1  # facing north
@@ -28,7 +28,7 @@ def solve_part_1(puzzle_input: list[str]):
     return abs(x) + abs(y)
 
 
-def solve_part_2(puzzle_input: list[str]):
+def solve_part_2(puzzle_input: list[str]) -> int:
     directions = parse_input(puzzle_input)
     x, y = 0, 0
     dx, dy = 0, 1  # facing north
@@ -42,5 +42,4 @@ def solve_part_2(puzzle_input: list[str]):
             if (x, y) in visited:
                 return abs(x) + abs(y)
             visited.add((x, y))
-    print("No location visited twice")
-    return None
+    raise ValueError("No location visited twice")
